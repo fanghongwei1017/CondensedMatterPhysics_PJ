@@ -1,0 +1,23 @@
+\section{Two-terminal transport}
+\label{sec:b-methods}
+Disorder can produce a quantized conductance plateau in systems that are insulating and topologically trivial in the clean limit~\cite{Li2009,Groth2009}. Its effect depends on the matrix through which it couples to the clean bands~\cite{Song2012}. We use a single QWZ lattice model to compare this dependence for scalar, random-mass, and two interorbital onsite operators, and follow the scalar and random-mass cases beyond the plateau.
+
+The sample has $L$ columns in the transport direction $x$ and $M$ rows in the transverse direction $y$, with two orbitals per site~\cite{Qi2006,Ulcakar2026}. The Pauli matrices act on these orbitals. The forward hopping from column $n$ to $n+1$ is $J=I_M\otimes(\sigma_z+i\sigma_x)/2$. Each column contains $T_y=(\sigma_z+i\sigma_y)/2$ on the forward transverse bonds and an onsite matrix $m\sigma_z+V_{n,y}D$, with $D\in\{\sigma_0,\sigma_z,\sigma_x,\sigma_y\}$. Independent $V_{n,y}$ are uniform on $[-W/2,W/2]$, where $W$ is the full support width. Energies use the unit in which the sine and cosine coefficients of the Bloch Hamiltonian are one. Unless specified, $m=2.2$, $E_F=0$, and $L=3M$. Two clean semi-infinite leads have the sample hoppings and width, a mass $m_\ell=2$, and a scalar potential $U_\ell=-1$.
+
+Figure~\ref{fig:b-device} shows the device and computation. The transverse boundaries are open for a strip and periodic for a cylinder. The cylinder joins rows $M$ and 1 across the sample and both leads. At fixed $D$, $W$, and device size, boundary and energy comparisons use the same random onsite fields.
+
+\begin{figure*}[!tp]
+ \centering\includegraphics[width=\textwidth]{B-device-schematic}
+ \caption{Two-terminal device and calculation. (a) A disordered QWZ sample is coupled along $x$ to clean semi-infinite leads represented by retarded self-energies $\Sigma_L$ and $\Sigma_R$. (b) The cylindrical geometry joins the first and last transverse rows in the sample and both leads. (c) A realization of the onsite field yields an end-to-end Green function and a dimensionless conductance. Statistical averages are computed over the disorder ensemble.}
+ \label{fig:b-device}
+\end{figure*}
+
+We integrate out the leads by a Schur complement and compute the end-to-end Green function $P_L=G^r_{L1}$ recursively~\cite{Sancho1985,Lewenkopf2013}. Ill-conditioned recursions are evaluated by a pivoted sparse solve for the same device matrix. The zero-temperature linear conductance is
+\begin{equation}
+ g=\frac{G}{e^2/h}=\operatorname{Tr}\![\Gamma_RP_L\Gamma_LP_L^\dagger],
+ \qquad \Gamma_\alpha=i(\Sigma_\alpha-\Sigma_\alpha^\dagger).
+ \label{eq:b-caroli}
+\end{equation}
+We use lead broadening $\eta_\ell=10^{-12}$ and sample broadening $\eta_s=10^{-8}$ for the disorder scans reported below. The clean benchmark uses a real sample energy. At $M=40$, $L=120$, the clean strip gives $g=0.9999665$ at $m=1.8$, $0.9034848$ at $m=1.9$, and $1.795\times10^{-20}$ at $m=2.2$. The reduction near $m=2$ is consistent with increased overlap between the two edges. In the original set of 4 clean and 45 disordered checks against a separate site-by-site Kwant implementation, the maximum absolute difference is $7.26\times10^{-9}$~\cite{Kwant2014}. The appendices give the lead and sample recursions and further stability checks.
+
+We use the arithmetic mean $\langle g\rangle$ for the plateau and the geometric mean $g_{\mathrm{typ}}=\exp\langle\ln g\rangle$ to describe the scale of transmission in broad distributions. Bars denote one standard error of the corresponding mean. For $g_{\mathrm{typ}}$, we compute the error in $\langle\ln g\rangle$ before exponentiating both endpoints. These bars quantify disorder-sampling uncertainty at fixed device parameters.
