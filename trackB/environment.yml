@@ -1,0 +1,11 @@
+name: t04-b-transport
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - numpy=2.5.5
+  - scipy=1.18.1
+  - kwant=1.5.0
+  - matplotlib-base=3.11.2
+  - libblas=*=*openblas

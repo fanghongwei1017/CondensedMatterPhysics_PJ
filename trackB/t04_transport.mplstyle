@@ -1,0 +1,11 @@
+font.size: 8.5
+axes.labelsize: 9
+legend.fontsize: 7.2
+legend.title_fontsize: 7.4
+legend.frameon: False
+axes.spines.top: False
+axes.spines.right: False
+axes.linewidth: 0.75
+pdf.fonttype: 42
+xtick.direction: out
+ytick.direction: out
