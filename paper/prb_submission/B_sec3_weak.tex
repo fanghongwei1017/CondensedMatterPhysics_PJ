@@ -1,0 +1,64 @@
+% ==================== 第 III.B & III.C 节：B 线弱至中等无序电导、精细标度与一般厄米矩阵代数 ====================
+\subsection{四种 Pauli 无序的主电导曲线、涨落双峰与反向破缺检验}
+\label{sec:B_weak}
+
+从洁净平庸绝缘体起点 $m = 2.2,\ E_F = 0$（洁净 $40\times 120$ 开边条带仅由隧穿给出 $G = 1.8\times 10^{-20}\,e^2/h$）出发，我们在固定长宽比 $L = 3M$（$M = 40, 60, 80$，每个非零 $W$ 独立采样 $100\text{--}200$ 个构型）下系统测量了四种纯 Pauli 无序的平均电导 $\langle G\rangle(W)$［图~\ref{fig:B_weak}(a,b)］：
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{prb_schem_feynman_and_matrix.pdf}
+  \caption{弱至中等无序区的微扰费曼图结构、矩阵对易符号律、迁移率隙演化与单轨道能级钉扎机制示意图。(a) 自洽玻恩近似（SCBA）对所有非交叉嵌套“彩虹图”精确求和（给出 $\Sigma^{(\sigma_0)}\equiv\Sigma^{(\sigma_z)}$），而忽略区分两者的交叉干涉 Cooperon 图与稀有空间团簇态。(b) $(\pi,\pi)$ 谷狄拉克锥的有效质量流向：在二次动量曲率项 $+q^2\sigma_z/2$ 协同下，对易无序 $[D,\sigma_z]=0$（$s_D=+1$）使 $\bar{m}$ 减小越过 $2$ 触发能带反转与手性边缘态，反对易无序 $\{D,\sigma_z\}=0$（$s_D=-1$）使能隙进一步加宽。(c) 跨越零能散射率阈值 $W_\Gamma=4.854$ 时，从干净体谱隙保护的 TAI-I 过渡至局域体态填充谱隙但由迁移率隙保护手性边缘态的 TAI-II。(d) 单轨道无序 $D_A=\mathrm{diag}(1,0)$ 的微观机制：$A$ 轨道态受随机势展宽下移并吞没 $E_F=0$，而纯 $B$ 轨道布洛赫态因 $D_A|B\rangle=0$ 严格钉扎在 $-0.20$，将反转拓扑能隙推至负能量窗口（$D_B$ 镜像推至 $+0.20$ 以上）。}
+  \label{fig:schem_feynman}
+\end{figure*}
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{prb_B_main_weak.pdf}
+  \caption{弱至中等无序下矩阵结构对拓扑安德森绝缘体（TAI）涌现与破缺的输运调控。(a) 平庸起点 $m=2.2,\ E_F=0$ 在 $M=80, L=240$ 开边条带下四种 Pauli 无序的平均电导 $\langle G\rangle(W)$（竖虚线标出零散射率玻恩参考阈值 $W_* = 2.50$）。(b) 对易通道 $D=\sigma_0$ 在 $M=40, 60, 80$（$L=3M$）下的平台尺寸收敛与 $M=80$ 样本标准差 $\mathrm{std}(G)$ 的双临界涨落峰。(c) 洁净拓扑侧 $m=1.8,\ E_F=0$ 的反向破缺检验：反对易无序 $\sigma_x$ 提前摧毁陈绝缘体平台，而 $\sigma_0, \sigma_z$ 稳固平台。(d) 单轨道选择性无序 $D_A = \mathrm{diag}(1,0)$ 在 $m=2.2,\ M=40,\ L=120$ 下将量子化平台移至负能量窗口 $E_F=-0.30$。误差条均表示一个标准误。}
+  \label{fig:B_weak}
+\end{figure*}
+
+首先，四通道对比完美兑现了第~\ref{sec:A_born} 节的对易符号律［图~\ref{fig:B_weak}(a)］。反对易组 $\sigma_x$ 与 $\sigma_y$（$s_D = -1$）在全区间 $W \in [0, 8]$ 内电导恒为零且在统计误差内逐点重合（这也从微观上源于绕 $z$ 轴赝自旋旋转 $U = \ee^{-\ii\frac{\pi}{4}\sigma_z}$ 伴随晶格 $90^\circ$ 空间旋转可将 $\sigma_x$ 无序严格映射为统计同分布的 $\sigma_y$ 无序）；相反，对易组 $\sigma_0$ 与 $\sigma_z$（$s_D = +1$）在越过有效介质质量反转参考线 $W_* = 2.497$ 后电导迅速攀升，在 $W \in [3.25, 5.25]$ 内双双形成平坦的单通道量子化平台。在 $W = 4.0,\ M = 80$ 处，200 个独立构型给出 $\langle G\rangle_{\sigma_0} = (0.9974 \pm 0.0018)\,e^2/h$ 与 $\langle G\rangle_{\sigma_z} = (0.9999881 \pm 0.0000003)\,e^2/h$。
+
+其次，随横向宽度由 $M = 40$ 增至 $60, 80$［图~\ref{fig:B_weak}(b)］，平台顶部愈发平直地收敛至整数 $1\,e^2/h$，左侧起升沿单调向 $W_* = 2.50$ 逼近；同时样本间电导标准差 $\mathrm{std}(G)$ 呈现鲜明的“双峰夹零谷”特征——在跨过能带反转点（$W\approx 2.75$）和强无序退出平台（$W\approx 6.5$）处各出现一座相变涨落峰，而在平台中央 $W\in[3.75, 4.75]$ 涨落趋近于零。更具说服力的是洁净拓扑侧 $m = 1.8 < 2$ 的反向检验［图~\ref{fig:B_weak}(c)］：此处对易无序 $\sigma_0, \sigma_z$ 将 $\bar{m}$ 进一步推向深拓扑区，至 $W=4.0$ 仍稳守 $\langle G\rangle \ge 0.999\,e^2/h$；而反对易无序 $\sigma_x$ 使 $\bar{m}$ 向上增大越过 $2$，电导半高点从 $M=40$ 的 $W=2.1\text{--}2.2$ 随尺寸增至 $M=80$ 的 $2.3\text{--}2.4$（单调趋近理论反转点 $W_* = 2.497$），在 $W \ge 2.5$ 处将原有陈绝缘体平台彻底摧毁归零~\cite{Song2012}。
+
+\subsection{有效介质穿透深度标度、TAI-II 过渡与一般厄米矩阵无序}
+\label{sec:B_gen_born}
+
+在确认共同趋势之后，我们进一步通过四项精细检验考察单粒子有效介质理论的定量解释力与适用边界（图~\ref{fig:B_scba_mix} 与表~\ref{tab:B_orbital}）：
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{prb_B_scba_and_mixing.pdf}
+  \caption{有效介质重整化的精细标度检验与一般厄米矩阵无序响应（$m=2.2$）。(a) 反转侧（$W > W_*$）将 $M=40,60,80$ 开边电导按宽度与有效边缘穿透深度之比 $x = M(2-\bar{m})$ 重排对比。(b) 平台高无序侧跨越零能 SCBA 散射率开启点 $W_\Gamma = 4.854$ 时的 $M=80$ 开边电导（左轴）与自能虚部 $-\ImPart\Sigma_0$（右对数轴，$\eta=10^{-8}$），标定出无谱隙但保持边缘量子化的 TAI-II 窗口。(c) 单轨道无序 $D_A, D_B$ 在 $W=5.0,\ M=40,\ L=120$ 下的完整费米能扫描 $\langle G\rangle(E_F)$（阴影带为对角 SCBA 低散射率谱隙，竖点线为能级钉扎界 $\mp 0.20$）。(d) 连续轨道混合算符 $D(\theta)=\cos\theta\,\sigma_z+\sin\theta\,\sigma_x$（$W=4.5,\ 40\times 120$，每点 80 个样本）随混合角 $\theta/\pi$ 对平台的抑制。}
+  \label{fig:B_scba_mix}
+\end{figure*}
+
+1. \textbf{起升沿穿透深度标度与超平均场差异［图~\ref{fig:B_scba_mix}(a)］：}若质量重整化完全支配平台起升，反转侧有效边缘穿透深度为 $\xi_{\mathrm{eff}} \simeq 1/(2-\bar{m})$，不同宽度的电导应主要由无量纲比值 $x = M(2-\bar{m})$ 决定。图~\ref{fig:B_scba_mix}(a) 显示，按 $x$ 重排确实消除了各通道内部的主要宽度漂移（在 $0.5\le x\le 4.5$ 重叠区内，$M=60,80$ 相对于 $M=40$ 插值线的均方根残差对 $\sigma_0$ 仅 $0.020$，对 $\sigma_z$ 为 $0.068$）；但 $\sigma_0$ 与 $\sigma_z$ 两条标度曲线彼此明显分离（例如 $M=40,\ W=2.8$ 处 $\langle G\rangle_{\sigma_0}=0.483\pm 0.017$，而 $\langle G\rangle_{\sigma_z}=0.114\pm 0.007$），证明在有限尺寸临界起升区，被 SCBA 忽略的交叉散射图与局域质量团簇涨落已产生可观贡献。
+
+2. \textbf{高无序侧谱隙闭合与 TAI-II 迁移率隙窗口［机制见图~\ref{fig:schem_feynman}(c)，数据见图~\ref{fig:B_scba_mix}(b)］：}对角通道的零能 SCBA 自能虚部 $-\ImPart\Sigma_0(0)$ 在 $W_\Gamma = 4.854$ 处陡峭起跳逾四个数量级，宣告平均场反转体谱隙在此处彻底闭合（即有干净谱隙的 TAI-I 区终结）。然而在 $W = 5.0,\ M = 80$ 处，开边条带的实测平均电导仍高达 $\langle G\rangle_{\sigma_0} = 0.9945\pm 0.0023$ 与 $\langle G\rangle_{\sigma_z} = 0.9952\pm 0.0032$（单位 $e^2/h$）！“平均场散射率已开启（体内出现有限态密度）而边缘量子化平台依然完好”，直接锁定了 $4.85 < W < 5.5$ 作为受安德森局域体态迁移率隙保护的 TAI-II 窗口~\cite{Xu2012, ZhangMobility2012}（与第~\ref{sec:C_dos} 节的周期体态密度及 IPR 诊断直接呼应）。
+
+\begin{table}[b]
+  \centering
+  \caption{单轨道选择性无序 $D_{A,B} = (\sigma_0 \pm \sigma_z)/2$ 下的开边条带平均电导 $\langle G\rangle\ (e^2/h)$（$m = 2.2,\ W = 5.0,\ M = 40,\ L = 120$，每点 80 个样本，括号为末位标准误）。}
+  \label{tab:B_orbital}
+  \footnotesize
+  \begin{ruledtabular}
+  \begin{tabular}{lccc}
+    无序算符 & $E_F = -0.30$ & $E_F = 0$ & $E_F = +0.30$ \\
+    \colrule
+    $D_A = \mathrm{diag}(1,0)$ & $0.99985(2)$ & $0.0099(35)$ & $(4.7\pm 4.5)\!\times\! 10^{-8}$ \\
+    $D_B = \mathrm{diag}(0,1)$ & $(4.6\pm 3.0)\!\times\! 10^{-9}$ & $0.0170(79)$ & $0.99988(2)$ \\
+  \end{tabular}
+  \end{ruledtabular}
+\end{table}
+
+3. \textbf{一般局域厄米矩阵代数、单轨道能级钉扎与连续轨道混合［机制见图~\ref{fig:schem_feynman}(d)，数据见图~\ref{fig:B_scba_mix}(c,d)］：}对任意局域厄米算符 $D = a_0\sigma_0 + \bm{a}\cdot\bm{\sigma}$，零能一阶玻恩自能正比于 $-D\sigma_z D$，满足精确矩阵恒等式：
+\begin{equation}
+  \begin{aligned}
+    D\sigma_z D &= s(D)\,\sigma_z + \varepsilon(D)\,\sigma_0 + 2a_z\big(a_x\sigma_x + a_y\sigma_y\big), \\
+    s(D) &= a_0^2 + a_z^2 - a_x^2 - a_y^2, \qquad \varepsilon(D) = 2a_0 a_z,
+  \end{aligned}
+  \label{eq:general_D_alg}
+\end{equation}
+其中 $s(D)$ 控制质量重整化符号，$\varepsilon(D)$ 控制有效化学势偏移。当无序仅作用在单一轨道上时［$D_{A,B} = (\sigma_0\pm\sigma_z)/2$，有 $s = +1/2,\ \varepsilon = \pm 1/2$］：一方面在微观精确谱上，纯 $B$ 轨道布洛赫态 $|(\pi,\pi), B\rangle$ 在 $A$ 轨道振幅恒为零，被 $D_A$ 严格湮灭而使其本征能量钉扎在 $-(m-2) = -0.20$（$D_B$ 对称钉扎在 $+0.20$）；另一方面有效介质谱隙条件 $|\bar{E}| < 2-\bar{m}$ 将反转能隙严格推至 $E_F < -0.20$（对 $D_A$）或 $E_F > +0.20$（对 $D_B$，推导见附录~\ref{app:A_born}）。图~\ref{fig:B_scba_mix}(c) 与表~\ref{tab:B_orbital} 的全能谱扫描精准印证了这一镜面对称偏移：$E_F=0$ 处电导接近零，而在对角 SCBA 预测窗口 $[-0.38, -0.20]$ 与 $[+0.20, +0.38]$ 内，实测电导完美恢复至 $\langle G\rangle = 0.9999\,e^2/h$！对于连续混合矩阵 $D(\theta) = \cos\theta\,\sigma_z + \sin\theta\,\sigma_x$［图~\ref{fig:B_scba_mix}(d)，$W=4.5$］，式~\eqref{eq:general_D_alg} 除纵向投影 $s(\theta)=\cos(2\theta)$ 外还生成横向项 $\sin(2\theta)\sigma_x$（移动低能狄拉克谷位置）；实测平台在 $\theta/\pi = 0.06$ 仍保持 $0.99988\,e^2/h$，至 $0.12\pi$ 骤降至 $0.0291\,e^2/h$，在纵向投影参考角 $\theta_* = 0.20\pi$ 之前即被轨道混合迅速抑制。

@@ -103,8 +103,8 @@ def boundary_cases(ax):
                     connectionstyle="arc3,rad=-0.58", shrinkA=0, shrinkB=0, lw=0.95,
                 )
                 ax.scatter([center, center], [low, high], color=TEAL, s=7, zorder=5, lw=0)
-        label(ax, 6.40, high, r"$M$", ha="left", color=GRAY, fontsize=7.6)
-        label(ax, 6.40, low, r"$1$", ha="left", color=GRAY, fontsize=7.6)
+        label(ax, 6.40, high, r"$M-1$", ha="left", color=GRAY, fontsize=7.6)
+        label(ax, 6.40, low, r"$0$", ha="left", color=GRAY, fontsize=7.6)
         if periodic:
             label(ax, 4.72, low - 0.17, "Wrap in sample and both leads", ha="left", color=GRAY, fontsize=7.3)
 
@@ -114,7 +114,7 @@ def workflow(ax):
     boxes = [
         ("Disorder sample", r"Draw $\{V_{n,y}\}$", "at fixed $D,W$"),
         ("Lead embedding", r"Compute $\Sigma_{\mathrm{L}},\Sigma_{\mathrm{R}}$", "at $E_F$"),
-        ("Green function", r"Recurse for $G^r_{L1}$", "Sparse fallback"),
+        ("Green function", r"Recurse for $G^r_{L-1,0}$", "Sparse fallback"),
         ("Caroli trace", r"$g=G/(e^2/h)$", "for this sample"),
         ("Statistics", r"$\langle g\rangle$, $\exp\langle\ln g\rangle$", r"Scan $W$, $M$, or $E_F$"),
     ]

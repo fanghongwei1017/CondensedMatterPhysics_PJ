@@ -214,7 +214,7 @@ def main():
     ax.plot(W_vals, m_bar["sigma_y"], ":", color="#9467bd", lw=2.4, label="SCBA: $\\sigma_y$ (与 $\\sigma_x$ 完全重合)")
     ax.plot(W_vals, m_1st_comm, "-.", color="#555555", lw=1.2, label="一阶玻恩: $m \\mp (W^2/12)I(m)$")
     ax.plot(W_vals, m_1st_anti, "-.", color="#555555", lw=1.2)
-    ax.axhline(2.0, color="#d62728", ls=":", lw=1.5, label="拓扑反转边界 $\\bar{m} = 2$")
+    ax.axhline(2.0, color="#d62728", ls=":", lw=1.5, label="质量反转参考 $\\bar{m} = 2$")
     ax.axvline(Wc_scba, color="#1f77b4", ls=":", lw=1.2)
     ax.set_xlim(0.0, 5.5)
     ax.set_ylim(1.35, 3.25)
@@ -228,24 +228,23 @@ def main():
     ax = axes[0, 1]
     ax.plot(W_vals, im_sigma0["sigma_0"], "o-", markersize=3.5, color="#1f77b4", lw=1.8, label="$\\sigma_0,\\ \\sigma_z$: $-\\mathrm{Im}\\,\\Sigma_0(0)$")
     ax.plot(W_vals, im_sigma0["sigma_x"], "s-", markersize=3.5, color="#2ca02c", lw=1.8, label="$\\sigma_x,\\ \\sigma_y$: $-\\mathrm{Im}\\,\\Sigma_0(0)$")
-    ax.axvline(Wc_scba, color="#d62728", ls="--", lw=1.3, label=f"能带反转点 $W_c \\approx {Wc_scba:.2f}$")
+    ax.axvline(Wc_scba, color="#d62728", ls="--", lw=1.3, label=f"质量反转参考 $W_* \\approx {Wc_scba:.2f}$")
     ax.set_xlabel("无序全宽 $W$")
     ax.set_ylabel("散射展宽 $-\\mathrm{Im}\\,\\Sigma_0(E=0)$")
-    ax.set_title("(b) 零能态散射虚部：区分谱隙区 (TAI-I) 与无谱隙区")
+    ax.set_title("(b) 零能自能虚部（有限展宽）")
     ax.legend(fontsize=8.5, loc="upper left")
     ax.grid(True, alpha=0.25)
 
     # (c) (W, m) 平面上的 SCBA 拓扑相界
     ax = axes[1, 0]
-    ax.plot(Wc_scba_curve, m_grid, "o-", color="#1f77b4", lw=2.0, markersize=4, label="SCBA 相界 ($\\bar{m}=2$)")
+    ax.plot(Wc_scba_curve, m_grid, "o-", color="#1f77b4", lw=2.0, markersize=4, label="SCBA 参考线 ($\\bar{m}=2$)")
     ax.plot(Wc_1st_curve, m_grid, "--", color="#ff7f0e", lw=1.8, label="一阶玻恩 $W_c = \\sqrt{12(m-2)/I(m)}$")
-    ax.fill_betweenx(m_grid, Wc_scba_curve, 6.0, color="#e6f2ff", alpha=0.7, label="预测 TAI 区域 ($\\sigma_0, \\sigma_z$)")
     ax.axhline(2.2, color="#d62728", ls=":", lw=1.3, label="默认参数 $m = 2.2$")
     ax.set_xlim(0.0, 6.0)
     ax.set_ylim(2.0, 2.8)
     ax.set_xlabel("无序全宽 $W$")
     ax.set_ylabel("洁净质量参数 $m$")
-    ax.set_title("(c) $(W, m)$ 平面上的无序诱导拓扑相界")
+    ax.set_title("(c) $(W, m)$ 平面上的质量反转参考线")
     ax.legend(fontsize=8.3, loc="upper left")
     ax.grid(True, alpha=0.25)
 

@@ -1,0 +1,95 @@
+% !TEX program = xelatex
+% ==================== B 线独立可编译交付版（完整物理无页数压缩版，无附录 D） ====================
+\documentclass[aps,prb,reprint,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage[UTF8, scheme=plain]{ctex}
+\usepackage{amsmath, amssymb, amsfonts, bm}
+\usepackage{graphicx}
+\graphicspath{{../../figs/trackB/}{../figs/trackB/}{./}}
+\usepackage{xcolor}
+\usepackage[colorlinks=true, linkcolor=navyblue, citecolor=tealblue, urlcolor=tealblue]{hyperref}
+
+\definecolor{navyblue}{RGB}{20, 56, 98}
+\definecolor{tealblue}{RGB}{24, 102, 156}
+
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\appendixname}{附录}
+\def\bibsection{\section*{参考文献}}
+\linespread{1.15}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+
+\begin{document}
+
+\title{无序的矩阵结构与拓扑安德森绝缘体：B 线（量子输运与实空间波场诊断）完整交付稿}
+
+\author{B 线成员（量子输运与散射拓扑）}
+\affiliation{凝聚态物理课程论文 T04 小组 $\cdot$ 对应合稿第 II.B, III.B--C, IV.B, V.A, VI 节与附录 B}
+
+\date{\today}
+
+\begin{abstract}
+本文件为 T04 课题 B 线（量子输运数值）独立编译交付的完整物理版 PRB 双栏论文模块（与全组合稿版共享同一套 \texttt{B\_*.tex} 源文件、共同记号 $G\ (e^2/h)$ 与全部矢量组图）。内容完整涵盖：洁净典型手性边缘态诞生机理与半无限电极谷动量匹配物理、递归格林函数（RGF）与散射拓扑绕数方法、四种 Pauli 无序主扫描与一般厄米矩阵代数/单轨道能窗移动/连续轨道混合检验、二维实空间有向键流与稳态注入波束成像、条带—圆柱配对几何手术与 $L=1920$ 超长条带跨边衰减标度、强无序端乘性对数正态统计与 A 类（$\sigma_0$）/ D 类（$\sigma_z$）尺寸标度及对称性破缺实验，以及螺旋光子波导阵列与双节点有源拓扑电路中的可检验预言。
+\end{abstract}
+
+\maketitle
+
+\section{共同模型、典型手性边缘态与量子输运方法}
+\label{sec:A_model}
+\label{sec:A_born}
+\label{sec:C_chern}
+\label{sec:C_dos}
+
+\subsection{共同模型约定与典型手性边缘态边界方程回顾}
+本模块严格遵循全组冻结的二维正方晶格 Qi--Wu--Zhang (QWZ) 模型约定~\cite{QWZ2006}：动量空间洁净哈密顿量为 $H_0(\bm{k}) = \sin k_x\,\sigma_x + \sin k_y\,\sigma_y + (m + \cos k_x + \cos k_y)\sigma_z$，实空间紧束缚总哈密顿量为：
+\begin{equation}
+  \begin{aligned}
+    H = \sum_{\bm{r}}\Big[&c_{\bm{r}}^\dagger\big(m\sigma_z + V_{\bm{r}}D\big)c_{\bm{r}} \\
+    &+ \big(c_{\bm{r}+\hat{\bm{x}}}^\dagger T_x c_{\bm{r}} + c_{\bm{r}+\hat{\bm{y}}}^\dagger T_y c_{\bm{r}} + \mathrm{h.c.}\big)\Big],
+  \end{aligned}
+  \label{eq:real_H}
+\end{equation}
+其中向前跃迁为 $T_\mu = \frac{1}{2}(\sigma_z + \ii\sigma_\mu)\ (\mu=x,y)$，独立随机势 $V_{\bm{r}} \sim \mathrm{Uniform}[-W/2, W/2]$，无序结构矩阵覆盖纯 Pauli 通道 $D \in \{\sigma_0, \sigma_z, \sigma_x, \sigma_y\}$、单轨道投影 $D_{A,B}=(\sigma_0\pm\sigma_z)/2$ 及连续混合 $D(\theta)=\cos\theta\,\sigma_z+\sin\theta\,\sigma_x$，主扫描固定平庸起点 $m = 2.2,\ E_F = 0$。在 $(\pi,\pi)$ 谷连续极限 $H_0(\pi+\bm{q}) \simeq vq_x\sigma_x + vq_y\sigma_y + [(m-2)+\frac{1}{2}q^2]\sigma_z$（$v=-1$）下，沿 $y\in[0,L_y]$ 截断边界将体内反转质量 $M_{\mathrm{in}}=m-2<0$ 与外侧真空 $M_{\mathrm{out}}>0$ 构成质量变号畴壁~\cite{JackiwRebbi1976}［物理图像见图~\ref{fig:schem_edge_valley}(a,b)］，代入 $q_y \to -\ii\partial_y$ 得横向束缚解与精确线性手性色散（详细推导见合稿第 II.A 节）：
+\begin{equation}
+  \psi_\lambda(y) = \mathcal{N}\exp\!\left[\frac{\lambda}{v}\int_{y_{\mathrm{edge}}}^y M(y')\,\dd y'\right]\chi_\lambda,\quad \sigma_x\chi_\pm = \pm\chi_\pm,
+  \label{eq:jr_edge}
+\end{equation}
+\begin{equation}
+  \begin{aligned}
+    E_{\mathrm{bot}}(q_x) &= +q_x,\quad v_{x,\mathrm{bot}} = +1\ (\lambda=-1,\ \text{下边朝右}), \\
+    E_{\mathrm{top}}(q_x) &= -q_x,\quad v_{x,\mathrm{top}} = -1\ (\lambda=+1,\ \text{上边朝左}).
+  \end{aligned}
+  \label{eq:edge_chiral_v}
+\end{equation}
+对无序有效介质，自洽玻恩近似（合稿第 III.A 节）给出零散射率质量反转参考阈值 $W_* = \sqrt{12|m-2|/I(2)} = 2.49707$ 及 $m=2.2$ 对角无序零能散射率开启点 $W_\Gamma = 4.854$。
+
+\input{B_sec2_method}
+
+\section{弱至中等无序：矩阵结构选择定则与拓展检验}
+\input{B_sec3_weak}
+
+\section{平台的手性拓扑边缘起源与长程传播}
+\input{B_sec4_edge}
+
+\section{强无序端：乘性统计、A 类局域与 D 类分道}
+\input{B_sec5_strong}
+
+\input{B_sec6_exp_conclusion}
+
+\appendix
+\section{单轨道能窗限制代数关系（与 A 线共享基准）}
+\label{app:A_born}
+记洁净半能隙 $\Delta = m - 2 > 0$ 及一阶玻恩幅值 $A = W^2 I(m)/12$，由式~\eqref{eq:general_D_alg} 有 $\bar{m} \simeq m - sA$ 与有效化学势 $\bar{E} \simeq E_F + \varepsilon A$。要求费米能落入反转有效能隙 $|\bar{E}| < 2 - \bar{m}$ 等价于 $\Delta - (s + \varepsilon)A < E_F < -\Delta + (s - \varepsilon)A$：对 $D_A = \mathrm{diag}(1,0)$ 有 $(s,\varepsilon) = (1/2, 1/2)$，消去 $A$ 得与无序强度无关的上界 $E_F < -\Delta = -0.20$；对 $D_B = \mathrm{diag}(0,1)$ 对称得下界 $E_F > +\Delta = +0.20$。
+
+\input{B_appendix}
+
+\bibliographystyle{apsrev4-2}
+\bibliography{refs_t04}
+
+\end{document}

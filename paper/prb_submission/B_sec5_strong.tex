@@ -1,0 +1,42 @@
+% ==================== 第 V.A 节：B 线强无序乘性统计、尺寸标度与对称性破缺实验 ====================
+\subsection{乘性透射统计、尺寸标度与粒子–空穴对称性破缺检验}
+\label{sec:B_strong}
+
+当无序强度进一步增大越过 $W \approx 5.5\text{--}6.0$、中等无序手性边缘平台瓦解后，单粒子自洽玻恩有效介质近似彻底失效，而 $\sigma_0$ 与 $\sigma_z$ 两条在弱无序端携手同行的对角通道呈现出截然相反的强无序输运规律（全区间物相全景与微观机理见图~\ref{fig:schem_phases_classD}，数值标度结果见图~\ref{fig:B_strong} 与图~\ref{fig:B_strong_mech}）。
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{prb_schem_phases_and_classD.pdf}
+  \caption{跨越全无序强度的物相演化全景图及有限宽跨边隧穿与强无序 D 类零能模逾渗的微观机理。(a) 平庸起点 $m=2.2,\ E_F=0$ 下三种矩阵无序通道跨越 $W\in[0,15]$ 的相结构对照：$\sigma_0$（A 类）与 $\sigma_z$（D 类）在弱至中等无序端共同经历 TAI-I 与 TAI-II，但在 $W\gtrsim 6$ 后分道为 A 类指数局域绝缘体与 D 类零能扩散退局域相（直至 $W_{c,\mathrm{D}}\approx 12.5$ 后最终局域化）。(b) 平台区超长条带（$W=4,\ L\gg M$）的有限宽跨边背散射图像：$\sigma_0$ 破缺粒子–空穴对称性（PHS）产生的体内稀有零能水坑态充当跨边隧穿“踏脚石”，而精确 PHS 保护 $\sigma_z$ 免受该衰减。(c) 强无序端（$W=8.5$）随机质量场 $M(\bm{r})=(m-2)+V_{\bm{r}}$ 中的负质量拓扑岛（$M(\bm{r})<0$）：岛边界畴壁束缚的 Majorana--Shockley 零能准粒子模在 $E_F=0$ 处共振耦合形成贯穿样品的逾渗网络；一旦微调 $E_F\neq 0$（超出相干长度 $L_E$）或加入对称动能项 $-t_0(\cos k_x+\cos k_y)\sigma_0$ 破缺 PHS，共振链路立即失谐断裂并坍缩回 A 类安德森局域相。}
+  \label{fig:schem_phases_classD}
+\end{figure*}
+
+\textbf{1. 乘性透射级联与对数正态统计物理［图~\ref{fig:B_strong_mech}(a)］：}在深入对比标度前，必须从微观透射规律阐明为何强无序区必须采用几何平均（典型电导 $G_{\mathrm{typ}}$）作为相诊断序参量~\cite{Anderson1980Log, EversMirlin2008}。在局域化长度 $\xi_{\mathrm{loc}} \ll L$ 的强无序样品中，将纵向长 $L$ 划分为 $K \sim L/\xi_{\mathrm{loc}}$ 段串联散射块，量子相位退相干后总透射近似服从\textbf{乘性级联} $G/(e^2/h) \sim \prod_{j=1}^K T_j$；取对数并应用中心极限定理，对数电导渐近服从正态分布 $\ln[G/(e^2/h)] \sim \mathcal{N}(-2L/\xi_{\mathrm{loc}},\,\sigma_{\ln G}^2)$（其中方差 $\sigma_{\ln G}^2 \propto L/\xi_{\mathrm{loc}}$ 随长度发散）。由对数正态矩关系：
+\begin{equation}
+  \begin{aligned}
+    G_{\mathrm{typ}} &= \frac{e^2}{h}\,\ee^{\langle\ln[G/(e^2/h)]\rangle}, \\
+    \langle G\rangle &\sim G_{\mathrm{typ}}\exp\!\left(\frac{1}{2}\sigma_{\ln G}^2\right) \gg G_{\mathrm{typ}},
+  \end{aligned}
+  \label{eq:lognormal_moments}
+\end{equation}
+算术平均 $\langle G\rangle$ 被指数级稀有的准共振隧穿样本（单样本 $G\sim \mathcal{O}(1)$）严重劫持而偏离真实局域化尺度。图~\ref{fig:B_strong_mech}(a) 在 $M=40,\ L=120$ 的 $\sigma_0$ 周期圆柱上直观展示了这一统计分离：在退出平台的临界—局域过渡区（如 $W=6.5,\ 7.0$），少数临界穿透构型（单样本最大值达 $0.997\,e^2/h$）将算术平均拉高至 $\langle G\rangle \approx 0.066\text{--}0.084\,e^2/h$，而典型电导已稳定回落至 $G_{\mathrm{typ}} \approx 0.0052\text{--}0.017\,e^2/h$，至 $W=8.0$ 更跌落至 $1.79\times 10^{-3}\,e^2/h$（对数方差高达 $\operatorname{Var}(\ln G) \approx 9.93$）。
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{prb_B_strong_scaling.pdf}
+  \caption{强无序端 $\sigma_0$（Altland--Zirnbauer A 类）与 $\sigma_z$（D 类）的分道尺寸标度与费米能敏感性（$m=2.2$）。(a) 固定对称点 $E_F=0$、$W=8.5$ 及长宽比 $L=3M$（$M=20,40,60,80$，每点 160 个配对无序场）下开边条带与周期圆柱的典型电导 $G_{\mathrm{typ}}$。(b) 随机质量无序 $\sigma_z$ 在 $6 \le W \le 12$ 区间开边条带 $G_{\mathrm{typ}}(M)$ 的反常增长流向（每点 160 个样本）。(c) 超强无序区间 $11 \le W \le 15$ 下 $\sigma_z$ 开边条带（每点 120 个样本）从增长流向指数安德森局域化的反转。(d) $60\times 180$ 开边条带（每点 160 个配对样本）在 $W=7.0, 8.5$ 下 $G_{\mathrm{typ}}$ 随费米能 $E_F$ 微调的雪崩响应对比。}
+  \label{fig:B_strong}
+\end{figure*}
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{prb_B_strong_mechanisms.pdf}
+  \caption{强无序区的对数统计特性、接触对称性核验与显式粒子–空穴对称性破缺检验（$m=2.2,\ E_F=0$）。(a) 标量无序 $D=\sigma_0$ 周期圆柱（$M=40,\ L=120$，每点 $100\text{--}200$ 个样本）跨越平台终结区时算术平均 $\langle G\rangle$ 与典型电导 $G_{\mathrm{typ}}$ 的重尾偏离。(b) 随机质量无序 $D=\sigma_z$ 开边条带（$L=3M$）对数电导方差 $\operatorname{Var}[\ln(G/(e^2/h))]$ 在扩散退局域区（$W\le 12$，随 $M$ 收敛下降）与超强局域区（$W\ge 13$，随 $M$ 急剧发散）的反向标度。(c) $W=8.5,\ \sigma_z$ 周期圆柱连接掺杂 QWZ 引线与严格保持粒子–空穴对称性的半填充 $\sigma_z$ 链引线的配对核验（$N=64$），及 $N=160$ 圆柱平均电导的 $\ln M$ 加权线性拟合。(d) 加入显式破缺粒子–空穴对称性的次近邻/标量动能微扰 $H_{\mathrm{kin}} = -t_0(\cos k_x+\cos k_y)\sigma_0$ 后，$W=8.5,\ \sigma_z$ 周期圆柱从退局域增长立即反转为指数安德森局域化。}
+  \label{fig:B_strong_mech}
+\end{figure*}
+
+\textbf{2. $W=8.5$ 配对尺寸标度与对称电极核验［图~\ref{fig:B_strong}(a) 与图~\ref{fig:B_strong_mech}(c)］：}在精确对称中心 $E_F = 0$、$W = 8.5$ 处固定二维长宽比 $L = 3M$（$M = 20, 40, 60, 80$，每组 160 个配对无序场）考察有限尺寸流向［图~\ref{fig:B_strong}(a)］。对于破坏粒子–空穴对称性的标量无序 $\sigma_0$（A 类），开边条带的典型电导由 $M=20$ 的 $5.8\times 10^{-4}\,e^2/h$ 单调指数衰减三个数量级至 $M=80$ 的 $4.7\times 10^{-7}\,e^2/h$；闭合为周期圆柱后同样由 $8.4\times 10^{-4}\,e^2/h$ 衰减至 $3.1\times 10^{-6}\,e^2/h$，呈现标准的整数量子霍尔转变后安德森绝缘体标度。与之形成鲜明反差，严格保持粒子–空穴对称性的随机质量无序 $\sigma_z$（D 类）即便在完全消除物理边缘的周期圆柱上，其典型电导仍随尺寸呈现出稳健的上升趋势：$0.091 \to 0.191 \to 0.185 \to 0.230\,e^2/h$（开边条带为 $0.109 \to 0.214 \to 0.207 \to 0.267\,e^2/h$）！为彻底排除标准引线中标量掺杂 $u_{\mathrm{lead}}=-1$ 在接触端面破缺对称性可能引入的伪影，我们将左右电极替换为严格满足 $\sigma_x H_{\mathrm{lead}}^*\sigma_x = -H_{\mathrm{lead}}$ 的半填充一维 $\sigma_z$ 链阵列［图~\ref{fig:B_strong_mech}(c)］：在完全相同的 64 组圆柱随机场上，对称电极同样给出 $0.137 \to 0.255 \to 0.182 \to 0.221\,e^2/h$，确证零能强无序体透射源自样品体态本征性质。对 160 样本圆柱算术平均做 $\langle G\rangle = a + b\ln(M/40)$ 加权最小二乘拟合，全宽度区间 $M\in[20,80]$ 给出正斜率 $b = +0.104 \pm 0.025$（截距 $a = 0.371 \pm 0.017$），与二维 D 类非线性 $\sigma$ 模型单圈重整化群预言的对数电导增长定性吻合~\cite{SenthilFisher2000, Medvedyeva2010}；同时我们也严谨指出，若仅截取 $M\in[40,80]$ 三点拟合则斜率为 $0.000 \pm 0.057$，说明在 $L=3M \le 240$ 的有限晶格窗口内尚不足以单独区分渐近对数发散与有限坪值，需结合下方更宽参数与破缺实验综合锁定其 D 类本质。
+
+\textbf{3. 退局域区上界、超强无序最终局域化与对数方差反转［图~\ref{fig:B_strong}(b,c) 与图~\ref{fig:B_strong_mech}(b)］：}跨越 $6 \le W \le 15$ 的系统标度扫描清晰勾勒出 $\sigma_z$ 通道的完整强无序相图。在中等强无序窗口 $6 \le W \le 12$ 内［图~\ref{fig:B_strong}(b)］，$G_{\mathrm{typ}}(M)$ 在所有测试宽度 $M=20 \to 80$ 上一致向上流动（例如 $W=10$ 时由 $0.0165$ 增至 $0.104\,e^2/h$，$W=12$ 时由 $3.0\times 10^{-4}$ 增至 $4.4\times 10^{-3}\,e^2/h$）；但一旦越过临界区间 $W \in (12, 13)$ 进入超强无序端［图~\ref{fig:B_strong}(c)］，尺寸流向发生戏剧性反转：在 $W=13$ 处 $G_{\mathrm{typ}}$ 由 $M=20$ 的 $1.70\times 10^{-9}$ 崩塌六个数量级至 $M=80$ 的 $1.82\times 10^{-15}\,e^2/h$，至 $W=15$ 更从 $1.9\times 10^{-17}$ 暴跌至 $4.7\times 10^{-45}\,e^2/h$！图~\ref{fig:B_strong_mech}(b) 的对数电导方差 $\operatorname{Var}(\ln G)$ 同步展现出精准的临界分界：在 $W \le 12$ 一侧，随样品增大通道自平均增强，方差随 $M$ 单调收窄（如 $W=10$ 由 $13.4$ 降至 $5.10$）；而在 $W \ge 13$ 一侧，方差随 $M$ 急剧发散（$W=13$ 由 $40.0$ 增至 $102.7$，$W=15$ 飙升至 $449$），严格证实随机质量 QWZ 模型在超强无序下最终仍发生二维 D 类金属—安德森绝缘体相变~\cite{Medvedyeva2010, Wang2021}。
+
+\textbf{4. 费米能微调雪崩与显式粒子–空穴对称破缺微扰［图~\ref{fig:B_strong}(d) 与图~\ref{fig:B_strong_mech}(d)］：}最后两项对照实验直接锁死了粒子–空穴对称性（PHS）的因果决定作用。其一，在 $60\times 180$ 配对开边条带上将费米能从对称中心 $E_F=0$ 微调至 $10^{-4}, 10^{-3}, 10^{-2}, 0.05$［图~\ref{fig:B_strong}(d)］：已破坏 PHS 的 $\sigma_0$ 通道在 $W=7.0$（$G_{\mathrm{typ}}\approx 0.08\text{--}0.11\,e^2/h$）与 $W=8.5$（$\approx 4\times 10^{-6}\,e^2/h$）下对能量微移完全无感；反观 $\sigma_z$ 通道（$W=8.5$），仅偏离 $\Delta E_F = 10^{-4}$（不足无序全宽的八万分之一！）其典型电导便由 $0.207\,e^2/h$ 腰斩逾半至 $0.0803\,e^2/h$，在 $E_F=10^{-3}$ 处跌至 $0.0277\,e^2/h$，至 $E_F=0.05$ 暴跌五个数量级至 $5.1\times 10^{-6}\,e^2/h$，与同尺寸 $\sigma_0$ 的局域本底彻底汇合！从介观扩散物理看，有限能量 $E_F \neq 0$ 在粒子与空穴散射振幅之间引入相位失谐角 $\delta\phi \sim E_F\tau_{\mathrm{dwell}}/\hbar$，定义了粒子–空穴相干长度 $L_E \sim \sqrt{\hbar\mathcal{D}/|E_F|}$（$\mathcal{D}$ 为扩散常数）；当样品长度 $L \gg L_E$ 时，D 类量子干涉反局域化保护被截断并交叉回退至 A 类局域化~\cite{AltlandZirnbauer1997, Fulga2020}。其二，即使严格保持零能 $E_F=0$，只要在晶格洁净哈密顿量中显式加入固态材料普遍存在的轨道对称动能项 $H_{\mathrm{kin}}(\bm{k}) = -t_0(\cos k_x + \cos k_y)\sigma_0$（由于 $\sigma_x\sigma_0\sigma_x = +\sigma_0$，任意 $t_0 \neq 0$ 在整个布里渊区破缺粒子–空穴反对称性）［图~\ref{fig:B_strong_mech}(d)］：在 $W=8.5$ 周期圆柱上，仅开启极微弱的 $t_0 = 0.05$，尺寸流向便立即从 $t_0=0$ 的稳健增长（$0.086 \to 0.249\,e^2/h$）翻转为单调指数衰减（$6.94\times 10^{-3} \to 3.79\times 10^{-4}\,e^2/h$），在 $t_0 = 0.12$ 下更衰减至 $M=80$ 的 $1.61\times 10^{-5}\,e^2/h$。这一正反闭环证明：强无序零能体导电是严格受精确粒子–空穴对称性保护的二维 D 类量子临界/扩散现象。

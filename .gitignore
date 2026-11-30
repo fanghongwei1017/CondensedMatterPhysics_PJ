@@ -11,6 +11,7 @@ Thumbs.db
 *.npz.tmp
 /rerun-data/
 
+# LaTeX build intermediates
 *.aux
 *.bbl
 *.blg
@@ -24,6 +25,5 @@ Thumbs.db
 *.toc
 *.xdv
 *Notes.bib
-/paper/trackB/main.pdf
-/paper/trackB/appendix_only.pdf
-/from_scratch/TrackB_lecture_build.pdf
+/paper/prb_submission/main_prb.pdf
+/paper/prb_submission/trackB_standalone.pdf

@@ -92,7 +92,7 @@ conda run --name t04-b-transport python -m trackB.verify_kwant
 本机验证用 Python 3.12.16、NumPy 2.5.5、SciPy 1.18.1、Kwant 1.5.0。在另一台已安装 Conda 的机器上可以按环境文件安装。
 
 ```powershell
-conda env create -f trackB/environment.yml
+conda create --name t04-b-transport --solver classic --override-channels -c conda-forge --file trackB/environment.yml
 ```
 
 只看一个样品时，在命令末尾加 `--mass 1.8`。查看两格宽的一列是什么样，可以用同一个环境打印它的 \(4\times4\) 矩阵。
@@ -124,7 +124,7 @@ conda run --name t04-b-transport --no-capture-output python -u -m trackB.run_swe
 conda run --name t04-b-transport python -m trackB.plot_results --additions-only
 conda run --name t04-b-transport python -X utf8 -m trackB.verify_eta --bulk-size
 conda run --name t04-b-transport python -m trackB.verify_disorder --additions
-conda run --name t04-b-transport python figs/trackB/B-refined-plots.py
+conda run --name t04-b-transport python figs/trackB/build_prb_trackB_figures.py
 conda run --name t04-b-transport python figs/trackB/B-device-schematic.py
 ```
 
@@ -141,18 +141,49 @@ conda run --name t04-b-transport python figs/trackB/B-device-schematic.py
 | `data/trackB/B_scan_additions.csv` | 57 个新增参数点的汇总，包括电导和对数电导的统计量及稀疏回退次数。对应原始数据为 `B_bulk_size_*.npz` 和 `B_refinement_*.npz`。 |
 | `data/trackB/B_bulk_eta_check.csv` | \(W=8.5\) 随机质量圆柱在 \(M=20,80\) 各取 32 个无序实现，配对比较两种样品展宽。 |
 | `data/trackB/B_added_Kwant_check.csv` | 新增扫描的三个指定样本与 Kwant 的逐项核对。 |
-| `figs/trackB/B-refined-plots.py`、`figs/trackB/B-device-schematic.py` | 生成补算结果图与输运器件示意图。 |
-| `figs/trackB/` | 全部图的 PDF、教学图的 PNG 和 [图题](../figs/trackB/图题.md)。 |
-| `paper/trackB/` | REVTeX 双栏输运稿、独立编译附录与参考文献。 |
+| `figs/trackB/build_prb_*.py`、`figs/trackB/B-device-schematic.py` | 生成论文全部 PRB 组图、物理机制原理图与输运器件示意图。 |
+| `figs/trackB/` | 论文全部 16 幅矢量图 PDF、预览 PNG 和 [图件索引](../figs/trackB/README.md)。 |
+| `paper/prb_submission/` | 中文 PRB 双栏合稿主框架、B 线独立交付版源码与参考文献（见 [合稿说明](../paper/prb_submission/README_合稿说明.md)）。 |
 
 正式扫描的样品展宽为 \(\eta_s=10^{-8}\)，默认引线展宽为 \(\eta_\ell=10^{-12}\)。轨道选择性无序在 \(E_F=-0.3\) 处用 \(\eta_\ell=10^{-11}\)，使引线消元稳定。Wang 对表的理想导线采用解析自能。开边样品的引线用 López Sancho 消元，圆柱引线按离散横向动量求同一表面问题。对提示病态的递归样品，用同一能量和自能直接分解整个样品的稀疏矩阵。比如 \(W=6\) 的一个 \(\sigma_z\) 圆柱样本，初次递推给出约 6.04，全样品求解给出约 0.00262716，后者与 Kwant 相差 \(5.1\times10^{-11}\)。G 的大小在代码和图中以 \(e^2/h\) 作单位，Wang 热输运单独标出单位。
 
 展宽核对用相同的无序场将 \(\eta_s\) 降低一个数量级。在 \(W=8.5\)、\(E_F=0\) 时，三个宽度的典型值变化都小于 0.5%，尺寸增长趋势保留。在 \(W=13\) 时的极小透射对展宽更敏感，随尺寸下降的趋势保留。
 
-在 `paper/trackB` 目录编译输运稿及独立附录。
+## 本轮评审补算
+
+从项目根目录运行。新增无序回合沿用已记录的种子规则。
+
+~~~powershell
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:OMP_NUM_THREADS = '1'
+conda run --name t04-b-transport --no-capture-output python -u -m trackB.review_sweeps --workers 4
+conda run --name t04-b-transport python -m trackB.review_sweeps --verify-cylinders
+conda run --name t04-b-transport --no-capture-output python -u -m trackB.review_contacts --workers 4
+conda run --name t04-b-transport python -m trackB.review_controls
+conda run --name t04-b-transport python -m trackB.review_scba
+conda run --name t04-b-transport python -m trackB.review_current
+conda run --name t04-b-transport python -m trackB.review_strong
+conda run --name t04-b-transport python from_scratch/stage2_scba_and_symmetry.py
+~~~
+
+圆柱偶宽／奇宽、拓扑侧宽度扫描、对称金属引线对照共新增 46 个器件参数点、4,456 个无序样本。
+逐样本文件以 `B_review_cylinder_`、`B_review_reverse_`、`B_review_contacts_g_` 开头。
+`B_review_summary.csv` 和 `B_review_contacts_summary.csv` 汇总对应结果，
+`B_review_cylinder_kwant.csv` 记录圆柱对照的独立验证。
+SCBA 重排残差及虚部阈值复算见 `B_review_scba_*.csv`。
+键电流数据见 `B_review_current.npz`。强无序尺寸、方差、能量数据和斜率复统计见
+`B_review_strong_*.csv`。图以 `B-review-` 开头。
+
+## 深度评审补算：广义双不变量、散射拓扑证明与现实实验对应物
+
+以下命令复现广义二阶玻恩双不变量 \((s(D),\varepsilon(D))\) 与粒子--空穴破缺检验、超越 \(g\approx 1\) 的三项纯输运拓扑证明（固定宽度长程标度 \(L=40\text{--}1920\)、双向注入手性电流、Fulga--Hassler--Akhmerov 散射矩阵反射绕数 \(Q\)），以及螺旋光子波导阵列与有源二维 QWZ 拓扑电路的微观模拟：
 
 ```powershell
-latexmk -pdf main.tex appendix_only.tex
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:OMP_NUM_THREADS = '1'
+conda run --name t04-b-transport python -m trackB.review_generalized_born
+conda run --name t04-b-transport python -m trackB.review_topology_proof
+conda run --name t04-b-transport python -m trackB.photonic_counterpart
 ```
 
-项目计划要求组员能独立解释和核对自己的工作。本目录保存 AI 协助生成并运行的复现稿。成员的实际贡献与课程要求的披露以最终核实为准。
+对应输出数据保存在 `data/trackB/B_generalized_born.json`、`data/trackB/B_topology_proof.json` 和 `data/trackB/B_photonic_counterpart.json`；论文最终双栏组图与物理机制原理图统一由 `figs/trackB/build_prb_*.py` 生成。全组参数与记号约定参见 [课程论文约定与计划](../docs/T04-课程论文-约定与计划.md)。

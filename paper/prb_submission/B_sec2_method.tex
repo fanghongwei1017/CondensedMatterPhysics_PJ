@@ -1,0 +1,56 @@
+% ==================== 第 II.B 节：B 线开放量子输运母方程、引线匹配与散射观测量 ====================
+\subsection{开放量子输运母方程、引线谷动量匹配与散射观测量}
+\label{sec:B_method}
+
+为在不做任何散射图截断的前提下精确测定有限样品的边缘与体导电响应，我们将纵向长 $L$ 列（$x = 0, 1, \dots, L-1$）、横向宽 $M$ 行（$y = 0, 1, \dots, M-1$，每列含 $2M$ 个轨道自由度）的无序 QWZ 晶格左右两端接入洁净半无限理想引线（图~\ref{fig:B_device}）。整个开放散射体系由统一的推迟格林函数精确母方程支配：
+\begin{equation}
+  \Big[(E + \ii\eta_s)\mathbb{I} - H_0 - H_{\mathrm{dis}} - \Sigma_L(E) - \Sigma_R(E)\Big]G^R(E) = \mathbb{I}.
+  \label{eq:master_gf}
+\end{equation}
+在按列分块表象中，从第 $x$ 列到第 $x+1$ 列的正向跃迁块为 $V_{+x} = \mathbb{I}_M \otimes T_x$（注意因 $T_x = \frac{1}{2}(\sigma_z + \ii\sigma_x)$ 非厄米，$V_{+x} \neq V_{+x}^\dagger$）。对半无限左引线（$x \le -1$）与右引线（$x \ge L$）实施分块高斯消元（Schur 补），无穷维引线被零近似折叠为仅作用在样品首列（$x=0$）与末列（$x=L-1$）上的推迟自能矩阵：
+\begin{equation}
+  \Sigma_L(E) = V_{+x}\,g_L(E)\,V_{+x}^\dagger, \quad
+  \Sigma_R(E) = V_{+x}^\dagger\,g_R(E)\,V_{+x},
+  \label{eq:lead_self_energy}
+\end{equation}
+其中半无限引线端面表面格林函数 $g_{L,R}(E)$ 通过 López--Sancho 快速双倍层消元算法迭代求得~\cite{LopezSancho1985}。
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{prb_schem_edge_and_valley.pdf}
+  \caption{洁净 QWZ 晶格微观跃迁、边界质量畴壁手性锁死与半无限引线谷动量匹配的物理图像。(a) 含 $A,B$ 两轨道的原胞紧束缚网络：正向非厄米手性跃迁 $T_{x,y} = \frac{1}{2}(\sigma_z+\ii\sigma_{x,y})$ 与局域矩阵无序 $V_{\bm{r}}D$，上下真空截断边界分别承载向左（$\chi_+$）和向右（$\chi_-$）的单向边缘流。(b) 沿横向坐标 $y$ 的 Jackiw--Rebbi 质量畴壁锁死机制：体内能带反转区（$M_{\mathrm{in}}=m-2<0$）与外侧真空（$M_{\mathrm{out}}>0$）在 $y=0, L_y$ 处发生符号翻转，平方可积条件筛除发散支（红虚线 $\times$），将上下边缘束缚态锁定在正交赝自旋本征态 $\chi_\mp$。(c) 二维布里渊区高对称狄拉克谷与 $k_y=\pi$ 截面引线匹配原理：$0<\bar{m}<2$ 的拓扑边缘态位于 $M_{\mathrm{BZ}}(\pi,\pi)$ 谷，匹配电极 $(m_{\mathrm{lead}}=2, u=-1)$ 在 $k_y=\pi$ 处具有实动量行波并实现完美透射（$T\to 1$），而失配电极 $(1,-2)$ 遭遇子带能隙发生界面倏逝反射。}
+  \label{fig:schem_edge_valley}
+\end{figure*}
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{prb_B_clean_and_leads.pdf}
+  \caption{洁净靶材料典型手性边缘态的微观结构与半无限电极谷动量匹配物理。(a) 洁净陈绝缘相 $m=1.5$（$M=30,\ C=-1$）的开边条带能谱 $E(k_x)$：$k_x=\pi$ 谷处诞生下边缘朝右（橙，$v_x=+1$）与上边缘朝左（蓝，$v_x=-1$）的两支线性手性边缘色散。(b) $k_x=\pi+0.12$ 处两个隙内边缘本征态的横向概率分布 $|\psi(y)|^2$：精确锁定在正交赝自旋分支 $\chi_\mp$（$\langle\sigma_x\rangle=\mp 1$）并吻合连续极限指数包络 $\propto \ee^{-2y/\xi}$（$\xi=2$）。(c) 掺杂 QWZ 引线在 $k_y=\pi$ 截面的体色散对比：匹配电极 $(m_{\mathrm{lead}}=2,u=-1)$ 以陡峭群速度穿过 $E=0$，而失配电极 $(1,-2)$ 全带落在 $\{-3,-1\}$ 导致界面倏逝反射。(d) 不同引线设置下的洁净条带电导 $G(m)$ 全区间扫描。}
+  \label{fig:B_clean_leads}
+\end{figure*}
+
+\textbf{洁净边缘态验证与电极谷动量匹配物理：}在耦合无序样品前，图~\ref{fig:B_clean_leads} 展示了洁净极限的边缘态微观结构及电极参数选择的决定性物理依据。在图~\ref{fig:B_clean_leads}(a,b) 中，$m=1.5,\ M=30$ 条带能谱在 $k_x=\pi$ 处精确生长出横跨体能隙的两支反向手性边缘模，在 $k_x = \pi + 0.12$ 处实测能量 $\pm 0.11971$、赝自旋期望 $\langle\sigma_x\rangle = \mp 1.0000$ 及指数局域包络与第~\ref{sec:A_model} 节微分方程解析解式~\eqref{eq:jr_edge}—\eqref{eq:edge_chiral_v} 严丝合缝。由于 $0 < \bar{m} < 2$ 区间的边缘态高度局域于横向动量 $k_y \approx \pi$ 谷附近，左引线若要在 $E_F = 0$ 无反射地注入电子，其自身在 $k_y = \pi$ 截面上必须具备穿过 $E=0$ 的实动量行波通道［原理见图~\ref{fig:schem_edge_valley}(c)，定量色散与电导扫描见图~\ref{fig:B_clean_leads}(c,d)］：若误选掺杂参数 $(m_{\mathrm{lead}}=1,\ u_{\mathrm{lead}}=-2)$，代入 $k_y=\pi$ 得 $E_{\mathrm{lead}}(k_x,\pi) = -2 \pm \sqrt{\sin^2 k_x + \cos^2 k_x} \equiv -2 \pm 1 \in \{-3,-1\}$，整条子带与 $E_F=0$ 隔开而仅有倏逝模，造成严重界面反射；反之，本文标准接触 $(m_{\mathrm{lead}}=+2,\ u_{\mathrm{lead}}=-1)$ 在 $k_y=\pi$ 处给出 $E_{\mathrm{lead},+}(k_x,\pi) = -1 + \sqrt{2+2\cos k_x}$，于 $k_x=\pm 2\pi/3$ 陡峭穿过零能，在整个 $0<m<2$ 及 $m=2.2$ TAI 区实现完美透射（洁净 $40\times 120$ 条带在 $m=1.8$ 给 $G=0.999966\,e^2/h$；紧邻临界点 $m=1.9$ 因穿透深度 $\xi=1/|m-2|=10$ 格点引发有限宽跨边重叠给 $0.9035\,e^2/h$；而在测试 $(0,0)$ 谷反转的 $m=-1$ 基准时对称取 $m_{\mathrm{lead}}=-2$ 即可同样完美匹配）。由于标量掺杂 $u_{\mathrm{lead}}=-1$ 在接触端面破缺粒子–空穴对称性，我们在第~\ref{sec:B_strong} 节中专门增设严格保持粒子–空穴对称的半填充 $\sigma_z$ 链引线进行独立对照~\cite{Fulga2020}。
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\columnwidth]{B-device-schematic.pdf}
+  \caption{两端量子输运器件与计算流程。(a) 宽 $M$、长 $L$ 的无序 QWZ 样品沿 $x$ 方向连接左右半无限引线自能 $\Sigma_{L,R}$。(b) 开边条带与横向周期圆柱（在样品与两侧引线中同步闭合 $y=M-1 \leftrightarrow 0$ 跃迁）的成对几何切换。(c) 单构型格林函数递推与多观测量系综统计流程。}
+  \label{fig:B_device}
+\end{figure}
+
+由母方程~\eqref{eq:master_gf} 采用按列递归格林函数（RGF）算法~\cite{MacKinnon1985, Datta1995}（结合病态样本稀疏主元 LU 回退，与 \texttt{Kwant}~\cite{GrothKwant2014} 核对精度优于 $7.3\times 10^{-9}$，见附录~\ref{app:B_transport}），我们提取四类互补物理观测量：
+\begin{enumerate}
+  \item \textbf{零温两端电导与典型值统计：}由引线线宽矩阵 $\Gamma_\alpha = \ii(\Sigma_\alpha - \Sigma_\alpha^\dagger)$ 及端到端块 $G^R_{L-1,0}$ 给出 Landauer--Fisher--Lee 电导~\cite{FisherLee1981, Datta1995}：
+  \begin{equation}
+    G(E_F) = \frac{e^2}{h}\Tr\!\Big[\Gamma_R\,G^R_{L-1,0}\,\Gamma_L\,\big(G^R_{L-1,0}\big)^\dagger\Big],
+    \label{eq:fisher_lee}
+  \end{equation}
+  在平台区报告算术平均 $\langle G\rangle$（误差条为一个标准误），在呈对数正态长尾分布的强无序区与长条带区报告典型电导 $G_{\mathrm{typ}} \equiv (e^2/h)\exp\big\langle\ln[G/(e^2/h)]\big\rangle$（上下误差界由 $\langle\ln G\rangle \pm \mathrm{SE}$ 取指数给出）；
+  \item \textbf{左端口注入实空间波场谱密度：}由全器件稀疏求解获得所有列响应块 $\{G^R_{x,0}\}_{x=0}^{L-1}$，计算稳态左注入局域粒子数谱密度 $n_{\mathrm{inj}}(x,y) = \frac{1}{2\pi}\Tr_{\mathrm{orb}}[(G^R_{x,0}\Gamma_L G^{A}_{0,x})_{y,y}]$，直接对应光子波导与微波超材料中的近场波强成像；
+  \item \textbf{实空间有向键电流分布：}由左注入关联格林函数 $G^n_L = G^R\Gamma_L G^A$ 计算相邻格点键上的净电流 $j^{(L)}_{i\to j} = 2\ImPart\Tr[H_{ji}(G^n_L)_{ij}]$（切换为 $\Gamma_R$ 即得右注入反向键电流）；
+  \item \textbf{散射矩阵拓扑绕数：}在跨横向接缝穿入磁通 $\phi\in[0,2\pi)$（$T_y \to T_y\ee^{\ii\phi}$）的周期圆柱上，由左端反射矩阵 $r_L(\phi) = -\mathbb{I}_{2M} + 2\ii G^R_{0,0}(\phi)$ 计算独立于电导幅值的整数散射绕数~\cite{Fulga2012}：
+  \begin{equation}
+    Q = \frac{1}{2\pi\ii}\oint_0^{2\pi} \dd\phi\,\frac{\dd}{\dd\phi}\ln\det r_L(\phi) \in \mathbb{Z}.
+    \label{eq:winding_Q}
+  \end{equation}
+\end{enumerate}

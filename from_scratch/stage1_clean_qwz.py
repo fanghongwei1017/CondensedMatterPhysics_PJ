@@ -167,7 +167,7 @@ def main():
     min_gap = 2.0 * np.minimum(np.abs(m_dense), np.minimum(np.abs(m_dense - 2.0), np.abs(m_dense + 2.0)))
     ax.plot(m_vals, cherns, "o-", markersize=2.5, color="#1f77b4", lw=1.8, label="陈数 $C(m)$")
     ax.plot(m_dense, min_gap / 2.0, "--", color="#7f7f7f", lw=1.3, label="半带隙 $\\Delta_{\\min}/2$")
-    ax.axvline(2.2, color="#d62728", ls=":", lw=1.5, label="课题平庸起点 $m=2.2$")
+    ax.axvline(2.2, color="#d62728", ls=":", lw=1.5, label="平庸侧基准 $m=2.2$")
     ax.axvline(1.5, color="#2ca02c", ls=":", lw=1.5, label="拓扑对照点 $m=1.5$")
     ax.set_xlabel("质量参数 $m$")
     ax.set_ylabel("陈数 $C$  /  半带隙")
@@ -182,7 +182,7 @@ def main():
         ax.plot(kxs_triv / np.pi, E_triv[:, n], color="#444444", lw=0.7, alpha=0.75)
     ax.axhline(0.0, color="#d62728", ls="--", lw=1.0, label="$E_F = 0$")
     ax.annotate(
-        "体能隙 $2|m-2| = 0.4$\n无边缘态穿过 -> $G = 0$",
+        "体能隙 $2|m-2| = 0.4$\n无边缘态穿过（$G = 0$）",
         xy=(1.0, 0.0),
         xytext=(0.32, 0.0),
         arrowprops=dict(arrowstyle="->", color="#d62728", lw=1.2),
