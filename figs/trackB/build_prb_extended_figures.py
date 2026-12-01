@@ -96,7 +96,7 @@ def build_clean_and_leads_fig() -> None:
 
     # (b) Typical chiral edge wavefunctions at k_x = pi + 0.12
     ax = axes[0, 1]
-    ax.set_title(r"(b)  Chiral edge states ($k_x=\pi+0.12,\ \xi=2$)", loc="left", pad=3)
+    ax.set_title(r"(b)  Chiral edge states ($k_x=\pi+0.12$)", loc="left", pad=3)
     ev_c, evec_c = np.linalg.eigh(strip_hamiltonian_ky_open(np.pi + 0.12, M, m=1.5))
     mid = np.argsort(np.abs(ev_c))[:2]
     ys = np.arange(M)
@@ -107,8 +107,10 @@ def build_clean_and_leads_fig() -> None:
             ax.plot(ys, py, "o-", ms=3.0, lw=1.2, color=COLORS["sigmaz"], label=r"Bottom ($\chi_-,\ \langle\sigma_x\rangle=-1$)")
         else:
             ax.plot(ys, py, "s-", ms=3.0, lw=1.2, color=COLORS["sigma0"], label=r"Top ($\chi_+,\ \langle\sigma_x\rangle=+1$)")
-    env = py.max() * np.exp(-ys / 1.0)  # |psi|^2 ~ exp(-2 y / xi) with xi = 2 -> exp(-y)
-    ax.plot(ys[:10], env[:10], ":", color="#222222", lw=1.0, label=r"Continuum $\propto e^{-2y/\xi}$")
+    layer_ratio = abs(1.5 + np.cos(np.pi + 0.12))
+    boundary_distance = np.linspace(0, 9, 181)
+    envelope = (1 - layer_ratio**2) * layer_ratio**(2 * boundary_distance)
+    ax.plot(boundary_distance, envelope, ":", color="#222222", lw=1.0, label="Semi-infinite lattice")
     ax.set(xlabel=r"Transverse site $y$", ylabel=r"Probability $|\psi(y)|^2$", xlim=(-0.5, 29.5))
     ax.legend(loc="upper center", fontsize=6.5)
 
@@ -195,7 +197,7 @@ def build_scba_and_mixing_fig() -> None:
 
     # (b) Crossing SCBA scattering rate onset W_Gamma = 4.854
     ax = axes[0, 1]
-    ax.set_title(r"(b)  TAI-I to TAI-II crossover ($W_\Gamma=4.854$)", loc="left", pad=3)
+    ax.set_title(r"(b)  Conductance and SCBA broadening", loc="left", pad=3)
     ax.axvline(4.854, ls="--", color="#444444", lw=0.95, label=r"$W_\Gamma=4.854$")
     sum_rows = read_csv_rows("B_summary.csv") + read_csv_rows("B_scan_additions.csv")
     for kind, mk in (("sigma0", "o"), ("sigmaz", "s")):
@@ -287,10 +289,10 @@ def build_wave_imaging_fig() -> None:
 
     fig, axes = plt.subplots(2, 2, figsize=(7.0, 4.35), sharex=True, sharey=True, layout="constrained")
     panels = [
-        (axes[0, 0], den_clean, rf"(a)  Clean trivial ($W=0$, $G={g_clean:.1e}$)"),
-        (axes[0, 1], den_tai, rf"(b)  TAI chiral edge ($W=4,\ \sigma_0$, $G={g_tai:.4f}$)"),
-        (axes[1, 0], den_locA, rf"(c)  Class-A localized ($W=8.5,\ \sigma_0$, $G={g_locA:.1e}$)"),
-        (axes[1, 1], den_metD, rf"(d)  Class-D zero-mode bulk ($W=8.5,\ \sigma_z$, $G={g_metD:.3f}$)"),
+        (axes[0, 0], den_clean, rf"(a)  Clean strip ($W=0$, $g={g_clean:.1e}$)"),
+        (axes[0, 1], den_tai, rf"(b)  Plateau ($W=4,\ \sigma_0$, $g={g_tai:.4f}$)"),
+        (axes[1, 0], den_locA, rf"(c)  Scalar disorder ($W=8.5,\ \sigma_0$, $g={g_locA:.1e}$)"),
+        (axes[1, 1], den_metD, rf"(d)  Random mass ($W=8.5,\ \sigma_z$, $g={g_metD:.3f}$)"),
     ]
     im = None
     for ax, den, title in panels:
@@ -454,18 +456,22 @@ def build_exp_counterparts_fig() -> None:
     ax.set(xlabel=r"Quasienergy $\varepsilon\ (\mathrm{cm}^{-1})$", ylabel=r"$\langle 1-|C_B(\varepsilon)|\rangle$", ylim=(-0.05, 1.18))
     ax.legend(loc="upper left", fontsize=6.0)
 
-    # (c) Topolectrical circuit Q_eff loss threshold
+    # (c) Dimensionless transmission in the uniform-loss model
     ax = axes[2]
-    ax.set_title("(c)  Active QWZ circuit loss", loc="left", fontsize=8.5, pad=3)
+    ax.set_title("(c)  Uniform-loss model", loc="left", fontsize=8.5, pad=3)
     cq = sorted(ph["circuit_q_scan"], key=lambda r: r["q_eff"])
     qs = [r["q_eff"] for r in cq]
-    ax.semilogx(qs, [r["tai_mean"] for r in cq], "o-", ms=3.0, lw=1.15, color=COLORS["sigma0"], label=r"TAI strip $\langle G\rangle$")
+    ax.errorbar(qs, [r["tai_mean"] for r in cq], yerr=[r["tai_sem"] for r in cq], fmt="o-", ms=3.0, lw=1.15, capsize=1.3, color=COLORS["sigma0"], label=r"Strip $\langle g\rangle$")
+    ax.set_xscale("log")
     ax2 = ax.twinx()
     ax2.spines["right"].set_visible(True)
-    ax2.loglog(qs, [r["classd_gtyp"] for r in cq], "s--", mfc="white", ms=3.0, lw=1.15, color=COLORS["sigmaz"], label=r"Class-D cyl. $G_{\mathrm{typ}}$")
-    ax2.set_ylabel(r"Class-D $G_{\mathrm{typ}}$", color=COLORS["sigmaz"], fontsize=8.2)
+    gtyp = np.array([r["classd_gtyp"] for r in cq])
+    sem = np.array([r["classd_lsem"] for r in cq])
+    ax2.errorbar(qs, gtyp, yerr=(gtyp * (-np.expm1(-sem)), gtyp * np.expm1(sem)), fmt="s--", mfc="white", ms=3.0, lw=1.15, capsize=1.3, color=COLORS["sigmaz"], label=r"Cylinder $g_{\mathrm{typ}}$")
+    ax2.set_yscale("log")
+    ax2.set_ylabel(r"Cylinder $g_{\mathrm{typ}}$", color=COLORS["sigmaz"], fontsize=8.2)
     ax2.tick_params(axis="y", labelcolor=COLORS["sigmaz"])
-    ax.set(xlabel=r"Quality factor $Q_{\mathrm{eff}}$", ylabel=r"TAI $\langle G\rangle\ (e^2/h)$", ylim=(0.0, 1.05))
+    ax.set(xlabel=r"Quality factor $Q_{\mathrm{eff}}$", ylabel=r"Strip $\langle g\rangle$", ylim=(0.0, 1.05))
     h1, l1 = ax.get_legend_handles_labels()
     h2, l2 = ax2.get_legend_handles_labels()
     ax.legend(h1 + h2, l1 + l2, loc="lower right", fontsize=6.0)

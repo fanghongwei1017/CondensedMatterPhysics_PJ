@@ -204,7 +204,7 @@ def build_schem1_edge_and_valley() -> None:
     ax.plot(xw, yw, color=C_GREEN, lw=1.35)
     add_arrow(ax, (4.85, 2.68), (9.55, 2.68), color=C_GREEN, lw=1.55, ms=9.0)
     ax.text(2.62, 3.16, r"Matched $(2,-1)$: real $k_x$", ha="center", fontsize=5.85, color=C_GREEN)
-    ax.text(7.62, 3.10, r"$T \to 1$ ($G=e^2/h$)", ha="center", fontsize=6.1, color=C_GREEN)
+    ax.text(7.62, 3.10, "Valley overlap", ha="center", fontsize=6.1, color=C_GREEN)
 
     xw2 = np.linspace(0.50, 4.75, 100)
     yw2 = 1.22 + 0.18 * np.sin(5.0 * xw2)
@@ -214,7 +214,7 @@ def build_schem1_edge_and_valley() -> None:
     ye = 1.10 + 0.34 * np.exp(-(xe - 5.30) / 0.42)
     ax.plot(xe, ye, color=C_RED, lw=1.15)
     ax.text(2.62, 1.62, r"Mismatched $(1,-2)$: gap", ha="center", fontsize=5.8, color=C_RED)
-    ax.text(7.75, 1.12, "Evanescent\n" + r"($G \ll e^2/h$)", ha="center", va="center", fontsize=6.0, color=C_RED)
+    ax.text(7.75, 1.12, "Reduced valley\ncoupling", ha="center", va="center", fontsize=6.0, color=C_RED)
 
     save_both(fig, "prb_schem_edge_and_valley")
 
@@ -256,7 +256,7 @@ def build_schem2_feynman_and_matrix() -> None:
 
     ax.plot([0.15, 9.85], [2.65, 2.65], ":", color="0.72", lw=0.8)
 
-    ax.text(0.15, 2.15, r"Omitted beyond SCBA (distinguishes $\sigma_0$ vs. $\sigma_z$):", fontsize=6.7, fontweight="bold", color=C_PURPLE)
+    ax.text(0.15, 2.15, "Example of an omitted diagram:", fontsize=6.7, fontweight="bold", color=C_PURPLE)
     yb = 0.68
     ax.plot([0.9, 5.5], [yb, yb], color=C_DARK, lw=1.2)
     arc_c1 = Arc((2.7, yb), 2.6, 1.65, angle=0, theta1=0, theta2=180, ls="--", lw=1.15, color=C_PURPLE)
@@ -265,7 +265,7 @@ def build_schem2_feynman_and_matrix() -> None:
     ax.add_patch(arc_c2)
     for xv, col in ((1.4, C_PURPLE), (2.4, C_RED), (4.0, C_PURPLE), (5.0, C_RED)):
         ax.plot(xv, yb, "s", ms=3.5, color=col, zorder=5)
-    ax.text(5.85, 1.08, "Crossed Cooperon\n& rare clusters\n" + r"$\Rightarrow$ localization", ha="left", va="center", fontsize=6.3, color=C_PURPLE)
+    ax.text(5.85, 1.08, "Crossed impurity\ncontractions", ha="left", va="center", fontsize=6.3, color=C_PURPLE)
 
     # =========================================================================
     # (b) Matrix commutator sign law & Dirac-cone mass evolution
@@ -301,7 +301,7 @@ def build_schem2_feynman_and_matrix() -> None:
     ax.plot(c3 + qe, +0.9 * qe, color=C_ORANGE, lw=1.55)
     ax.plot(c3 + qe, -0.9 * qe, ls="--", color=C_BLUE, lw=1.25)
     ax.text(c3, 1.88, r"$[D,\sigma_z]=0$" + "\n" + r"($\sigma_{0,z},\ s_D=+1$)", ha="center", fontsize=6.5, color=C_ORANGE, fontweight="bold")
-    ax.text(c3, -1.88, r"$\bar{m} < 2\ (C=-1)$" + "\nBand inversion!\nChiral TAI edge", ha="center", fontsize=6.2, color=C_ORANGE)
+    ax.text(c3, -1.88, r"$0<\bar{m} < 2\ (C=-1)$" + "\nInverted mass\nChiral edge", ha="center", fontsize=6.2, color=C_ORANGE)
 
     add_arrow(ax, (4.0, 0.0), (2.9, 0.0), color=C_GREEN, lw=1.2, ms=8.5)
     add_arrow(ax, (6.3, 0.0), (7.5, 0.0), color=C_ORANGE, lw=1.2, ms=8.5)
@@ -310,7 +310,7 @@ def build_schem2_feynman_and_matrix() -> None:
     # (c) TAI-I (spectral gap) vs TAI-II (mobility gap) across W_Gamma = 4.854
     # =========================================================================
     ax = axes[1, 0]
-    ax.set_title(r"(c)  TAI-I (spectral gap) $\to$ TAI-II (mobility gap)", loc="left", fontweight="bold", pad=3)
+    ax.set_title("(c)  Two types of bulk gap (schematic)", loc="left", fontweight="bold", pad=3)
     ax.set_xlim(0, 10)
     ax.set_ylim(-1.6, 1.75)
     ax.axis("off")
@@ -322,11 +322,9 @@ def build_schem2_feynman_and_matrix() -> None:
     ax.plot([0.8, 0.8], [-1.45, 1.45], color=C_DARK, lw=0.9)
     ax.plot([1.05, 1.05], [-0.48, 0.48], color=C_ORANGE, lw=2.0)
     ax.plot([0.65, 3.6], [0.0, 0.0], ":", color=C_DARK, lw=0.8)
-    ax.text(2.1, 1.52, r"TAI-I ($W_*<W<4.85$)", ha="center", fontsize=6.7, fontweight="bold", color=C_BLUE)
-    ax.text(2.35, 0.08, "Spectral gap\n(only chiral edge)", ha="center", va="bottom", fontsize=6.1, color=C_ORANGE)
+    ax.text(2.1, 1.52, "Spectral gap", ha="center", fontsize=6.7, fontweight="bold", color=C_BLUE)
+    ax.text(2.35, 0.08, "No bulk states", ha="center", va="bottom", fontsize=6.1, color=C_ORANGE)
 
-    add_arrow(ax, (4.05, 0.0), (5.25, 0.0), color=C_DARK, lw=1.2, ms=8.5)
-    ax.text(4.65, 0.22, r"$W > W_\Gamma$" + "\n" + r"$\mathrm{Im}\,\Sigma_0 \neq 0$", ha="center", fontsize=6.2, color="#7a1f5c")
 
     dos2_ext = np.where(np.abs(E) > 0.65, 1.3 * np.sqrt(np.maximum(0, np.abs(E) - 0.65)) * np.exp(-0.6 * (np.abs(E) - 0.65)), 0.0)
     dos2_loc = 0.42 * np.exp(-0.8 * E**2)
@@ -337,8 +335,8 @@ def build_schem2_feynman_and_matrix() -> None:
     ax.plot([5.7, 5.7], [-1.45, 1.45], color=C_DARK, lw=0.9)
     ax.plot([5.92, 5.92], [-0.70, 0.70], color=C_ORANGE, lw=2.2)
     ax.plot([5.55, 9.4], [0.0, 0.0], ":", color=C_DARK, lw=0.8)
-    ax.text(7.6, 1.52, r"TAI-II ($4.85<W<5.5$)", ha="center", fontsize=6.7, fontweight="bold", color="#b45309")
-    ax.text(8.25, 0.02, "Localized bulk\n(Mobility gap!)\n" + r"Edge $G=e^2/h$", ha="center", va="center", fontsize=6.1, color="#92400e", bbox=dict(boxstyle="round,pad=0.12", facecolor="white", alpha=0.82, edgecolor="none"))
+    ax.text(7.6, 1.52, "Mobility gap", ha="center", fontsize=6.7, fontweight="bold", color="#b45309")
+    ax.text(8.25, 0.02, "Localized\nbulk states", ha="center", va="center", fontsize=6.1, color="#92400e", bbox=dict(boxstyle="round,pad=0.12", facecolor="white", alpha=0.82, edgecolor="none"))
 
     # =========================================================================
     # (d) Single-orbital D_A = diag(1,0) pinning & window shift
@@ -360,14 +358,14 @@ def build_schem2_feynman_and_matrix() -> None:
     ax.text(3.42, 0.06, r"$+V_{\mathbf{r}}D_A$", ha="center", fontsize=6.5, color=C_BLUE)
 
     ax.add_patch(Rectangle((4.45, -0.20), 1.95, 0.58, facecolor=C_BLUE, alpha=0.22, edgecolor=C_BLUE, lw=0.8))
-    ax.text(5.42, 0.10, "Shaken $A$-states\n(swallow $E_F=0$)", ha="center", va="center", fontsize=6.0, color=C_BLUE)
+    ax.text(5.42, 0.10, "Broadened\n$A$-orbital levels", ha="center", va="center", fontsize=6.0, color=C_BLUE)
     ax.plot([4.35, 6.55], [-0.20, -0.20], color=C_ORANGE, lw=2.4)
     ax.plot(6.55, -0.20, "o", ms=4.5, color=C_ORANGE)
     # Place pinned label cleanly ABOVE y = -0.20 with white pill background so dashed line never crosses text!
     ax.text(
         6.78,
         -0.06,
-        r"$D_A|B\rangle=0$" + "\nPinned at $-0.20$!",
+        r"$D_A|B\rangle=0$" + "\nPinned at $-0.20$",
         ha="left",
         va="center",
         fontsize=6.2,
@@ -376,9 +374,9 @@ def build_schem2_feynman_and_matrix() -> None:
         bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="none", alpha=0.92),
     )
 
-    ax.add_patch(Rectangle((4.45, -0.43), 1.95, 0.23, facecolor=C_LIGHT_GREEN, edgecolor=C_GREEN, lw=1.0))
-    ax.text(5.42, -0.315, "Shifted TAI gap\n" + r"$G = e^2/h$", ha="center", va="center", fontsize=6.1, color=C_GREEN, fontweight="bold")
-    ax.add_patch(Rectangle((4.45, -0.68), 1.95, 0.25, facecolor=C_GRAY, alpha=0.20, edgecolor=C_GRAY, lw=0.7))
+    ax.add_patch(Rectangle((4.45, -0.38), 1.95, 0.18, facecolor=C_LIGHT_GREEN, edgecolor=C_GREEN, lw=1.0))
+    ax.text(5.42, -0.29, "SCBA window", ha="center", va="center", fontsize=6.1, color=C_GREEN, fontweight="bold")
+    ax.add_patch(Rectangle((4.45, -0.68), 1.95, 0.30, facecolor=C_GRAY, alpha=0.20, edgecolor=C_GRAY, lw=0.7))
     ax.text(5.42, 0.54, r"$D_A$ ($W=5$)", ha="center", fontsize=6.7, fontweight="bold", color=C_BLUE)
 
     ax.add_patch(FancyBboxPatch((6.85, -0.68), 2.85, 0.34, boxstyle="round,pad=0.04,rounding_size=0.08", facecolor=C_LIGHT_ORANGE, edgecolor=C_ORANGE, lw=0.8))

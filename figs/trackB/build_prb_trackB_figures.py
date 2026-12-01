@@ -134,7 +134,7 @@ def build_weak_disorder_fig(rows: list[dict], add_rows: list[dict]) -> None:
     mean_curve(ax, [merged_40[k] for k in w40_sorted], w40_sorted, color=COLORS["sigmax"], marker="^", label=r"$\sigma_x$ ($M=40$)")
     ctrl_rows = [
         r for r in read_csv_rows("B_review_summary.csv")
-        if r["suite"] == "review_sigma_x" and int(r["width"]) == 80
+        if r["suite"] == "review_reverse" and r["kind"] == "sigmax" and int(r["width"]) == 80
     ]
     if ctrl_rows:
         ctrl_rows.sort(key=lambda r: float(r["strength"]))
@@ -276,7 +276,7 @@ def build_strong_disorder_fig(rows: list[dict], add_rows: list[dict]) -> None:
 
     # (b) Random-mass sigma_z size scaling across 6 <= W <= 12
     ax = axes[0, 1]
-    ax.set_title(r"(b)  $D=\sigma_z$ delocalized regime ($6\leq W\leq 12$)", loc="left", pad=3)
+    ax.set_title(r"(b)  Random mass, $6\leq W\leq 12$", loc="left", pad=3)
     for wv, mk, col in zip((6, 7, 8.5, 10, 12), MARKERS, SPECTRUM):
         ens, ws = line(rows, "size", "width", kind="sigmaz", strength=wv)
         typical_curve(ax, ens, ws, color=col, marker=mk, label=f"$W={wv:g}$")
@@ -285,7 +285,7 @@ def build_strong_disorder_fig(rows: list[dict], add_rows: list[dict]) -> None:
 
     # (c) Random-mass sigma_z ultra-strong localization (11 <= W <= 15)
     ax = axes[1, 0]
-    ax.set_title(r"(c)  $D=\sigma_z$ ultra-strong localization ($W\geq 11$)", loc="left", pad=3)
+    ax.set_title(r"(c)  Random mass, $11\leq W\leq 15$", loc="left", pad=3)
     for wv, mk, col in zip((11, 13, 14, 15), ("o", "s", "^", "D"), ("#218775", "#bc5627", "#963e86", "#535b70")):
         ens, ws = line(rows, "strong_tail", "width", strength=wv)
         typical_curve(ax, ens, ws, color=col, marker=mk, label=f"$W={wv:g}$")
