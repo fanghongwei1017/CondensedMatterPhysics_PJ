@@ -1,0 +1,38 @@
+\subsection{矩阵结构与有效质量的重整化}
+\label{sec:A_born}
+
+在洁净平庸侧 $m=2.2$，最小体隙位于 $(\pi,\pi)$，谷质量为 $m-2=0.2$。无序若要通过能带反转产生边缘态，首先要克服这个正质量。自洽玻恩近似（SCBA）保留无序的二阶矩，用平均介质的传播子计算局域自能~\cite{Groth2009}。以 $\langle\cdot\rangle_{\bm k}$ 表示归一化布里渊区积分，推迟自能满足
+\begin{equation}
+ \Sigma(E)=\frac{W^2}{12}
+ \left\langle D\big[(E+\ii0^+)\sigma_0-H_0(\bm k)-\Sigma(E)\big]^{-1}D\right\rangle_{\bm k}.
+ \label{eq:scba_full}
+\end{equation}
+对于四种纯 Pauli 无序，从保持晶格对称性的初值出发，$\sin k_x$ 和 $\sin k_y$ 项因动量反演积分为零。局域传播子仅含 $\sigma_0,\sigma_z$ 两个分量。两端的无序顶角因而只留下一个区别，即
+$D\sigma_zD=s_D\sigma_z$，其中 $\sigma_0,\sigma_z$ 对应 $s_D=+1$，$\sigma_x,\sigma_y$ 对应 $s_D=-1$。同组两种无序的自能在此近似的每次迭代中相同，包括有限能量处的实部和虚部。
+
+取 $E=0$，将洁净传播子代入式~\eqref{eq:scba_full}，最低非零阶给出
+\begin{align}
+ \bar m&\equiv m+\RePart\Sigma_z
+       =m-s_D\frac{W^2}{12} I(m)+O(W^4),\notag\\
+ I(m)&=\left\langle \frac{m+\cos k_x+\cos k_y}{|\bm d(\bm k)|^2}\right\rangle_{\bm k}.
+ \label{eq:born_1st}
+\end{align}
+当 $m>2$，积分分子处处为正。两种对角无序均减小谷质量，两种非对角无序均增大谷质量。对于 $m=2.2$，晶格积分给出 $I(2.2)\simeq0.40835$，据此估计 $\bar m=2$ 位于 $W\simeq2.42$。保留自洽性后，零散射率实支上的对应值为 $W_*=2.49707$。同一个符号规律亦适用于本研究的洁净拓扑侧 $m=1.8$，该处 $I(1.8)>0$。此时非对角无序使负谷质量向零靠近，预期原有边缘平台将受到抑制。
+
+上述效应依赖能带曲率。对式~\eqref{eq:dirac_pi}，即便裸谷质量 $m-2=0$，散射可以将电子带至有限动量处，其质量项含 $B_2q^2$，$B_2=1/2$。以 $q_c$ 为单谷近似的动量截止，在临界质量处这一项对玻恩积分的贡献为
+\begin{equation}
+ \int_0^{q_c}\!\frac{q\,\dd q}{2\pi}\,
+ \frac{B_2q^2}{v^2q^2+B_2^2q^4}
+ =\frac{1}{4\pi B_2}\ln\!\left(1+\frac{B_2^2 q_c^2}{v^2}\right).
+ \label{eq:born_log}
+\end{equation}
+纯线性、无质量的狄拉克锥在同一积分中给出零。曲率使临界点出现有限质量修正，无序矩阵则决定该修正的符号。式~\eqref{eq:born_log} 解释修正的来源，本文的阈值均取自完整晶格积分。
+
+\begin{figure*}[tbp]
+ \centering
+ \includegraphics[width=0.90\textwidth]{scba_diagnostics.pdf}
+ \caption{四种无序的有效介质质量与谱展宽。(a) $E_F=0$ 时四通道合为两条质量曲线，点线为 $\bar m=2$。(b) 在裸质量与无序强度平面上使 $\bar m=2$ 的参数。颜色与 (a) 相同，实线取推迟自能，虚线取零散射率实支，圆点标出 $m=2.2$ 和 $1.8$ 对应的 $W_*$。(c,d) $m=2.2$ 时对角和非对角无序的散射率 $-\ImPart\Sigma_0(E_F)$，能量分辨参数 $\eta=0.005$。红实线为质量反转参考线，黑虚线为 $|E_F-\RePart\Sigma_0|=|\bar m-2|$。色标下限为 $10^{-4}$。}
+ \label{fig:scba_diagnostics}
+\end{figure*}
+
+图~\ref{fig:scba_diagnostics} 将质量反转和费米能位置分开比较。对角无序下，$W$ 超过 $W_*$ 后，零能附近出现反转能带的低散射区。继续增大 $W$，自能展宽可在质量仍然反转时变得可观。非对角无序下，$\bar m$ 在所示参数范围内始终大于 $2$，低能窗口对应平庸侧。图中黑虚线选取自能实部定义的有效哈密顿量的谷带边。虚部可观时，该线只表示能级中心的位置。二维体态是否局域，以及样品边界是否导通，需要独立的谱与输运观测量判断。

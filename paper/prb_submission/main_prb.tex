@@ -1,92 +1,69 @@
 % !TEX program = xelatex
-\documentclass[aps,prb,reprint,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
-
-\usepackage[UTF8, scheme=plain]{ctex}
-\usepackage{amsmath, amssymb, amsfonts, bm}
+\documentclass[aps,prb,reprint,nofootinbib,nofloatfix]{revtex4-2}
+\usepackage[UTF8,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb,amsfonts,bm}
 \usepackage{graphicx}
-\graphicspath{{../../figs/trackB/}{../figs/trackB/}{./}}
+\graphicspath{{../../figs/prb_local/}{../../figs/trackB/}{./}}
 \usepackage{xcolor}
-\usepackage[colorlinks=true, linkcolor=navyblue, citecolor=tealblue, urlcolor=tealblue]{hyperref}
-
-% 配色与中文化标签（严格兼容 REVTeX 4.2 双栏排版）
-\definecolor{navyblue}{RGB}{20, 56, 98}
-\definecolor{tealblue}{RGB}{24, 102, 156}
-\definecolor{softblue}{RGB}{238, 245, 252}
-\definecolor{warmorange}{RGB}{190, 95, 30}
-\definecolor{softorange}{RGB}{253, 246, 238}
-
+\definecolor{navyblue}{RGB}{20,56,98}
+\definecolor{tealblue}{RGB}{24,102,136}
+\usepackage[colorlinks=true,linkcolor=navyblue,citecolor=tealblue,urlcolor=tealblue,
+  pdfauthor={凝聚态物理课程 T04 小组},pdftitle={矩阵无序对拓扑安德森绝缘体边缘与体输运的影响}]{hyperref}
 \renewcommand{\figurename}{图}
 \renewcommand{\tablename}{表}
 \renewcommand{\appendixname}{附录}
-\def\andname{与}
 \def\bibsection{\section*{参考文献}}
-\linespread{1.14}
-
-% 统一数学算符宏定义
+\linespread{1.10}
 \newcommand{\dd}{\mathrm{d}}
 \newcommand{\ii}{\mathrm{i}}
 \newcommand{\ee}{\mathrm{e}}
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\RePart}{\operatorname{Re}}
 \newcommand{\ImPart}{\operatorname{Im}}
-
+\renewcommand{\dbltopfraction}{.95}
+\renewcommand{\topfraction}{.95}
+\renewcommand{\textfraction}{.05}
+\setcounter{dbltopnumber}{3}
+\setcounter{topnumber}{3}
 \input{AC_interfaces}
 
 \begin{document}
+\title{矩阵无序对拓扑安德森绝缘体边缘与体输运的影响}
+\author{凝聚态物理课程 T04 小组}
+\noaffiliation
 
-\title{无序的矩阵结构与拓扑安德森绝缘体：Qi--Wu--Zhang 模型中的对比研究}
-
-\author{A 线成员（解析理论）}
-\affiliation{凝聚态物理课程论文 T04 小组}
-\author{B 线成员（量子输运数值）}
-\affiliation{凝聚态物理课程论文 T04 小组}
-\author{C 线成员（实空间拓扑与谱诊断）}
-\affiliation{凝聚态物理课程论文 T04 小组}
-
-\date{\today}
 
 \begin{abstract}
-在二维两带陈绝缘体 Qi--Wu--Zhang (QWZ) 模型中，我们从洁净边界畴壁微分方程与开放散射推迟格林函数精确母方程出发，联合自洽玻恩有效介质理论、大规模递归格林函数量子输运与二维实空间波场/键流成像以及实空间局域陈标记，在统一参数约定下完整揭示局域矩阵无序 $V_{\bm{r}}D$（$D \in \{\sigma_0, \sigma_z, \sigma_x, \sigma_y\}$ 及一般厄米混合算符）跨越弱、中、强三重无序尺度的物理机制。在弱至中等无序端，非交叉彩虹散射图求和表明能否诱导拓扑安德森绝缘体（TAI）由 $D\sigma_z D$ 的纵向符号与二次动量曲率项共同决定：与质量矩阵 $\sigma_z$ 对易的 $\sigma_0$ 和 $\sigma_z$ 具有逐位恒等的零能单粒子自能，驱动有效质量 $\bar{m}$ 减小越过 $\bar{m}=2$，在平庸绝缘体（$m=2.2$）中诱导出历经有谱隙 TAI-I 与迁移率隙 TAI-II 的量子化平台 $\langle G\rangle \to e^2/h$；反对易无序 $\sigma_x, \sigma_y$ 使 $\bar{m}$ 增大，既禁阻平庸侧 TAI，又在洁净拓扑侧（$m=1.8$）提前抹平陈绝缘体平台；单轨道无序 $D_{A,B}=(\sigma_0\pm\sigma_z)/2$ 则因微观布洛赫态零振幅钉扎与化学势重整化将平台镜像移至正负有限费米能窗口。二维实空间有向键流与注入波束成像直观展示了单向手性边缘束流在强随机势中的无背散射导通，配合条带—圆柱几何手术、双向注入边缘翻转、反射矩阵绕数 $Q=-1$ 及体平均局域陈标记构成严密闭环，同时超长条带（$L=1920$）标度分辨出 $\sigma_0$ 较 $\sigma_z$ 更显著的有限宽跨边衰减。在平台瓦解后的强无序端，乘性透射对数统计揭示两条对角通道因单样本对称类不同而根本分道：破缺粒子–空穴对称性的 $\sigma_0$（A 类）单调进入指数安德森局域相；严格保持 $\sigma_x H^*\sigma_x = -H$ 的随机质量无序 $\sigma_z$（同构于手性 $p+\ii p$ 超导 BdG 模型的 D 类）在对称点 $E_F=0$、$6 \le W \le 12$ 区间通过体内 Majorana--Shockley 零能准粒子模共振逾渗保持反常增长体透射，对 $\Delta E_F = 10^{-4}$ 能量失谐与对称动能项微扰极端敏感，直至超强无序（$W \ge 13$）下最终局域化。最后，我们给出螺旋光子波导子晶格选择性能窗平移与双节点有源拓扑电路品质因数阈值的具体实验预言。
+在二维 Qi--Wu--Zhang 模型中，标量无序与随机质量对平均能带产生相同的玻恩修正，但在强无序下给出不同的零能输运。为区分这两种效应，我们固定随机势的分布，比较四种局域轨道矩阵的有效质量、实空间拓扑标记与两端电导。从平庸侧 \(m=2.2\) 出发，与质量矩阵对易的 \(\sigma_0,\sigma_z\) 降低 \((\pi,\pi)\) 谷的有效质量，反对易的 \(\sigma_x,\sigma_y\) 则使其增大。在 \(W=4\) 处，前两者的开边条带均出现接近 \(e^2/h\) 的电导；周期圆柱上的强烈透射抑制、反射绕数及中心区局域陈标记共同支持单手性边缘通道的解释。此时标量无序的有限周期样品在零能附近已有体能级，说明边缘平台可以与低能体谱权重共存。在 \(W=8.5\) 处，将周期圆柱的宽度从 20 增至 80 并固定长宽比，标量无序的零能典型电导由 \(8.4\times10^{-4}\) 降至 \(3.1\times10^{-6}\)（单位为 \(e^2/h\)）；保持粒子--空穴对称性的随机质量则由 \(0.091\) 变为 \(0.230\)。两者的对照表明，有效质量可以解释弱无序下平台形成的方向；要理解平台消失后的输运，还需考察单个无序样品的对称性和本征态的空间分布。
 \end{abstract}
-
 \maketitle
 
-% I. 引言（主笔 C，含三线交汇合并图 1）
 \InputSecOneIntroC
-
-% II. 模型与研究方法（A + B + C）
-\section{模型与研究方法}
+\section{模型与观测量}
 \label{sec:methods}
 \InputSecTwoModelA
 \input{B_sec2_method}
 \InputSecTwoMethodC
 
-% III. 弱至中等无序：哪些无序诱导 TAI（A + B）
-\section{弱至中等无序：哪些无序诱导拓扑安德森绝缘体}
+\section{弱无序下的质量反转与电导平台}
 \label{sec:weak}
 \InputSecThreeBornA
 \input{B_sec3_weak}
 
-% IV. 平台的拓扑边缘起源（C + B）
-\section{电导平台的拓扑边缘起源与长程传播}
+\section{平台区的体拓扑与边缘输运}
 \label{sec:topology}
 \InputSecFourChernC
 \input{B_sec4_edge}
 
-% V. 强无序：TAI 如何终结与对称类分道（B + A + C）
-\section{强无序端：TAI 如何终结与对称类分道}
+\section{平台消失后的零能体输运}
 \label{sec:strong}
 \input{B_sec5_strong}
 \InputSecFiveAC
 
-% VI. 人工超材料实验对应与全文结论
 \input{B_sec6_exp_conclusion}
-
-% 附录 A--C（无附录 D）
 \appendix
 \InputAppAandC
-
 \bibliographystyle{apsrev4-2}
 \bibliography{refs_t04}
-
 \end{document}
+

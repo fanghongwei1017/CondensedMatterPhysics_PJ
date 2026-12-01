@@ -1,203 +1,85 @@
-% ==================== A 线与 C 线模块化合稿接口与全组共用章节（无页数压缩完整物理版，已删附录 D） ====================
-
-\newcommand{\TrackPlaceholder}[3]{%
-  \vspace{0.35em}
-  \noindent\fcolorbox{#1}{#2}{%
-    \parbox{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}{%
-      \small #3%
-    }%
-  }%
-  \vspace{0.35em}
-}
-
-% -------------------- 第 I 节：引言（主笔：C 线，配全组合并图 1） --------------------
+% Theory and bulk diagnostics for the combined manuscript.
 \newcommand{\InputSecOneIntroC}{%
 \section{引言}
 \label{sec:intro}
+一个体内原本绝缘、边界也不导电的二维样品，为什么会在加入随机势后出现一个电导量子的平台？拓扑安德森绝缘体提供了这样的例子。在量子阱模型中，适度的在位无序可以改变有效能带的次序；当费米能附近的体态无法传递电流时，边界通道便主导两端输运~\cite{Li2009,Jiang2009,Groth2009}。谱隙内没有体态，迁移率隙内则可以存在局域体态，两种情形都可能出现平台~\cite{Xu2012,ZhangMobility2012}。光子波导实验已经观测到无序诱导的边缘传播~\cite{Stutzer2018}。在具有反转能谱的 HgTe 半金属量子阱中，非局域输运还揭示了体载流子局域化后仍能导电的边缘通道~\cite{Khudaiberdiev2025}。
 
-在凝聚态物理中，晶格随机无序与电子能带拓扑曾长期指向截然相反的宏观输运归宿。一方面，Anderson 局域化理论与单参数标度理论表明，多重杂质散射波的相长背散射干涉会将低维无自旋轨道耦合体系中的电子波函数指数束缚在有限局域化长度之内，形成绝缘相~\cite{Anderson1958, EversMirlin2008}；另一方面，整数量子霍尔效应~\cite{Klitzing1980, TKNN1982} 与量子自旋霍尔（QSH）效应~\cite{BHZ2006, Konig2007} 证明，当占据体能带具有非零拓扑陈数或 $\mathbb{Z}_2$ 不变量时，样品物理边界上涌现的手性或螺旋边缘态因缺乏同侧反向散射通道而对弱无序免疫。然而，在这两类经典范式中，非平庸边缘态均须在洁净能带中预先存在（即洁净质量已发生反转），无序仅被动充当钉扎体态的配角。
+在含有两个轨道的晶胞中，相同强度的随机扰动可以同时抬高两个轨道的能量，也可以使其中一个升高、另一个降低，或直接改变两者之间的杂化。已有研究发现，在位势无序与键无序对拓扑平台的作用不同~\cite{Song2012}。本文在同一正方晶格 Qi--Wu--Zhang（QWZ）模型~\cite{QWZ2006}中固定空间分布及方差，只改变随机在位项 \(V_{\bm r}D\) 的轨道矩阵 \(D\)。其中，标量无序 \(\sigma_0\) 和随机质量 \(\sigma_z\) 构成一组特别直接的对照：自洽玻恩近似给出相同的平均格林函数，两个哈密顿量在单个样品中的谱对称性却不同。
 
-2009 年，Li 等人~\cite{Li2009} 与 Jiang 等人~\cite{Jiang2009} 在非反转 $\mathrm{HgTe/CdTe}$ 量子阱的介观输运模拟中打破了这一前提：从洁净极限下体能隙打开、无任何边缘态的普通绝缘体出发，适度的随机在位势不仅没有加剧绝缘，反而在有限无序窗口内“无中生有”地诱导出涨落趋零的精确量子化电导平台，这一反常物态被命名为\textbf{拓扑安德森绝缘体（Topological Anderson Insulator, TAI）}。随后 Groth 等人~\cite{Groth2009} 建立自洽玻恩近似（SCBA）有效介质理论，指出弹性无序散射通过狄拉克哈密顿量中的二次动量曲率项 $\propto p^2\sigma_z$ 对裸拓扑质量产生负向重整化修正，从而触发了无序诱导的能带反转；更高无序下谱隙闭合而局域体态支撑起迁移率隙（TAI-II）的相结构亦相继被厘清~\cite{Xu2012, ZhangMobility2012, WuReview2016}。近年来，借助人工微结构对格点势与跃迁的精密操控，TAI 已在飞秒激光直写螺旋光子波导阵列~\cite{Stutzer2018}、旋磁微波光子晶体~\cite{Liu2020}、拓扑 $LC$ 电路~\cite{Zhang2021} 及固态 $\mathrm{HgTe}$ 量子阱~\cite{Khudaiberdiev2025} 中获得直接实验观测。
-
-当晶体原胞包含内部两轨道（或子晶格）自由度时，局域无序算符 $V_{\bm{r}}D$ 在 $2\times 2$ 旋量空间中的矩阵结构 $D$ 成为支配微观散射代数与宏观普适类的核心控制参量。此前 Song 等人~\cite{Song2012} 在四带 BHZ 模型中对比了在位标量势 $\sigma_0$ 与轨道间杂化跃迁 $\sigma_x$ 两类无序，发现前者可诱导 TAI 而后者不能；与此同时，在凝聚态另一分支中，携带随机质量 $\sigma_z$ 的二维晶格狄拉克费米子同构于含静电缺陷的无自旋手性 $p_x+\ii p_y$ 波超导体 Bogoliubov--de Gennes (BdG) 哈密顿量，其粒子–空穴对称性（Altland--Zirnbauer D 类~\cite{AltlandZirnbauer1997}）保护下的 Majorana--Shockley 零能准粒子态与扩散热金属行为已有深入场论与数值研究~\cite{Ludwig1994, SenthilFisher2000, Wimmer2010, Medvedyeva2010, Wang2021}。
-
-将这两条线索汇入同一个最简两带陈绝缘体——二维正方晶格 Qi--Wu--Zhang (QWZ) 模型~\cite{QWZ2006}，立即浮现出一个极具张力的物理图景：在任意阶零能自洽玻恩近似下，标量无序 $\sigma_0$ 与随机质量无序 $\sigma_z$ 产生\textbf{逐位恒等}的单粒子重整化自能，但前者在每个微观无序样本上破坏粒子–空穴对称性（属 A 类），后者则精确保持该对称性（属 D 类）。这意味着我们可以在固定单粒子平均场质量修正的前提下，全周期追踪四种完备 Pauli 无序通道 $D\in\{\sigma_0,\sigma_z,\sigma_x,\sigma_y\}$ 及一般厄米混合算符从弱无序平台诞生、平台内部长程边缘传播直至强无序平台终结的完整物理过程。本文联合有效介质解析理论（A 线）、大规模非微扰递归格林函数量子输运与实空间波场/键流成像（B 线）以及实空间局域陈标记与态密度谱诊断（C 线）三重独立证据（总览见图~\ref{fig:merge_overview}），系统回答三个核心科学问题：（1）弱至中等无序端矩阵代数与二次动量项如何共同决定拓扑相的正向诱导、反向摧毁与能窗移动？（2）典型手性边缘态如何在实空间绕过强无序势垒传输，单粒子平均场等价性又在何种有限尺寸尺度上开始失效？（3）强无序端 A 类安德森局域与 D 类零能对称点退局域如何分道扬镳，并在人工超材料中留下哪些可检验实验信号？
-
-\TrackPlaceholder{tealblue}{softblue}{%
-  \textbf{【C 线合稿接口 $\cdot$ 第 I 节引言】：}上方已完成完整的科学史脉络、文献关联与三线核心问题阐述；合稿时可由 C 线主笔进一步核对文献编号与细节补充。%
+图~\ref{fig:merge_overview} 汇总了这组对照。我们先由无序对有效质量的修正预测哪些通道可从平庸侧诱导平台，再用占据态的局域陈标记、条带与圆柱的输运差异及反射绕数检验平台的边缘起源。最后，在费米能接近零时比较两种对角无序的体透射和本征态。这样可以分别回答两个问题：平均质量的反转能解释平台的哪些性质？当平台消失后，哪一种微观对称性仍能约束低能输运？
+\input{overview}
 }
 
-\begin{figure*}[tbp]
-  \centering
-  \includegraphics[width=0.98\textwidth]{prb_fig1_merge_B.pdf}
-  \caption{【全组三线交汇合并图（B 线数据已就位）】平庸起点 $m=2.2,\ E_F=0$ 下三种代表性无序通道 (a) $D=\sigma_0$、(b) $D=\sigma_z$、(c) $D=\sigma_x$ 随无序全宽 $W$ 的全区间对照。实线为 B 线 $80\times 240$ 开边条带平均电导 $\langle G\rangle\ (e^2/h)$；竖直虚线标出 A 线自洽玻恩质量反转线 $\bar{m}(W)=2$（$W_*\approx 2.50$）；图例预留 C 线开边界中心区体平均局域陈标记 $|\bar{c}|(W)$ 叠加槽位（合稿时同轴绘入）。}
-  \label{fig:merge_overview}
-\end{figure*}
-}
-
-% -------------------- 第 II.A 节：洁净模型、典型手性边缘态的诞生与对称性分类 --------------------
 \newcommand{\InputSecTwoModelA}{%
-\subsection{洁净 QWZ 模型、典型手性边缘态的理论诞生与对称性分类}
+\subsection{两轨道模型、质量反转与边缘态}
 \label{sec:A_model}
+每个晶胞有 \(A,B\) 两个轨道，Pauli 矩阵作用在这两个轨道组成的空间。取晶格常数、\(\hbar\) 和正弦跃迁的能量尺度为一，洁净哈密顿量为
+\begin{equation}
+ \begin{aligned}
+  H_0(\bm k)&=\sin k_x\,\sigma_x+\sin k_y\,\sigma_y+d_z(\bm k)\sigma_z,\\
+  d_z(\bm k)&=m+\cos k_x+\cos k_y .
+ \end{aligned}
+ \label{eq:hk}
+\end{equation}
+记三个 Pauli 矩阵的系数为 \(\bm d\)，两条能带的能量为 \(\pm|\bm d|\)。能隙闭合要求三个系数同时为零，故仅可能出现在 \(m=-2,0,2\)。取布里渊区坐标次序为 \((k_x,k_y)\)，占据下带的陈数采用
+\[
+ C=\frac{1}{4\pi}\int_{\rm BZ}
+ \hat{\bm d}\cdot(\partial_{k_x}\hat{\bm d}\times\partial_{k_y}\hat{\bm d})\,\dd^2 k ,
+ \qquad \hat{\bm d}=\bm d/|\bm d| .
+\]
+当 \(|m|>2\) 时 \(d_z\) 始终同号，故 \(C=0\)。在 \(0<m<2\) 时 \(C=-1\)，在 \(-2<m<0\) 时 \(C=+1\)。本文选 \(m=2.2\) 作为平庸起点，选 \(m=1.8\) 作为拓扑侧对照。在这两个起点，最小直接带隙均为 \(0.4\)，但 \((\pi,\pi)\) 处 \(d_z=m-2\) 的符号相反。由于此处 \(H_0\) 正比于 \(\sigma_z\)，质量变号意味着价带和导带在该点交换了轨道成分。
 
-四带量子自旋霍尔 BHZ 模型由自旋向上块 $H_0(\bm{k})$ 与其时间反演共轭块 $H_0^*(-\bm{k})$ 直和构成~\cite{BHZ2006}；在不翻转真实自旋的无序下两块动力学完全解耦（总电导简单加倍为 $2e^2/h$）。为剥离自旋简并冗余、直击两轨道旋量空间内的无序矩阵代数，我们研究单个 $2\times 2$ 手性块——二维正方晶格 Qi--Wu--Zhang (QWZ) 模型~\cite{QWZ2006}。取晶格常数 $a=1$、$\hbar=1$ 及正弦跃迁能量单位为 $1$，每个格点 $\bm{r}=(x,y)\in\mathbb{Z}^2$ 放置 $|A\rangle=(1,0)^T$ 与 $|B\rangle=(0,1)^T$ 两个轨道，动量空间 Bloch 哈密顿量为：
+令 \(\bm k=(\pi,\pi)+\bm q\)，展开至二阶可得
 \begin{equation}
-  \begin{aligned}
-    H_0(\bm{k}) &= \sin k_x\,\sigma_x + \sin k_y\,\sigma_y + (m + \cos k_x + \cos k_y)\,\sigma_z \\
-    &\equiv \bm{d}(\bm{k})\cdot\bm{\sigma},
-  \end{aligned}
-  \label{eq:hk}
+ H_0\simeq v(q_x\sigma_x+q_y\sigma_y)
+       +\big(m-2+|\bm q|^2/2\big)\sigma_z,\qquad v=-1 .
+ \label{eq:dirac_pi}
 \end{equation}
-利用 $(\bm{d}\cdot\bm{\sigma})^2 = |\bm{d}(\bm{k})|^2\sigma_0$，体能带精确色散为 $E_\pm(\bm{k}) = \pm|\bm{d}(\bm{k})| = \pm\sqrt{\sin^2 k_x + \sin^2 k_y + (m+\cos k_x+\cos k_y)^2}$。体能隙仅在四个高对称狄拉克点可能闭合：$\Gamma=(0,0)$（对应 $m=-2$）、$X=(\pi,0)$ 与 $Y=(0,\pi)$（对应 $m=0$）以及 $M_{\mathrm{BZ}}=(\pi,\pi)$（对应 $m=+2$）。由映射 $\hat{\bm{d}}(\bm{k}) = \bm{d}/|\bm{d}| : \mathrm{BZ} \to S^2$ 包裹单位球面的绕数积分计算占据下能带陈数 $C = \frac{1}{4\pi}\int_{\mathrm{BZ}}\hat{\bm{d}}\cdot(\partial_{k_x}\hat{\bm{d}}\times\partial_{k_y}\hat{\bm{d}})\,\dd^2k$：当 $|m|>2$ 时（如本文默认起点 $m=2.2$，体能隙 $\Delta_{\mathrm{clean}}=2|m-2|=0.40$），$d_z(\bm{k})$ 恒同号，$\hat{\bm{d}}$ 被困于单一半球，$C=0$ 为平庸绝缘体；当 $0<m<2$ 时唯独 $(\pi,\pi)$ 谷质量反转为负（$d_z(\pi,\pi)=m-2<0$），给出 $C=-1$；当 $-2<m<0$ 时 $(0,0)$ 谷反转，给出 $C=+1$。
+为说明一次质量反转如何产生一个手性通道，考虑沿 \(x\) 方向平移不变的宽条带。外侧真空用正质量的平庸介质表示，样品内部质量为 \(M_{\rm in}=m-2<0\)。忽略高阶梯度并取 \(q_x=0\)，边界附近的零能方程为 \([-{\rm i}v\sigma_y\partial_y+M(y)\sigma_z]\psi=0\)~\cite{JackiwRebbi1976}。在 \(\sigma_x\chi_\lambda=\lambda\chi_\lambda\) 的基底中，
+\begin{equation}
+ \psi_\lambda(y)\propto
+ \exp\!\left[\frac{\lambda}{v}\int_{y_0}^{y}M(y')\,\dd y'\right]\chi_\lambda,
+ \qquad \lambda=\pm1 .
+ \label{eq:jr_edge}
+\end{equation}
+边界两侧都要满足平方可积条件。在下边界 \(y_0=0\)，只有 \(\lambda=-1\) 同时向真空和样品内部衰减；在上边界，质量分布沿 \(y\) 反向，只有 \(\lambda=+1\) 满足该条件。恢复项 \(vq_x\sigma_x\)，两条边上靠近谷中心的色散分别为
+\begin{equation}
+ E_{\rm lower}\simeq+q_x,\qquad E_{\rm upper}\simeq-q_x .
+ \label{eq:edge_chiral_v}
+\end{equation}
+相反的斜率对应环绕样品的同一传播方向。靠近反转点时，体侧衰减长度约为 \(\xi=|v|/|m-2|\)。有限宽条带两边的波函数仍可重叠，这使固定宽度、增加传播长度成为检验平台衰减的一种方法。
 
-\textbf{典型手性边缘态的解析诞生机理［物理图像见图~\ref{fig:schem_edge_valley}(a,b)］：}为何体内 $(\pi,\pi)$ 谷发生质量反转后，切开样品上下边界就必然涌现反向传播的单向边缘态？在 $(\pi,\pi)$ 附近令 $\bm{k}=(\pi+q_x,\pi+q_y)$（$|\bm{q}|\ll 1$）展开式~\eqref{eq:hk}：
+加入无序后，实空间哈密顿量为
 \begin{equation}
-  H_0(\pi+\bm{q}) \simeq v q_x\,\sigma_x + v q_y\,\sigma_y + \left[(m - 2) + \frac{1}{2}(q_x^2 + q_y^2)\right]\sigma_z,
-  \label{eq:dirac_pi}
+ \begin{aligned}
+ H={}&\sum_{\bm r}c^\dagger_{\bm r}
+       (m\sigma_z+V_{\bm r}D)c_{\bm r}\\
+ &+\sum_{\bm r,\,\mu=x,y}
+ \big(c^\dagger_{\bm r+\hat{\bm\mu}}T_\mu c_{\bm r}
+                   +\mathrm{h.c.}\big),\\
+ T_\mu={}&(\sigma_z+\ii\sigma_\mu)/2 .
+ \end{aligned}
+ \label{eq:real_H}
 \end{equation}
-其中有效狄拉克速度 $v = -1$，裸狄拉克质量 $M_{\mathrm{in}} = m - 2$，且天然带有二次动量修正项 $+\frac{1}{2}q^2\sigma_z$。考虑沿 $x$ 无限延伸、沿 $y$ 占据有限区间 $0 \le y \le L_y$ 的开边条带：样品内部（$0<y<L_y$）质量为 $M_{\mathrm{in}} = m-2 < 0$（能带反转区），而样品外侧上下真空（$y<0$ 或 $y>L_y$）等价于正质量极大的平庸绝缘体 $M_{\mathrm{out}} > 0$——因此上下两条物理边界正是局域质量 $M(y)$ 变号的两道畴壁~\cite{JackiwRebbi1976}！保留纵向好量子数 $q_x$ 并将破坏横向平移不变性的 $q_y$ 还原为微分算符 $q_y \to -\ii\partial_y$，一阶线性化本征方程写为 $\big[vq_x\sigma_x - \ii v\sigma_y\partial_y + M(y)\sigma_z\big]\psi(y) = E\psi(y)$。先在 $q_x=0$ 处寻找零能束缚解，等式两侧左乘 $-\frac{\ii}{v}\sigma_y$ 并利用矩阵恒等式 $-\ii\sigma_y\sigma_z = +\sigma_x$，方程化简为：
-\begin{equation}
-  \begin{aligned}
-    \frac{\dd\psi(y)}{\dd y} &= \frac{M(y)}{v}\,\sigma_x\,\psi(y), \\
-    \psi_\lambda(y) &= \mathcal{N}\exp\!\left[\frac{\lambda}{v}\int_{y_{\mathrm{edge}}}^y M(y')\,\dd y'\right]\chi_\lambda,
-  \end{aligned}
-  \label{eq:jr_edge}
-\end{equation}
-其中 $\sigma_x\chi_\pm = \pm\chi_\pm$，$\chi_\pm = \frac{1}{\sqrt{2}}(1, \pm 1)^T$。全空间平方可积归一化条件要求指数项在界面两侧同时衰减为负（代入 $v = -1 < 0,\ M_{\mathrm{in}} < 0,\ M_{\mathrm{out}} > 0$）：
-\begin{enumerate}
-  \item 在\textbf{下边界 $y_{\mathrm{edge}}=0$} 处，向样品内（$y>0$）与向真空（$y<0$）积分均有 $\frac{1}{v}\int_0^y M(y')\,\dd y' > 0$，故 $\lambda=+1$ 双侧发散被舍去，\textbf{唯一物理束缚态锁定在 $\lambda=-1$（赝自旋 $\chi_-,\ \langle\sigma_x\rangle=-1$）}，向体内按包络 $\ee^{-y/\xi}$ 指数衰减，穿透深度为 $\xi = |v|/|m-2| = 1/|m-2|$；
-  \item 在\textbf{上边界 $y_{\mathrm{edge}}=L_y$} 处，向样品内（$y<L_y$）与向真空（$y>L_y$）积分均翻号为 $\frac{1}{v}\int_{L_y}^y M(y')\,\dd y' < 0$，\textbf{唯一存活态必然翻转至正交分支 $\lambda=+1$（赝自旋 $\chi_+,\ \langle\sigma_x\rangle=+1$）}，包络为 $\ee^{-(L_y-y)/\xi}$；而在平庸相 $m>2$ 中因内外质量同号，界面两侧必有一侧发散，故严格不存在边缘态！
-\end{enumerate}
-将筛出的 $\psi_\lambda(y)$ 代回含 $q_x \neq 0$ 的完整方程，因横向算符已精确归零且 $\sigma_x\chi_\lambda = \lambda\chi_\lambda$，立得精确线性手性色散：
-\begin{equation}
-  \begin{aligned}
-    E_{\mathrm{bot}}(q_x) &= +q_x,\quad v_{x,\mathrm{bot}} = +1\ (\text{下边朝右}), \\
-    E_{\mathrm{top}}(q_x) &= -q_x,\quad v_{x,\mathrm{top}} = -1\ (\text{上边朝左}).
-  \end{aligned}
-  \label{eq:edge_chiral_v}
-\end{equation}
-单条边界上仅存在单一传播方向而无反向散射通道，这正是手性边缘态免疫杂质背散射的微分方程根源（若叠加上四带 BHZ 的自旋向下块 $H_0^*(-\bm{k})$，横向方程不变而纵向速度反号 $v_\downarrow = +1$，即在每条边界上配成自旋相反、速度相反的螺旋边缘态对）。
+各格点的 \(V_{\bm r}\) 独立、均匀分布于 \([-W/2,W/2]\)，故 \(W\) 是分布全宽，方差为 \(W^2/12\)。取 \(D=\sigma_0,\sigma_z,\sigma_x,\sigma_y\) 时都有 \(\Tr D^2=2\)。前两种扰动分别对应两轨道的同向和反向能量偏移，后两种分别改变局域轨道杂化的实部和虚部。本文另考察单轨道投影 \(D_{A,B}=(\sigma_0\pm\sigma_z)/2\) 和连续混合 \(D(\theta)=\cos\theta\,\sigma_z+\sin\theta\,\sigma_x\)。
 
-对式~\eqref{eq:hk} 实施逆傅里叶变换并引入逐格点矩阵无序，实空间紧束缚总哈密顿量为：
-\begin{equation}
-  \begin{aligned}
-    H = \sum_{\bm{r}}\Big[&c_{\bm{r}}^\dagger\big(m\sigma_z + V_{\bm{r}}D\big)c_{\bm{r}} \\
-    &+ \big(c_{\bm{r}+\hat{\bm{x}}}^\dagger T_x c_{\bm{r}} + c_{\bm{r}+\hat{\bm{y}}}^\dagger T_y c_{\bm{r}} + \mathrm{h.c.}\big)\Big],
-  \end{aligned}
-  \label{eq:real_H}
-\end{equation}
-其中向前跃迁矩阵为 $T_x = \frac{1}{2}(\sigma_z + \ii\sigma_x)$、$T_y = \frac{1}{2}(\sigma_z + \ii\sigma_y)$，标量随机势 $V_{\bm{r}} \sim \mathrm{Uniform}[-W/2, W/2]$ 独立同分布（方差 $\langle V_{\bm{r}}^2\rangle = W^2/12$），无序结构矩阵取四个纯 Pauli 通道 $D \in \{\sigma_0, \sigma_z, \sigma_x, \sigma_y\}$（满足相同迹归一化 $\Tr D^2 = 2$）以及单轨道投影对照 $D_{A,B} = (\sigma_0\pm\sigma_z)/2$ 与连续混合 $D(\theta) = \cos\theta\,\sigma_z + \sin\theta\,\sigma_x$。
-
-考察反幺正粒子–空穴变换 $\mathcal{C} = (\mathbb{I}_{\mathrm{lat}}\otimes\sigma_x)\mathcal{K}$（$\mathcal{K}$ 为复共轭，$\mathcal{C}^2 = +\mathbb{I}$）。利用 $\sigma_x\sigma_z\sigma_x = -\sigma_z$ 与 $\sigma_x\sigma_y^*\sigma_x = +\sigma_y$，洁净跃迁精确满足 $\sigma_x T_\mu^*\sigma_x = -T_\mu\ (\mu=x,y)$，即 $\mathcal{C}H_0\mathcal{C}^{-1} = -H_0$。对随机在位项 $V_{\bm{r}}D$，因 $\sigma_x\sigma_{0,x,y}^*\sigma_x = +\sigma_{0,x,y}$ 而唯独 $\sigma_x\sigma_z^*\sigma_x = -\sigma_z$，故\textbf{仅随机质量无序 $D=\sigma_z$ 在每个具体无序样本上严格保持 $\mathcal{C}H\mathcal{C}^{-1} = -H$（本征谱严格 $\pm E_n$ 成对，在对称点 $E_F=0$ 属于超导准粒子 D 类）}；其余纯通道 $\sigma_0,\sigma_x,\sigma_y$ 在单样本上均破坏该对称性，属于整数量子霍尔普适类所在的 \textbf{A 类}~\cite{AltlandZirnbauer1997}。
+洁净体系满足反幺正谱对称 \(\mathcal C=(\mathbb I_{\rm lat}\otimes\sigma_x)\mathcal K\)，其中 \(\mathcal K\) 为复共轭，\(\mathcal C^2=+1\)。逐样本保留此对称要求 \(\sigma_xD^*\sigma_x=-D\)。四个纯通道中仅 \(\sigma_z\) 满足该条件，其本征值成 \(\pm E\) 对，在零能处适用 Altland--Zirnbauer D 类；其余三个通道的一般构型属于 A 类~\cite{AltlandZirnbauer1997}。对称的概率分布允许将不同构型配对，单个样品的谱仍可不对称。
 }
 
-% -------------------- 第 II.C 节：C 线陈标记与谱诊断方法接口 --------------------
-\newcommand{\InputSecTwoMethodC}{%
-\subsection{实空间局域陈标记与局域化谱诊断方法}
-\label{sec:C_method}
+\newcommand{\InputSecTwoMethodC}{\input{C_marker_method}\input{C_spectra_method}}
+\newcommand{\InputSecThreeBornA}{\input{A_born}}
+\newcommand{\InputSecFourChernC}{\input{C_marker_results}}
 
-\TrackPlaceholder{tealblue}{softblue}{%
-  \textbf{【C 线合稿接口 $\cdot$ 第 II.C 节】：}此处填入 C 线方法：（1）$L\times L$ 开边界样品占据态投影算符 $P$ 与 Bianco--Resta 局域陈标记 $c(\bm{r}) = -4\pi\ImPart\sum_\alpha\langle\bm{r}\alpha|PxQyP|\bm{r}\alpha\rangle$~\cite{BiancoResta2011} 及中心 $(L/2)^2$ 区域平均 $\bar{c}$ 的定义（注明 $\sigma_z$ 无序严格取 $E<0$ 占据态约定）；（2）周期边界条件下零能附近平均体态密度 $\rho(E)$ 与逆参与率（IPR）的计算方案。%
-}
-}
-
-% -------------------- 第 III.A 节：A 线玻恩近似、费曼图边界与连续极限对数推导 --------------------
-\newcommand{\InputSecThreeBornA}{%
-\subsection{母方程微扰分岔：彩虹图求和、对易符号律与二次动量项对数机制}
-\label{sec:A_born}
-
-对无限晶格推迟格林函数 $G^R(E) = (E^+ - H_0 - H_{\mathrm{dis}})^{-1}$（$E^+ \equiv E + \ii 0^+$）做微扰展开并取无序平均，自洽玻恩近似（SCBA）等价于在 Dyson 方程 $\langle G^R(\bm{k},E)\rangle_{\mathrm{dis}} = [E^+\sigma_0 - H_0(\bm{k}) - \Sigma(E)]^{-1}$ 中将所有\textbf{杂质关联虚线互不相交的嵌套“彩虹图”}精确求和至无穷阶，而舍弃四阶及以上的交叉干涉图［Cooperon 图，编码安德森局域化与反局域化量子干涉以及 $\sigma_0$ 与 $\sigma_z$ 的超平均场分异，图解见图~\ref{fig:schem_feynman}(a)］与空间团簇态~\cite{Groth2009, EversMirlin2008}：
-\begin{equation}
-  \Sigma(E) = \frac{W^2}{12}\int_{\mathrm{BZ}}\frac{\dd^2k}{(2\pi)^2}\,
-  D\Big[E^+\sigma_0 - H_0(\bm{k}) - \Sigma(E)\Big]^{-1}D.
-  \label{eq:scba_full}
-\end{equation}
-对四个纯 Pauli 通道，由布里渊区 $k_\mu \to -k_\mu$ 偶对称性消去分子中奇于 $\sin k_x, \sin k_y$ 的横向项后，局域传播子归结为对角形式 $g_0(E)\sigma_0 + g_z(E)\sigma_z$。两侧夹乘 $D$ 时，因 $D\sigma_0 D = \sigma_0$ 对四者相同，而 $D\sigma_z D = s_D\sigma_z$ 取决于对易关系：对易组 $[D,\sigma_z]=0$（$D=\sigma_0,\sigma_z$）有 $s_D = +1$，反对易组 $\{D,\sigma_z\}=0$（$D=\sigma_x,\sigma_y$）有 $s_D = -1$。由此严格导出：\textbf{在任意能量与任意迭代阶数下，$\Sigma^{(\sigma_0)}(E) \equiv \Sigma^{(\sigma_z)}(E)$ 且 $\Sigma^{(\sigma_x)}(E) \equiv \Sigma^{(\sigma_y)}(E)$ 逐位恒等}。
-
-在洁净能隙内零能 $E_F = 0$ 处，有效质量 $\bar{m} = m + \RePart\Sigma_z$ 的最低非零阶修正为：
-\begin{equation}
-  \begin{aligned}
-    \bar{m}(W) &\simeq m - s_D\,\frac{W^2}{12}\,I(m), \\
-    I(m) &= \int_{\mathrm{BZ}}\frac{\dd^2k}{(2\pi)^2}\frac{d_z(\bm{k})}{|\bm{d}(\bm{k})|^2} > 0\quad (m > 2),
-  \end{aligned}
-  \label{eq:born_1st}
-\end{equation}
-在 $m = 2.2$ 处 $I(2.2) = 0.40835$［狄拉克锥重整化物理图像见图~\ref{fig:schem_feynman}(b)］：唯有对易组（$s_D = +1$）使 $\bar{m}$ 随 $W^2$ 减小，在一阶估计 $W_c^{(1)} \approx 2.424$（保留自洽性并取零散射率实支精确解为 $W_* = \sqrt{12|m-2|/I(2)} = 2.49707$，其中 $I(2)=0.3849002$）处向下穿过相变点 $\bar{m}=2$ 诱导能带反转；反对易组（$s_D = -1$）使 $\bar{m}$ 增大远离 $2$，在平庸侧彻底禁阻 TAI，而在洁净拓扑侧 $m = 1.8 < 2$ 则沿同一实支在 $W_* = 2.49707$ 处向上越过 $\bar{m}=2$ 提前摧毁拓扑相！进一步在 $(\pi,\pi)$ 连续极限式~\eqref{eq:dirac_pi}［记 $M_0 = m-2 > 0$，二次项系数 $B_2 = 1/2 > 0$］下解析积分式~\eqref{eq:born_1st} 可得闭式对数修正~\cite{Groth2009}：
-\begin{equation}
-  \delta m \equiv \bar{m} - m \simeq -s_D\,\frac{W^2}{48\pi B_2}\,\ln\!\left(\frac{1 + B_2^2 q_c^2}{B_2^2 M_0^2}\right).
-  \label{eq:born_log}
-\end{equation}
-式~\eqref{eq:born_log} 从微观上揭示：若无二次动量修正项（$B_2 \to 0$，纯线性相对论狄拉克锥），一阶质量修正将退化为 $\propto -M_0\ln(q_c^2/M_0^2)$，在临界点 $M_0 \to 0$ 时自动消失而绝无可能翻转质量符号；正是“弹性散射赋予平面波空间衰减包络 $\ee^{-r/2\ell}$”与“二次动能曲率 $-B_2\nabla^2\sigma_z$ 作用在衰减态上产生负质量偏移”的协同效应，构成了 TAI 诞生的物理根基。
-
-\TrackPlaceholder{warmorange}{softorange}{%
-  \textbf{【A 线合稿接口 $\cdot$ 玻恩相图】：}此处合入 A 线计算的四种无序 $\bar{m}(W)$ 对比图以及 $(W,m)$、$(W,E_F)$ 平面上的完整无调参 SCBA 相界图。%
-}
-}
-
-% -------------------- 第 IV.A 节：C 线局域陈标记结果接口 --------------------
-\newcommand{\InputSecFourChernC}{%
-\subsection{体平均局域陈标记与实空间拓扑分布}
-\label{sec:C_chern}
-
-\TrackPlaceholder{tealblue}{softblue}{%
-  \textbf{【C 线合稿接口 $\cdot$ 第 IV.A 节】：}此处合入 C 线在 $L=24, 32, 40$ 开边界样品上的四种无序体平均局域陈标记 $\bar{c}(W)$ 曲线，以及平庸区、TAI 平台区（$W=4$）与强无序区的实空间 $c(\bm{r})$ 分布图，与下方 B 线的实空间波场/键流成像及散射绕数形成静态—动态双重印证。%
-}
-}
-
-% -------------------- 第 V.B & V.C 节：A 线对称类机理与 C 线态密度旁证 --------------------
 \newcommand{\InputSecFiveAC}{%
-\subsection{粒子–空穴对称类、手性 \texorpdfstring{$p+\ii p$}{p+ip} 超导映射与 Majorana--Shockley 零能模机理}
+\subsection{随机质量的粒子--空穴对称性}
 \label{sec:A_symmetry}
+标量势 \(V_{\bm r}\sigma_0\) 同向移动两个轨道的能量，使单个样品的一般本征能级可以独立偏离零能。随机质量 \(V_{\bm r}\sigma_z\) 保持 \(\mathcal C H\mathcal C^{-1}=-H\)，一次移动 \(+E\) 能级必然伴随其 \(-E\) 伙伴的反向移动。零能因而是特殊的散射能量：在此处谱对称将散射问题映回同一能量。将测量能量调至 \(E_F\ne0\) 后，\(\mathcal C\) 联系的是 \(+E_F\) 与 \(-E_F\) 的散射；加入实且偶于动量的标量色散，则直接改变哈密顿量的对称性。这两种检验在物理上有不同含义。
 
-为何在 SCBA 下完全重合的 $\sigma_0$ 与 $\sigma_z$ 会在强无序端走出截然相反的局域化轨迹？从非微扰对称性与场论重整化群审视：
-\begin{enumerate}
-  \item 在低能狄拉克场论映射~\cite{Ludwig1994} 中，$D=\sigma_0$ 对应二维狄拉克费米子的随机标量化学势（重整化群边缘相关微扰，驱动有限零能态密度并在 A 类 Pruisken 双参数流图下流向整数量子霍尔转变与指数局域相，临界指数 $\nu \approx 2.59$）；$D=\sigma_{x,y}$ 对应随机阿贝尔规范矢势；而 $D=\sigma_z$ 对应随机狄拉克质量。
-  \item 在包含二次动量项的正方晶格上，随机质量无序 $D=\sigma_z$ 的实空间哈密顿量~\eqref{eq:real_H} 与无自旋手性 $p_x+\ii p_y$ 波拓扑超导体的晶格 BdG 哈密顿量严格同构~\cite{Wimmer2010, Medvedyeva2010, Wang2021}（两轨道对应粒子/空穴 Nambu 旋量，$m+V_{\bm{r}}$ 对应随机静电化学势，$T_{x,y}$ 中的 $\ii\sigma_{x,y}$ 对应手性 $p$ 波配对项）。根据 Wimmer 等人揭示的 \textbf{Majorana--Shockley 机制}~\cite{Wimmer2010}［微观图像见图~\ref{fig:schem_phases_classD}(c)］：即便背景处于平庸相（$m=2.2>2$），只要强无序在局部格点团簇上产生足够大的负势阱使局域质量跨越闭合阈值（$M(\bm{r})<0$），该静电缺陷岛边界便会分裂出一对受粒子–空穴对称性 $\sigma_x H^*\sigma_x = -H$ 保护而钉扎在零能附近的准粒子束缚模！当 $6 \lesssim W \lesssim 12$ 时，遍布二维体内的零能模发生共振杂化与空间逾渗［正如第~\ref{sec:B_edge} 节图~\ref{fig:B_wave}(d) 所直接拍到的实空间图像］，形成二维 D 类特有的\textbf{扩散热金属（退局域）相}~\cite{SenthilFisher2000, Medvedyeva2010, Wang2021}，伴随零能体态密度的对数发散奇异性 $\rho(E)\propto \ln|1/E|$。一旦 $E_F \neq 0$ 或加入破缺对称性的标量动能项 $-t_0(\cos k_x+\cos k_y)\sigma_0$，正负能量散射扇区解耦退回 A 类，共振网络立即失谐局域化；而在超强无序极限（$W \ge 13$）下，局域在位失谐彻底压倒跃迁杂化，零能对称点最终亦经历 D 类金属—绝缘体转变（$\nu_{\mathrm{D}}\approx 1.35$~\cite{Wang2021}）进入安德森局域相。
-\end{enumerate}
+在 Nambu 表象下，同一随机质量矩阵可解释为无自旋手性 \(p\) 波超导体的 Bogoliubov--de Gennes 哈密顿量。具体地，用 \(\xi_{\bm k}=-\mu+2t(\cos k_x+\cos k_y)\) 表示正常态色散，取 \(t=1/2,\ \mu_{\bm r}=-(m+V_{\bm r})\)，配对矩阵的右上元取 \(\Delta_{\bm k}=\sin k_x-\ii\sin k_y\)，便恢复式~\eqref{eq:hk} 和式~\eqref{eq:real_H} 的矩阵元。这个对应允许将本模型的零能输运与 D 类超导模型的数值标度比较~\cite{Medvedyeva2010,Wang2021}。本文的 \(G\) 始终表示两轨道模型的两端电导。
 
-\TrackPlaceholder{warmorange}{softorange}{%
-  \textbf{【A 线合稿接口 $\cdot$ 第 V.B 节】：}合稿时可由 A 线在此处补充与格点 $p+\ii p$ 超导模型参数换算及重整化群流方程的进一步展开。%
+D 类晶格模型允许出现热金属区。一个已知的微观机制是特定线状静电缺陷两端形成低能束缚态，多缺陷下这些态可以杂化~\cite{Wimmer2010}。逐点质量变号并不充分保证一个有限区域具有零模。本文的空间分布记录了从电极注入后的波强，能定位强无序样品中的体响应，却无法单独确定其微观载体。因而以下用周期边界的体谱与参与率，独立检验输运所指向的低能差异。
+\input{C_spectra_results}
 }
 
-\subsection{零能体态密度对数奇异峰与局域化谱诊断旁证}
-\label{sec:C_dos}
+\newcommand{\InputAppAandC}{\input{A_appendix}\input{B_appendix}\input{C_marker_appendix}}
 
-\TrackPlaceholder{tealblue}{softblue}{%
-  \textbf{【C 线合稿接口 $\cdot$ 第 V.C 节】：}此处合入 C 线周期边界下零能附近的体态密度 $\rho(E)$ 与逆参与率（IPR）图：（1）证实 $W\approx 5.0$ 处 $\rho(0)>0$ 但体态局域（TAI-II 迁移率隙铁证）；（2）展示强无序 $W=8.5$ 下 $\sigma_z$ 独有的 $E=0$ 对数发散奇异峰 $\rho(E)\propto \ln|1/E|$ 与 $\sigma_0$ 平坦态密度的鲜明对比。%
-}
-}
-
-% -------------------- 附录 A 与附录 C（已彻底删除附录 D） --------------------
-\newcommand{\InputAppAandC}{%
-\section{自洽玻恩近似与单轨道能窗限制推导（A 线）}
-\label{app:A_born}
-
-在洁净谱隙内零能 $E=0$ 处，对四个纯 Pauli 矩阵设对称自洽解为 $\Sigma_0 = -\ii\Gamma,\ \bar{m} = m + \RePart\Sigma_z$，记 $d_z(\bm{k};\bar{m}) = \bar{m} + \cos k_x + \cos k_y$、$p^2 = \sin^2 k_x + \sin^2 k_y$ 及 $\mathcal{D} = p^2 + d_z^2 + \Gamma^2$，式~\eqref{eq:scba_full} 化为耦合积分方程组：
-\begin{equation}
-  \begin{aligned}
-    \bar{m} &= m - s_D\frac{W^2}{12}\int_{\mathrm{BZ}}\frac{\dd^2k}{(2\pi)^2}\frac{d_z}{\mathcal{D}}, \\
-    \Gamma &= \frac{W^2}{12}\int_{\mathrm{BZ}}\frac{\dd^2k}{(2\pi)^2}\frac{\Gamma}{\mathcal{D}}.
-  \end{aligned}
-  \label{eq:app_scba_coupled}
-\end{equation}
-在零散射率实支（$\Gamma = 0$）上，相变条件 $\bar{m} = 2$ 在 $s_D(m-2) > 0$ 时给出精确代数参考阈值 $W_* = \sqrt{12|m-2|/I(2)}$；采用 $400\times 400$ 与 $800\times 800$ 中点动量网格积分得 $I(2) = 0.38490018$，故对 $m=2.2$（$s_D=+1$）与 $m=1.8$（$s_D=-1$）共同给出 $W_* = 2.49707$。在反转侧较高无序处线性化散射率方程，求得 $m=2.2$ 对角无序的零能自能虚部开启阈值为 $W_\Gamma \simeq 4.854$。
-
-对于一般对角无序矩阵，记 $\Delta = m - 2 > 0$ 及一阶幅值 $A = W^2 I(m)/12$，由式~\eqref{eq:general_D_alg} 有 $\bar{m} \simeq m - sA$ 与有效化学势 $\bar{E} \simeq E_F + \varepsilon A$。在正质量反转侧单谷有效介质中，要求费米能落入反转谱隙 $|\bar{E}| < 2 - \bar{m}$ 等价于：
-\begin{equation}
-  \Delta - (s + \varepsilon)A < E_F < -\Delta + (s - \varepsilon)A.
-  \label{eq:app_window}
-\end{equation}
-仅当 $s = \pm\varepsilon$ 时不等式有一侧端点消去无序强度 $A$：对单轨道无序 $D_A = \mathrm{diag}(1,0)$，$(s,\varepsilon) = (1/2, 1/2)$ 给出与 $W$ 无关的必要上界 $E_F < -\Delta = -0.20$；对 $D_B = \mathrm{diag}(0,1)$，$(s,\varepsilon) = (1/2, -1/2)$ 给出对称下界 $E_F > +\Delta = +0.20$。
-
-\TrackPlaceholder{warmorange}{softorange}{%
-  \textbf{【A 线合稿接口 $\cdot$ 附录 A】：}合稿时由 A 线补充完整能量依赖 SCBA 迭代外推细节与连续极限积分步骤。%
-}
-
-\input{B_appendix}
-
-\section{局域陈标记快速算法与有限尺寸效应（C 线）}
-\label{app:C_chern}
-\TrackPlaceholder{tealblue}{softblue}{%
-  \textbf{【C 线合稿接口 $\cdot$ 附录 C】：}此处合入 C 线占据子空间快速迹公式 $c(\bm{r}) = 4\pi\ImPart\sum_{ab} U_{\bm{r}a}(AB)_{ab}U_{\bm{r}b}^*$、洁净定标与有限尺寸收敛检验。%
-}
-}

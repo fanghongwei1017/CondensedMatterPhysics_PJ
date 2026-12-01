@@ -47,7 +47,15 @@
 \label{sec:C_dos}
 
 \subsection{共同模型约定与典型手性边缘态边界方程回顾}
-本模块严格遵循全组冻结的二维正方晶格 Qi--Wu--Zhang (QWZ) 模型约定~\cite{QWZ2006}：动量空间洁净哈密顿量为 $H_0(\bm{k}) = \sin k_x\,\sigma_x + \sin k_y\,\sigma_y + (m + \cos k_x + \cos k_y)\sigma_z$，实空间紧束缚总哈密顿量为：
+在二维正方晶格 Qi--Wu--Zhang (QWZ) 模型~\cite{QWZ2006}中，动量空间的洁净哈密顿量为
+\begin{equation}
+  \begin{aligned}
+    H_0(\bm k)&=\sin k_x\,\sigma_x+\sin k_y\,\sigma_y+d_z(\bm k)\sigma_z,\\
+    d_z(\bm k)&=m+\cos k_x+\cos k_y .
+  \end{aligned}
+  \label{eq:hk}
+\end{equation}
+引入在位无序后，实空间紧束缚哈密顿量为
 \begin{equation}
   \begin{aligned}
     H = \sum_{\bm{r}}\Big[&c_{\bm{r}}^\dagger\big(m\sigma_z + V_{\bm{r}}D\big)c_{\bm{r}} \\

@@ -1,66 +1,71 @@
-% ==================== 附录 B：B 线量子输运方法细节、校准与文献基准 ====================
-\section{递归格林函数、引线动量匹配与基准核验（B 线）}
+\section{输运递推、绕数校准与有限尺寸检验}
 \label{app:B_transport}
 
-\subsection{表面格林函数双倍层消元、引线谷动量匹配与按列 RGF 递推}
+\subsection{引线与散射区的格林函数}
 
-将散射区与两侧半无限引线统一按纵向列 $x\in\mathbb{Z}$ 分块（每列含 $2M$ 个自由度，列内对角块为 $H_{\mathrm{lead},0}$ 或 $H_{xx}$，向右一列正向跃迁块为 $V_{+x} = \mathbb{I}_M \otimes \frac{1}{2}(\sigma_z + \ii\sigma_x)$，向左跃迁块为 $V_{-x} = V_{+x}^\dagger$）。对于横向开边界半无限左引线（$x \le -1$），端面推迟表面格林函数 $g_L(E) = [(E + \ii\eta_\ell)\mathbb{I}_{2M} - H_{\mathrm{lead},0} - V_{-x}\,g_L(E)\,V_{+x}]^{-1}$ 通过 López--Sancho 双倍层迭代消元法~\cite{LopezSancho1985} 求解：初始化表面块 $\varepsilon_s^{(0)} = H_{\mathrm{lead},0}$、体块 $\varepsilon^{(0)} = H_{\mathrm{lead},0}$ 及前向/后向有效跃迁 $(\alpha^{(0)}, \beta^{(0)}) = (V_{-x}, V_{+x})$，每轮迭代将层距加倍：
+记相邻晶格列之间的跃迁为 $V=H_{x+1,x}=\mathbb I_M\otimes T_x$，单列引线的哈密顿量为 $h$，$z_\ell=E+\ii\eta_\ell$。左引线向负 $x$ 方向延伸，其端面格林函数满足 $g_L^{-1}=z_\ell\mathbb I-h-Vg_LV^\dagger$。右引线的方程交换 $V$ 与 $V^\dagger$。对开边引线使用 López--Sancho 消元~\cite{LopezSancho1985}。左引线的初值为 $\varepsilon_s=\varepsilon=h$、$\alpha=V$、$\beta=V^\dagger$，每一步先令 $g=(z_\ell\mathbb I-\varepsilon)^{-1}$，再用同一组旧值更新
 \begin{equation}
-  \begin{aligned}
-    g_{\mathrm{bulk}}^{(k)} &= \big[(E + \ii\eta_\ell)\mathbb{I}_{2M} - \varepsilon^{(k)}\big]^{-1}, \\
-    \alpha^{(k+1)} &= \alpha^{(k)} g_{\mathrm{bulk}}^{(k)} \alpha^{(k)}, \qquad
-    \beta^{(k+1)} = \beta^{(k)} g_{\mathrm{bulk}}^{(k)} \beta^{(k)}, \\
-    \varepsilon^{(k+1)} &= \varepsilon^{(k)} + \alpha^{(k)} g_{\mathrm{bulk}}^{(k)} \beta^{(k)} + \beta^{(k)} g_{\mathrm{bulk}}^{(k)} \alpha^{(k)}, \\
-    \varepsilon_s^{(k+1)} &= \varepsilon_s^{(k)} + \alpha^{(k)} g_{\mathrm{bulk}}^{(k)} \beta^{(k)},
-  \end{aligned}
-  \label{eq:lopez_sancho}
+\begin{aligned}
+  \varepsilon_s'&=\varepsilon_s+\alpha g\beta,\\
+  \varepsilon'&=\varepsilon+\alpha g\beta+\beta g\alpha,\\
+  \alpha'&=\alpha g\alpha,\qquad \beta'=\beta g\beta .
+\end{aligned}
+\label{eq:lopez_sancho}
 \end{equation}
-仅需 $30\text{--}60$ 次矩阵乘法即可使有效跃迁范数 $\|\alpha^{(k)}\|_F + \|\beta^{(k)}\|_F < 10^{-14}$，此时 $g_L(E) = [(E + \ii\eta_\ell)\mathbb{I}_{2M} - \varepsilon_s^{(k)}]^{-1}$（右引线端面 $g_R(E)$ 仅将初值 $\alpha^{(0)}$ 与 $\beta^{(0)}$ 对调），再代入式~\eqref{eq:lead_self_energy} 得精确自能 $\Sigma_{L,R}(E)$。对于横向周期圆柱引线，可利用横向平移不变性对动量 $k_y = 2\pi n/M\ (n=0,\dots,M-1)$ 做离散傅里叶分解，在每个独立的 $2\times 2$ 动量通道求解推迟表面矩阵后再逆变换回实空间，同时作为双倍层迭代的独立交叉核验。
+当两项有效跃迁的矩阵无穷范数均小于 $10^{-12}$，取 $g_L=(z_\ell\mathbb I-\varepsilon_s)^{-1}$。圆柱引线则按 $k_y=2\pi n/M$ 分块，分别求各横向模的推迟解，再变换回格点表象。端面自能由式~\eqref{eq:lead_self_energy} 得到。
 
-在二维掺杂 QWZ 引线（在位项 $u_{\mathrm{lead}}\sigma_0 + m_{\mathrm{lead}}\sigma_z$）中，体色散为 $E_{\mathrm{lead}}(\bm{k}) = u_{\mathrm{lead}} \pm \sqrt{\sin^2 k_x + \sin^2 k_y + (m_{\mathrm{lead}} + \cos k_x + \cos k_y)^2}$。当样品处于 $0 < \bar{m} < 2$ 时，低能边缘态位于 $(\pi,\pi)$ 谷。若误选 $(m_{\mathrm{lead}}=1, u_{\mathrm{lead}}=-2)$，在 $k_y = \pi$ 截面有 $E_{\mathrm{lead}}(k_x,\pi) = -2 \pm 1 \in \{-3,-1\}$，在 $E_F=0$ 处无实动量行波模，界面倏逝反射使洁净 $m=1.5$ 条带电导跌至 $< 0.2\,e^2/h$；而本文标准接触 $(m_{\mathrm{lead}}=2, u_{\mathrm{lead}}=-1)$ 在 $k_y=\pi$ 处给出 $E_{\mathrm{lead},+}(k_x,\pi) = -1 + \sqrt{2+2\cos k_x}$，于 $k_x = \pm 2\pi/3$ 处以大群速度穿过 $E_F=0$，使洁净 $40\times 120$ 条带在 $m=1.8$ 处达到 $G = 0.999966\,e^2/h$（靠近相变点的 $m=1.9$ 因 $\xi = 1/|m-2| = 10$ 的有限宽跨边波函数重叠给出 $G = 0.9035\,e^2/h$）。
-
-在散射区 $x = 0, 1, \dots, L-1$ 内，记 $z = E_F + \ii\eta_s$ 及第 $x$ 列有效逆核 $K_x = z\mathbb{I}_{2M} - H_{xx} - \delta_{x,0}\Sigma_L - \delta_{x,L-1}\Sigma_R$，截断子系统 $\{0,\dots,x\}$ 的右端对角块 $R_x = G^{(x)}_{x,x}$ 与端到端传递块 $P_x = G^{(x)}_{x,0}$ 满足按列 Dyson 递推~\cite{MacKinnon1985, Datta1995}：
+设散射区含 $x=0,\ldots,L-1$ 共 $L$ 列。把接触自能并入端点逆核，
+\begin{equation*}
+\begin{aligned}
+ K_x={}&(E_F+\ii\eta_s)\mathbb I-H_{xx}\\[-2pt]
+      &-\delta_{x,0}\Sigma_L-\delta_{x,L-1}\Sigma_R .
+\end{aligned}
+\end{equation*}
+将第 $x$ 列接入已有样品后，末端对角块 $R_x$ 与从首列到末列的块 $P_x$ 满足~\cite{MacKinnon1985,Datta1995}
 \begin{equation}
-  \begin{aligned}
-    R_0 &= P_0 = K_0^{-1}, \qquad P_x = R_x V_{+x} P_{x-1}, \\
-    R_x &= \big(K_x - V_{+x} R_{x-1} V_{+x}^\dagger\big)^{-1},
-  \end{aligned}
-  \label{eq:app_rgf}
+\begin{aligned}
+  R_0&=P_0=K_0^{-1},\\
+  R_x&=(K_x-VR_{x-1}V^\dagger)^{-1},\\
+  P_x&=R_xVP_{x-1}.
+\end{aligned}
+\label{eq:app_rgf}
 \end{equation}
-计算复杂度关于长度呈严格线性 $\mathcal{O}(L M^3)$、内存占用仅 $\mathcal{O}(M^2)$（从而轻松推进至 $L=1920$ 超长条带），递推至 $x = L-1$ 后将 $P_{L-1} = G^R_{L-1,0}$ 代入式~\eqref{eq:fisher_lee} 即得电导 $G$。常规无序扫描采用引线展宽 $\eta_\ell = 10^{-12}$ 与样品展宽 $\eta_s = 10^{-8}$（抑制 $\sigma_z$ 通道在精确 $E_F = 0$ 处极个别准零能共振构型的矩阵病态求逆）；当递推块条件数超限时自动回退至同矩阵的稀疏主元 LU 分解。在涵盖四种无序与两种边界条件的 4 个洁净基准与 45 个随机无序样本上，自编 RGF 与独立 \texttt{Kwant} 散射矩阵实现~\cite{GrothKwant2014} 的单样本电导最大绝对差仅 $7.26\times 10^{-9}\,e^2/h$；在 $W=8.5$ 随机质量圆柱（$M=20, 80$ 各 32 个样本）上将 $\eta_s$ 由 $10^{-8}$ 压低至 $10^{-9}$，$G_{\mathrm{typ}}$ 相对变化仅 $0.009\%$ 与 $0.20\%$，确证数值结果对微小正则化虚部已充分收敛。
+将 $P_{L-1}$ 代入式~\eqref{eq:fisher_lee} 即得电导。矩阵维数为 $2M$，递推所需运算量为 $O(LM^3)$，存储当前两块矩阵的空间为 $O(M^2)$。出现数值病态时，对相同自能和能量下的完整稀疏矩阵作带主元的 LU 分解。
 
-\subsection{散射反射绕数校准与奇偶宽度动量量子化}
+常规输运扫描取 $\eta_\ell=10^{-12}$ 和 $\eta_s=10^{-8}$。在 4 个洁净和 45 个无序算例中，自编递推与 \texttt{Kwant} 散射矩阵~\cite{GrothKwant2014} 所得 $g$ 的最大绝对差为 $7.26\times10^{-9}$。另行抽查的 3 个补充算例中，最大差为 $4.84\times10^{-7}$，出现在 $M=80$、$W=8.5$ 的随机质量圆柱。在该无序强度下将 $\eta_s$ 降至 $10^{-9}$，对 $M=20,80$ 各取 32 个相同构型，所得典型电导分别改变 $0.009\%$ 和 $0.20\%$。
 
-计算式~\eqref{eq:winding_Q} 的散射绕数时，在圆柱跨缝键上引入磁通相位 $H_{x,0;\,x,M-1} = T_y\ee^{\ii\phi}$，两端连接宽带半填充 $\sigma_z$ 链（跃迁矩阵为 $\sigma_z$，在 $E_F=0$ 处端面自能解析化简为标量单位阵 $\Sigma_{L,R} = -\ii\mathbb{I}_{2M},\ \eta_s=0$，通道模完美正交），由稀疏 LU 求得左端对角块 $G^R_{0,0}(\phi)$ 并构造幺正反射块 $r_L(\phi) = -\mathbb{I}_{2M} + 2\ii G^R_{0,0}(\phi)$~\cite{Fulga2012}。在 24 个等距扭角（并经 48、96 扭角网格稳定性复核）上累加相邻行列式比值的主值相位 $\Delta\theta_n = \arg[\det r_L(\phi_{n+1}) / \det r_L(\phi_n)]$：洁净基准在 $m=2.2,\ 1.5,\ -1.0$ 处分别精确给出整数 $Q = 0,\ -1,\ +1$，与 \texttt{Kwant} 散射行列式模及相位增量的偏差低于 $4.1\times 10^{-14}$。表~\ref{tab:B_winding_ci} 给出由 50\,000 轮二项重采样获得的有限尺寸绕数半高点 $W_{1/2}(M)$（定义为 $\langle Q\rangle = -1/2$ 线性插值位置）及其 $95\%$ 置信区间。
+\subsection{扭角离散化与绕数半高点}
+
+在横向周期接缝上取 $H_{x,0;\,x,M-1}=T_y\ee^{\ii\phi}$，电极采用零能端面自能为 $-\ii\mathbb I$ 的半填充 $\sigma_z$ 链，样品取 $\eta_s=0$。此时左侧反射块为 $r_L=-\mathbb I+2\ii G^R_{0,0}$。当样品有非零透射，反射块一般不幺正。只要 $\det r_L(\phi)$ 沿闭合路径处处非零，其相位绕数仍有定义~\cite{Fulga2012}。对 24 个等距扭角，按式~\eqref{eq:winding_Q} 累加相邻行列式比值的主值相位，包括末点到首点。洁净 $m=2.2,1.5,-1.0$ 的校准结果依次为 $Q=0,-1,+1$，与式~\eqref{eq:hk} 的下带符号约定一致。在 $M=32$ 的两个半高点附近，各抽取 8 个构型，将角度数加密至 48、96，16 个构型的绕数均保持相同。
 
 \begin{table*}[tbp]
   \centering
-  \caption{有限尺寸散射绕数半高点 $W_{1/2}(M)$ 的点估计与 50\,000 轮 Bootstrap 重采样 $95\%$ 置信区间（每点 60 个构型，差值定义为 $W_{1/2}(\sigma_z) - W_{1/2}(\sigma_0)$）。}
+  \caption{有限尺寸下 $\langle Q\rangle=-1/2$ 的位置。每个无序强度取 60 个构型。方括号为独立二项重采样 50\,000 次的百分位 $95\%$ 区间，差值定义为随机质量减标量无序。}
   \label{tab:B_winding_ci}
   \begin{ruledtabular}
   \begin{tabular}{cccc}
-    $M = L$ & $W_{1/2}(\sigma_0)$ & $W_{1/2}(\sigma_z)$ & 差值 $\Delta W_{1/2}$ \\
+    $M=L$ & $W_{1/2}(\sigma_0)$ & $W_{1/2}(\sigma_z)$ & $\Delta W_{1/2}$ \\
     \colrule
-    16 & $2.716\;[2.689, 2.736]$ & $2.749\;[2.703, 2.825]$ & $+0.033\;[-0.016, 0.112]$ \\
-    24 & $2.650\;[2.630, 2.676]$ & $2.708\;[2.665, 2.736]$ & $+0.058\;[+0.009, 0.093]$ \\
-    32 & $2.603\;[2.571, 2.623]$ & $2.693\;[2.590, 2.715]$ & $+0.090\;[-0.021, 0.129]$ \\
+    16 & $2.716\;[2.689,2.736]$ & $2.749\;[2.703,2.825]$ & $+0.033\;[-0.016,0.112]$ \\
+    24 & $2.650\;[2.630,2.676]$ & $2.708\;[2.665,2.736]$ & $+0.058\;[+0.009,0.093]$ \\
+    32 & $2.603\;[2.571,2.623]$ & $2.693\;[2.590,2.715]$ & $+0.090\;[-0.021,0.129]$ \\
   \end{tabular}
   \end{ruledtabular}
 \end{table*}
 
+在所用网格上观察到的绕数为 $0$ 与 $-1$。令 $p(W)$ 为后者的样本比例，用相邻两点线性插值求 $p(W_{1/2})=1/2$。表~\ref{tab:B_winding_ci} 的区间描述固定尺寸、固定网格下的构型抽样误差。只有 $M=24$ 的通道差值区间排除零，故这三个尺寸的半高点尚不足以建立两种无序的热力学阈值差异。
+
+\subsection{横向动量量子化及文献基准}
+
 \begin{figure*}[tbp]
   \centering
-  \includegraphics[width=0.98\textwidth]{prb_B_app_benchmarks.pdf}
-  \caption{量子输运求解器的两项外部文献基准对标与横向动量量子化检验。(a) 洁净深陈绝缘相 $m=-1,\ E_F=0$ 在标量无序 $\sigma_0$ 下周期正方形样品（$M=L=30,50,70$，每点 200 个构型）的平均电导峰精确对准文献临界值 $W_c = 6.01$~\cite{Ulcakar2026}。(b) $m=2.2$ 质量反转点附近偶数宽 $M=40$（精确包含 $k_y=\pi$ 模式）与奇数宽 $M=41$（横向动量偏离 $\pi/M$）周期圆柱的典型电导对比（$L=3M$，每点 100 个构型）。(c) 复现 Wang 等人~\cite{Wang2021} 二维 D 类手性 $p+\ii p$ 超导格点模型在热金属区 $(\mu/t=1, W_{\mathrm{Wang}}=10)$ 的平均无量纲热电导随尺寸 $M=L=16\to 64$ 的对数增长（每点 160 个构型）。}
+  \includegraphics[width=0.84\textwidth]{prb_B_app_benchmarks.pdf}
+  \caption{输运数值检验。(a) $m=-1$ 的标量无序圆柱，$M=L=30,50,70$，每点 200 个构型。虚线为文献~\cite{Ulcakar2026} 的临界无序估计。(b) $m=2.2$ 的偶数宽和奇数宽圆柱，$L=3M$，每点 100 个构型。(c) 采用文献~\cite{Wang2021} 的格点 $p+\ii p$ 模型参数，计算正方形圆柱的无量纲热电导，每点 160 个构型。}
   \label{fig:B_benchmarks}
 \end{figure*}
 
-同时，图~\ref{fig:B_benchmarks}(b) 解释了第~\ref{sec:B_edge} 节周期圆柱在质量反转点 $W \approx 2.50$ 处的奇偶宽度敏感性：周期边界条件下横向离散动量为 $k_y = 2\pi n/M$。偶数宽 $M=40$ 精确包含 $n=M/2 \implies k_y = \pi$ 通道，故在有效质量 $\bar{m}(W)\to 2$ 使 $(\pi,\pi)$ 体狄拉克锥闭合的瞬间出现显著体透射峰；而奇数宽 $M=41$ 最接近 $\pi$ 的横向动量偏移了 $\delta k_y = \pm \pi/41 \approx 0.0766$，人为给有限圆柱体模打开约 $2|\delta k_y|\approx 0.153$ 的几何有限尺寸小能隙，使 $W=2.50$ 处典型电导瞬间下降六个数量级。
+在 $m=-1$ 的标量无序模型中，文献~\cite{Ulcakar2026} 由电导峰估计 $W_c=6.01\pm0.02$。我们的正方形圆柱在 $M=30,50,70$ 三个尺寸上的采样峰分别位于 $5.9,6.0,5.9$［图~\ref{fig:B_benchmarks}(a)］，与该基准的无序尺度相符。
 
-\subsection{两项外部文献基准的定量复现}
+接近 $m=2.2$ 的质量反转时，有限圆柱对横向动量量子化尤为敏感。洁净周期引线的偶数宽度允许 $k_y=\pi$，奇数宽度的最近动量则与 $\pi$ 相差 $\pi/M$。在临界狄拉克色散下，这一偏移对应量级为 $2\pi/M$ 的有限尺寸能隙。无序样品中不同横向模发生混合，奇偶效应可由实测输运比较。$W=2.50$ 时，$\sigma_0$ 圆柱从 $M=40$ 变为 41 后，$g_{\mathrm{typ}}$ 从 $0.808$ 降至 $7.06\times10^{-7}$。随机质量圆柱的相应数值为 $0.331$ 和 $7.40\times10^{-8}$［图~\ref{fig:B_benchmarks}(b)］。
 
-为确保临界区与 D 类热金属区的数值标度绝对可靠，我们独立复现了两项外部高精度文献基准（图~\ref{fig:B_benchmarks}）：
-\begin{enumerate}
-  \item \textbf{A 类陈绝缘体—安德森转变临界点［图~\ref{fig:B_benchmarks}(a)］：}对 $m = -1,\ E_F = 0,\ D = \sigma_0$ 的正方形周期圆柱（$M = L = 30, 50, 70$，每点 200 个样本），不同尺寸的平均电导临界峰稳定落在 $W = 5.9\text{--}6.0$，与转移矩阵高精度结果 $W_c = 6.01 \pm 0.02$~\cite{Ulcakar2026} 在网格分辨率内完全一致。
-  \item \textbf{D 类手性 $p+\ii p$ 超导热金属标度［图~\ref{fig:B_benchmarks}(c)］：}随机质量 QWZ 模型与含随机化学势的格点手性 $p+\ii p$ 超导 BdG 模型满足精确映射（将 Wang 等人~\cite{Wang2021} 的哈密顿量除以 $2$ 对应 $t = \Delta = 1,\ \mu = 2m,\ W_{\mathrm{Wang}} = 2W$，原文相图采用跃迁配对参数比 $t/\Delta = 0.6$）。直接代入原文热金属代表点 $(t/\Delta = 0.6,\ \mu/t = 1,\ W_{\mathrm{Wang}} = 10)$，正方形周期样品在 $M = L = 16 \to 32 \to 48 \to 64$（每点 160 个样本）上的平均无量纲热电导由 $1.17$ 单调上升至 $1.39$，并在 $\mu/t = 3$ 切片准确复现随无序增强由增长向指数衰减的相变，验证了本文求解器对二维 D 类退局域标度的分辨能力。
-\end{enumerate}
+最后，按 Wang 等人~\cite{Wang2021} 的格点超导模型取 $\Delta=1$、$t=0.6$、$\mu/t=1$、无序全宽 $W_{\rm Wang}=10$。计算中将该哈密顿量整体除以 2，对应在位质量 $\mu/2$、无序宽度 $W_{\rm Wang}/2$ 和跃迁 $(t\sigma_z+\ii\Delta\sigma_{x,y})/2$。在 $M=L=16,32,48,64$ 的圆柱上，以 $\pi^2 k_B^2T/(6h)$ 为单位，平均热电导依次为 $1.17,1.26,1.29,1.39$［图~\ref{fig:B_benchmarks}(c)］。这一对照复现了该参数区间的增长趋势。正文 QWZ 样品对应 $t/\Delta=1$，其临界参数须由本模型的标度确定。
