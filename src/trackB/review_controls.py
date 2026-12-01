@@ -47,7 +47,7 @@ def reverse_check(ax, rows) -> None:
 def main() -> None:
     suites = ("review_cylinder", "review_reverse", "topological_side", "refinement")
     rows, _ = read_ensembles(suites)
-    with plt.style.context(ROOT / "trackB" / "t04_transport.mplstyle"):
+    with plt.style.context(ROOT / "src" / "trackB" / "t04_transport.mplstyle"):
         fig, axes = plt.subplots(1, 3, figsize=(6.8, 2.18), layout="constrained")
         for index, kind in enumerate(("sigma0", "sigmaz")):
             ax = axes[index]

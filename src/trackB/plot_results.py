@@ -15,7 +15,7 @@ import numpy as np
 
 from .run_sweeps import ADDITIONS, CORE, EXTRAS, plan
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "data" / "trackB"
 FIG_DIR = ROOT / "figs" / "trackB"
 KINDS = ("sigma0", "sigmaz", "sigmax", "sigmay")

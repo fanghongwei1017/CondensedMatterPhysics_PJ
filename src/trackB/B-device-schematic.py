@@ -131,7 +131,9 @@ def workflow(ax):
 
 
 def main():
-    destination = Path(__file__).with_suffix("")
+    fig_dir = Path(__file__).resolve().parents[2] / "figs" / "trackB"
+    fig_dir.mkdir(parents=True, exist_ok=True)
+    destination = fig_dir / "B-device-schematic"
     plt.rcParams.update({"font.family": "DejaVu Sans", "mathtext.fontset": "stix", "pdf.fonttype": 42})
     page = plt.figure(figsize=(6.8, 3.50), facecolor="white")
     ax = page.add_axes([0, 0, 1, 1], xlim=(0, 6.8), ylim=(0, 3.5), frameon=False)

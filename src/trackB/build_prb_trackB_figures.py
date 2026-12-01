@@ -13,11 +13,11 @@ mpl.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-FIG_DIR = Path(__file__).resolve().parent
-ROOT = FIG_DIR.parents[1]
+ROOT = Path(__file__).resolve().parents[2]
+FIG_DIR = ROOT / "figs" / "trackB"
 sys.path.insert(0, str(ROOT))
 
-from trackB.plot_results import (
+from src.trackB.plot_results import (
     ADDITIONS,
     COLORS,
     DATA_DIR,
@@ -34,7 +34,7 @@ from trackB.plot_results import (
 
 
 def setup_style() -> None:
-    plt.style.use(ROOT / "trackB" / "t04_transport.mplstyle")
+    plt.style.use(Path(__file__).with_name("t04_transport.mplstyle"))
     plt.rcParams.update(
         {
             "font.family": "serif",
@@ -49,6 +49,7 @@ def setup_style() -> None:
 
 
 def save_both(fig: plt.Figure, stem: str) -> None:
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIG_DIR / f"{stem}.pdf")
     fig.savefig(FIG_DIR / f"{stem}.png", dpi=240)
     plt.close(fig)

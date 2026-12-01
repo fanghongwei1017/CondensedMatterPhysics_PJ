@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 
 
-DATA = Path(__file__).resolve().parents[1] / "data" / "trackB"
+DATA = Path(__file__).resolve().parents[2] / "data" / "trackB"
 SAMPLE_COUNT = 60
 BOOTSTRAP_COUNT = 50_000
 BOOTSTRAP_SEED = 20261130

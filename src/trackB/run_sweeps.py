@@ -22,7 +22,7 @@ import scipy
 from .clean_strip import DEFAULT_LEAD_ETA
 from .strip_transport import DISORDER, SAMPLE_ETA, SEED_LINE, StripTransport, random_field
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "data" / "trackB"
 KINDS = tuple(DISORDER)[:4]
 DIAGONAL = KINDS[:2]

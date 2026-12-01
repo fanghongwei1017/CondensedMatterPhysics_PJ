@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -22,7 +24,10 @@ plt.rcParams.update({
 fig, ax = plt.subplots(figsize=(3.375, 2.5))
 
 # 加载数据
-data = np.load("trackA_phase_boundaries.npz")
+repo_root = Path(__file__).resolve().parents[2]
+fig_dir = repo_root / "figs" / "trackA"
+fig_dir.mkdir(parents=True, exist_ok=True)
+data = np.load(repo_root / "data" / "trackA" / "trackA_phase_boundaries.npz")
 W_curve = data["W_curve"]
 m_bar_comm = data["m_bar_commuting"]  # s_D = +1 (\sigma_0 和 \sigma_z 理论重合)
 m_bar_anti = data["m_bar_anticommuting"]  # s_D = -1 (\sigma_x 和 \sigma_y 理论重合)
@@ -72,8 +77,8 @@ ax.grid(True, linestyle="--", alpha=0.4, linewidth=0.5)
 ax.legend(frameon=True, loc="upper right", ncol=1)
 
 plt.tight_layout()
-plt.savefig("trackA_m_bar_curve.pdf", format="pdf", bbox_inches="tight")
-plt.savefig("trackA_m_bar_curve.png", format="png", bbox_inches="tight")
+plt.savefig(fig_dir / "trackA_m_bar_curve.pdf", format="pdf", bbox_inches="tight")
+plt.savefig(fig_dir / "trackA_m_bar_curve.png", format="png", bbox_inches="tight")
 
-print("[提示] 图 1 已完美更新：\sigma_0 蓝色实线，\sigma_z 橙色散点（带间隔），\sigma_x 绿色点划线！")
+print("[提示] 图 1 已保存至 figs/trackA/trackA_m_bar_curve.pdf 和 .png")
 plt.show()

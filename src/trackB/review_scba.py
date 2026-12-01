@@ -1,6 +1,6 @@
 """Recompute the zero-energy SCBA and compare it with Track B ensembles.
 
-Run from the workspace root with python -m trackB.review_scba.
+Run from the workspace root with python -m src.trackB.review_scba.
 """
 
 from __future__ import annotations

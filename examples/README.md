@@ -12,14 +12,15 @@
 | [stage6_phase_diagrams.py](stage6_phase_diagrams.py) | 扫描 $(W,m)$ 和 $(W,E_F)$，将有限条带电导与有效质量及谷带边条件对照 | III |
 | [stage7_wave_imaging_and_dos.py](stage7_wave_imaging_and_dos.py) | 由左引线注入的格林函数计算实空间波场，并演示采用高斯展宽的体态密度 | IV.B、V.C |
 
-修订稿图 12 调用第七阶段的注入波场函数。图 15 对双周期样品的低能本征值直接分窗计数，并测量距零最近态的逆参与率，计算入口为 [spectra_torus.py](../prb_calculations/spectra_torus.py)。各图的实际数据来源见[修订稿图件索引](../figs/trackB/README.md)。
+正文的左引线注入态密度图调用第七阶段的波场函数。正文的体谱图对双周期样品的低能本征值直接分窗计数，同时测量距零最近态的逆参与率，计算入口为 [spectra_torus.py](../src/bulk/spectra_torus.py)。修订稿全部图件可用[统一绘图脚本](../scripts/rebuild_figures.py)重绘。
 
 ### 运行算例
 
-在仓库根目录配置并激活 [trackB 环境](../trackB/environment.yml) 后，可单独运行某个阶段。例如
+在仓库根目录按[环境文件](../src/trackB/environment.yml)配置并激活 Python 环境后，可单独运行某个阶段。前两个算例使用 NumPy 与 Matplotlib，第三阶段及依赖它的脚本还需要 Kwant，第七阶段使用 SciPy 的稀疏线性求解器。各阶段将 PDF、PNG 及相应的数值输出写在脚本所在目录。
 
 ```shell
+conda env create -f src/trackB/environment.yml
 conda activate t04-b-transport
-python from_scratch/stage1_clean_qwz.py
-python from_scratch/stage7_wave_imaging_and_dos.py
+python examples/stage1_clean_qwz.py
+python examples/stage7_wave_imaging_and_dos.py
 ```

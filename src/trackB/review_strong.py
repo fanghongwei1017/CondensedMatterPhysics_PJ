@@ -1,6 +1,6 @@
 """Reanalyze strong-disorder transport from archived realization arrays.
 
-Run at the project root with python -m trackB.review_strong.
+Run at the project root with python -m src.trackB.review_strong.
 """
 
 from __future__ import annotations

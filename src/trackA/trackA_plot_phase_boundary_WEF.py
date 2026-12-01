@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -21,7 +23,10 @@ plt.rcParams.update({
 fig, ax = plt.subplots(figsize=(3.375, 2.5))
 
 # 加载数据
-data = np.load("trackA_phase_boundaries.npz")
+repo_root = Path(__file__).resolve().parents[2]
+fig_dir = repo_root / "figs" / "trackA"
+fig_dir.mkdir(parents=True, exist_ok=True)
+data = np.load(repo_root / "data" / "trackA" / "trackA_phase_boundaries.npz")
 EF_array = data["EF_array"]
 W_c_EF = data["W_c_EF"]
 
@@ -44,8 +49,8 @@ ax.grid(True, linestyle="--", alpha=0.4, linewidth=0.5)
 ax.legend(frameon=True, loc="upper right")
 
 plt.tight_layout()
-plt.savefig("trackA_phase_boundary_WEF.pdf", format="pdf", bbox_inches="tight")
-plt.savefig("trackA_phase_boundary_WEF.png", format="png", bbox_inches="tight")
+plt.savefig(fig_dir / "trackA_phase_boundary_WEF.pdf", format="pdf", bbox_inches="tight")
+plt.savefig(fig_dir / "trackA_phase_boundary_WEF.png", format="png", bbox_inches="tight")
 
-print("[提示] 图 3 绘制成功：已生成 trackA_phase_boundary_WEF.pdf 和 .png")
+print("[提示] 图 3 已保存至 figs/trackA/trackA_phase_boundary_WEF.pdf 和 .png")
 plt.show()

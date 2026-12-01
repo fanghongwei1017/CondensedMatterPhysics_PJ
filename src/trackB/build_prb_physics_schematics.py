@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Arc, Circle, FancyArrowPatch, FancyBboxPatch, Rectangle
 import numpy as np
 
-FIG_DIR = Path(__file__).resolve().parent
+FIG_DIR = Path(__file__).resolve().parents[2] / "figs" / "trackB"
 
 # Consistent PRB palette matching data figures
 C_BLUE = "#1766a8"    # sigma_0 / orbital A / top edge
@@ -41,6 +41,7 @@ def setup_style() -> None:
 
 
 def save_both(fig: plt.Figure, stem: str) -> None:
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIG_DIR / f"{stem}.pdf", bbox_inches="tight", pad_inches=0.04)
     fig.savefig(FIG_DIR / f"{stem}.png", dpi=240, bbox_inches="tight", pad_inches=0.04)
     plt.close(fig)

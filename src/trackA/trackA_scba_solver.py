@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import numpy as np
 
 # ==========================================
@@ -130,7 +132,9 @@ if __name__ == "__main__":
         im_sigma_comm.append(s0_c.imag)
         e_bar_comm.append(0.0 - s0_c.real)
 
-    np.savez("trackA_phase_boundaries.npz",
+    data_dir = Path(__file__).resolve().parents[2] / "data" / "trackA"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    np.savez(data_dir / "trackA_phase_boundaries.npz",
              m_array=m_array,
              W_c_commuting=np.array(W_c_commuting),
              EF_array=EF_array,
@@ -143,4 +147,4 @@ if __name__ == "__main__":
              N_k=N_k,
              version="6.0_vectorized")
 
-    print("\n[完成] 160x160 向量化全参数扫描秒级完成！所有数据已保存至 trackA_phase_boundaries.npz。")
+    print("\n[完成] 160x160 向量化全参数扫描秒级完成！所有数据已保存至 data/trackA/trackA_phase_boundaries.npz。")

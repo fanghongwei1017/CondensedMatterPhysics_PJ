@@ -1,4 +1,4 @@
-"""Rebuild the figures cited in the manuscript from this source archive."""
+"""Rebuild the 17 figures cited in the joint manuscript from its numerical data."""
 import json
 import os
 from pathlib import Path
@@ -8,32 +8,37 @@ import sys
 for key in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ[key] = "1"
 
-import numpy as np
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 
-ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT))
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "src"
+sys.path.insert(0, str(SRC))
 from trackB.plot_results import ADDITIONS, ORIGINAL_SUITES, read_ensembles
 from trackB.review_current import draw_maps
 
 
 def run_script(path):
     plt.rcdefaults()
-    runpy.run_path(str(ROOT / path), run_name="__main__")
+    runpy.run_path(str(path), run_name="__main__")
+    plt.close("all")
 
 
 def main():
-    local = ROOT / "prb_calculations"
-    prb = ROOT / "figs/trackB"
-    local_data = ROOT / "data/prb_local"
-    scba = runpy.run_path(str(local / "scba_maps.py"))
-    with np.load(local_data / "scba_maps.npz") as a:
+    bulk = SRC / "bulk"
+    track_b = SRC / "trackB"
+    for group in ("bulk", "trackB"):
+        (ROOT / "figs" / group).mkdir(parents=True, exist_ok=True)
+    scba = runpy.run_path(str(bulk / "scba_maps.py"))
+    with np.load(ROOT / "data" / "bulk" / "scba_maps.npz") as a:
         scba["plot"](a["strengths"], a["energies"], a["sigma"], a["mass_lines"],
                      a["bare_mass_boundary"], float(a["real_branch_i2"]))
     for script in ("marker_figure.py", "spectra_plot.py", "overview.py"):
-        run_script(local / script)
+        run_script(bulk / script)
 
-    run_script(prb / "B-device-schematic.py")
+    run_script(track_b / "B-device-schematic.py")
     plt.rcdefaults()
     with np.load(ROOT / "data/trackB/B_review_current.npz") as a:
         geometry = json.loads(str(a["metadata"]))
@@ -41,13 +46,13 @@ def main():
         draw_maps(maps, geometry["L"], geometry["M"])
 
     plt.rcdefaults()
-    diagrams = runpy.run_path(str(prb / "build_prb_physics_schematics.py"))
+    diagrams = runpy.run_path(str(track_b / "build_prb_physics_schematics.py"))
     diagrams["setup_style"]()
     diagrams["build_schem1_edge_and_valley"]()
     diagrams["build_schem2_feynman_and_matrix"]()
 
     plt.rcdefaults()
-    tested = runpy.run_path(str(prb / "build_prb_trackB_figures.py"))
+    tested = runpy.run_path(str(track_b / "build_prb_trackB_figures.py"))
     tested["setup_style"]()
     rows, _ = read_ensembles(ORIGINAL_SUITES)
     added, _ = read_ensembles(ADDITIONS)
@@ -55,7 +60,7 @@ def main():
     tested["build_edge_topology_fig"](rows)
     tested["build_strong_disorder_fig"](rows, added)
     tested["build_appendix_benchmarks"](rows)
-    run_script(prb / "build_prb_extended_figures.py")
+    run_script(track_b / "build_prb_extended_figures.py")
 
 
 if __name__ == "__main__":

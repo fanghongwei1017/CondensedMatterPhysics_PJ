@@ -13,12 +13,12 @@ mpl.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-FIG_DIR = Path(__file__).resolve().parent
-ROOT = FIG_DIR.parents[1]
+ROOT = Path(__file__).resolve().parents[2]
+FIG_DIR = ROOT / "figs" / "trackB"
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "from_scratch"))
+sys.path.insert(0, str(ROOT / "examples"))
 
-from trackB.plot_results import COLORS, DATA_DIR, LABELS, SPECTRUM
+from src.trackB.plot_results import COLORS, DATA_DIR, LABELS, SPECTRUM
 from stage3_rgf_instrument import Tx, Ty, compute_lead_self_energies, rgf_conductance, sigma_0, sigma_z
 from stage7_wave_imaging_and_dos import compute_injected_wave_profile
 
@@ -34,7 +34,7 @@ def strip_hamiltonian_ky_open(kx: float, M: int, m: float) -> np.ndarray:
 
 
 def setup_style() -> None:
-    plt.style.use(ROOT / "trackB" / "t04_transport.mplstyle")
+    plt.style.use(Path(__file__).with_name("t04_transport.mplstyle"))
     plt.rcParams.update(
         {
             "font.family": "serif",
@@ -49,6 +49,7 @@ def setup_style() -> None:
 
 
 def save_both(fig: plt.Figure, stem: str) -> None:
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIG_DIR / f"{stem}.pdf")
     fig.savefig(FIG_DIR / f"{stem}.png", dpi=240)
     plt.close(fig)
