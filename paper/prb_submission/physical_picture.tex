@@ -1,0 +1,273 @@
+% Qualitative overview (Scheme C: disorder-axis panorama + aligned mechanism cards).
+% Horizontal positions and curve heights are schematic and do not encode exact transition thresholds.
+\begin{figure*}[tbp]
+\centering
+\begingroup
+% Restrained PRB academic palette: charcoal ink + neutral slate + two muted semantic accents
+\definecolor{ink}{HTML}{1E262B}
+\definecolor{subink}{HTML}{566168}
+\definecolor{rulecol}{HTML}{C2C9CE}
+\definecolor{softbg}{HTML}{F6F7F8}
+\definecolor{prbblue}{HTML}{245682}
+\definecolor{prbbluebg}{HTML}{F3F6F9}
+\definecolor{prbrust}{HTML}{A64424}
+\definecolor{prbrustbg}{HTML}{FAF4F1}
+\definecolor{prbslate}{HTML}{657077}
+
+\begin{tikzpicture}[x=1cm,y=1cm,inner sep=0pt,outer sep=0pt,
+  every node/.style={text=ink,font=\scriptsize},
+  hdr/.style={font=\footnotesize\bfseries,text=ink},
+  sub/.style={font=\fontsize{6.5}{7.5}\selectfont,text=subink},
+  micro/.style={font=\fontsize{6.0}{7.0}\selectfont,text=subink},
+  qtag/.style={draw=ink,fill=white,text=ink,font=\fontsize{6.0}{6.8}\selectfont\bfseries,
+               rounded corners=1pt,line width=.5pt,inner xsep=2.8pt,inner ysep=1.2pt},
+  arr/.style={-{Stealth[length=4.2pt,width=3.1pt]},line width=.75pt,ink}]
+
+\path[use as bounding box] (0,0) rectangle (17.60,8.48);
+
+% ==================== TOP HALF: QUALITATIVE DISORDER EVOLUTION PANORAMA ====================
+\draw[rulecol,fill=white,rounded corners=1.5pt,line width=.6pt] (0.04,4.52) rectangle (17.56,8.42);
+
+% Subtle neutral regime bands
+\fill[softbg!95] (1.26,5.02) rectangle (4.55,7.66);
+\fill[white]     (4.55,5.02) rectangle (11.15,7.66);
+\fill[softbg!75] (11.15,5.02) rectangle (17.18,7.66);
+
+% Balanced top header strip above the 3 regimes
+\node[font=\scriptsize\bfseries,text=prbslate] at (2.90,8.08) {洁净起点（$m=2.2,\ E_F=0$）};
+
+\node[qtag,anchor=west] at (4.68,8.08) {问题 1};
+\node[font=\scriptsize\bfseries,text=ink,anchor=west] at (5.72,8.08) {为何仅 $\sigma_0,\sigma_z$ 诱导平台？如何证实边缘导电？};
+
+\node[qtag,anchor=west] at (11.28,8.08) {问题 2};
+\node[font=\scriptsize\bfseries,text=ink,anchor=west] at (12.32,8.08) {SCBA 相同，平台消失后为何体输运分化？};
+
+\draw[rulecol,line width=.4pt] (0.04,7.80)--(17.56,7.80);
+
+% Regime labels inside bands
+\node[font=\scriptsize\bfseries,text=prbslate] at (2.90,7.50) {洁净与弱无序平庸区};
+\node[font=\scriptsize\bfseries,text=ink] at (7.85,7.50) {中等无序：边缘电导平台（拓扑安德森相）};
+\node[font=\scriptsize\bfseries,text=ink] at (14.16,7.50) {强无序：平台消失后的零能体输运};
+
+% Vertical boundary dashed lines
+\draw[prbslate!70,densely dashed,line width=.6pt] (4.55,5.02)--(4.55,7.66);
+\draw[prbslate!70,densely dashed,line width=.6pt] (11.15,5.02)--(11.15,7.66);
+
+% Axes
+\draw[arr,ink,line width=.7pt] (1.26,5.02)--(17.34,5.02);
+\draw[arr,ink,line width=.7pt] (1.26,5.02)--(1.26,7.72);
+\node[micro,rotate=90,text=ink] at (0.30,6.36) {零能输运（定性示意）};
+\node[micro,anchor=east] at (1.16,5.08) {$0$};
+\node[micro,anchor=east,text=ink] at (1.16,7.02) {$e^2/h$};
+\draw[rulecol,densely dotted,line width=.6pt] (1.26,7.02)--(17.18,7.02);
+
+% X-axis labels
+\node[micro,text=ink] at (4.55,4.76) {SCBA 质量反转};
+\node[micro,text=ink] at (11.15,4.76) {平台消失};
+\node[font=\scriptsize\bfseries,text=ink] at (16.18,4.76) {无序强度 $W$（定性示意）};
+
+% Curves (strict PRB 2-accent encoding + slate dashed)
+\draw[prbslate,densely dashed,line width=1.1pt] (1.30,5.08)--(16.98,5.08);
+\node[micro,text=prbslate,anchor=south] at (2.90,5.16) {$\sigma_x,\sigma_y$：远离反转，未见平台};
+
+% Random mass sigma_z (PRB rust)
+\draw[prbrust,line width=1.45pt]
+  (1.30,5.07) -- (4.15,5.08)
+  .. controls (4.65,5.12) and (4.95,6.98) .. (5.65,7.01)
+  -- (9.95,7.01)
+  .. controls (10.75,7.00) and (11.20,6.26) .. (12.15,6.12)
+  .. controls (13.60,6.02) and (15.10,6.00) .. (15.95,5.80)
+  .. controls (16.40,5.64) and (16.70,5.26) .. (17.02,5.12);
+
+% Scalar disorder sigma_0 (PRB steel blue)
+\draw[prbblue,line width=1.35pt]
+  (1.30,5.07) -- (4.10,5.08)
+  .. controls (4.60,5.14) and (4.92,6.92) .. (5.65,6.95)
+  -- (9.80,6.95)
+  .. controls (10.55,6.92) and (11.15,5.64) .. (12.25,5.26)
+  .. controls (13.30,5.11) and (14.80,5.09) .. (16.98,5.08);
+
+% Cylinder suppression inside plateau
+\draw[ink!60,densely dotted,line width=.9pt] (5.55,5.18)--(9.85,5.18);
+\node[micro,text=subink] at (7.82,5.38) {闭合为周期圆柱：体透射骤降（确认边缘主导）};
+
+% Labels directly on curves
+\node[font=\scriptsize\bfseries,text=ink,fill=white,fill opacity=.88,text opacity=1,rounded corners=1pt,inner sep=1.8pt]
+  at (7.85,6.60) {$\sigma_0,\sigma_z$ 开边条带：共享 $e^2/h$ 平台（SCBA 修正相同）};
+
+\node[font=\scriptsize\bfseries,text=prbrust,anchor=west] at (12.30,6.56) {$\sigma_z$（D 类）：圆柱零能体传输显著};
+\draw[arr,prbrust,line width=.6pt] (13.45,6.42)--(13.32,6.08);
+
+\node[font=\scriptsize\bfseries,text=prbblue,anchor=west] at (12.08,5.54) {$\sigma_0$（A 类）：随尺寸衰减};
+\draw[arr,prbblue,line width=.6pt] (13.10,5.42)--(12.96,5.18);
+
+% Alignment dashed guides
+\draw[rulecol,densely dotted,line width=.6pt] (2.15,4.52)--(2.15,4.24);
+\draw[rulecol,densely dotted,line width=.6pt] (6.40,4.52)--(6.40,4.24);
+\draw[rulecol,densely dotted,line width=.6pt] (10.34,4.52)--(10.34,4.24);
+\draw[rulecol,densely dotted,line width=.6pt] (14.94,4.52)--(14.94,4.24);
+
+% ==================== BOTTOM HALF: 4 ALIGNED MECHANISM CARDS ====================
+% Card 1
+\draw[rulecol,fill=white,rounded corners=1.5pt,line width=.55pt] (0.04,0.74) rectangle (4.26,4.24);
+\fill[softbg] (0.06,3.80) rectangle (4.24,4.22);
+\draw[rulecol,line width=.4pt] (0.04,3.80)--(4.26,3.80);
+\node[hdr] at (2.15,4.01) {1. 平庸起点与轨道矩阵 $D$};
+
+\begin{scope}[shift={(0.98,2.80)}]
+  \draw[rulecol,densely dashed,line width=.45pt] (-0.60,0)--(0.60,0);
+  \draw[prbblue,line width=1.0pt] (-0.50,0.44) .. controls (-0.14,0.13) and (0.14,0.13) .. (0.50,0.44);
+  \draw[prbrust,line width=1.0pt] (-0.50,-0.44) .. controls (-0.14,-0.13) and (0.14,-0.13) .. (0.50,-0.44);
+  \node[micro,text=prbblue] at (0,0.36) {$A$};
+  \node[micro,text=prbrust] at (0,-0.36) {$B$};
+  \node[font=\fontsize{5.6}{6.5}\selectfont,text=subink] at (0,-0.72) {$m=2.2,\ C=0$};
+  \node[micro] at (0,-0.96) {体绝缘 · 无边态};
+\end{scope}
+
+\begin{scope}[shift={(1.94,3.26)}]
+  \draw[prbblue!50,fill=prbbluebg!50,rounded corners=1pt,line width=.45pt] (0,0) rectangle (2.20,0.42);
+  \node[font=\fontsize{6.0}{6.8}\selectfont\bfseries,text=prbblue,anchor=west] at (0.07,0.21) {$\sigma_0$ 同向};
+  \draw[arr,prbblue,line width=.6pt] (1.22,0.08)--(1.22,0.35);
+  \draw[arr,prbblue,line width=.6pt] (1.40,0.08)--(1.40,0.35);
+  \node[micro,anchor=east] at (2.14,0.21) {对易};
+\end{scope}
+\begin{scope}[shift={(1.94,2.68)}]
+  \draw[prbrust!50,fill=prbrustbg!50,rounded corners=1pt,line width=.45pt] (0,0) rectangle (2.20,0.42);
+  \node[font=\fontsize{6.0}{6.8}\selectfont\bfseries,text=prbrust,anchor=west] at (0.07,0.21) {$\sigma_z$ 反向};
+  \draw[arr,prbrust,line width=.6pt] (1.22,0.08)--(1.22,0.35);
+  \draw[arr,prbrust,line width=.6pt] (1.40,0.35)--(1.40,0.08);
+  \node[micro,anchor=east] at (2.14,0.21) {对易};
+\end{scope}
+\begin{scope}[shift={(1.94,2.10)}]
+  \draw[rulecol,fill=softbg,rounded corners=1pt,line width=.45pt] (0,0) rectangle (2.20,0.42);
+  \node[font=\fontsize{5.8}{6.6}\selectfont\bfseries,text=prbslate,anchor=west] at (0.06,0.21) {$\sigma_{x,y}$ 耦合};
+  \draw[{Stealth[length=2.4pt,width=1.8pt]}-{Stealth[length=2.4pt,width=1.8pt]},prbslate,line width=.58pt] (1.18,0.21)--(1.44,0.21);
+  \node[font=\fontsize{5.8}{6.6}\selectfont,text=subink,anchor=east] at (2.15,0.21) {反对易};
+\end{scope}
+
+\node[micro,align=center] at (2.15,1.16) {固定格点势 $V_{\bm r}$ 分布与方差，\\仅改变在位轨道矩阵 $D$};
+
+% Card 2
+\draw[rulecol,fill=white,rounded corners=1.5pt,line width=.55pt] (4.44,0.74) rectangle (8.36,4.24);
+\fill[softbg] (4.46,3.80) rectangle (8.34,4.22);
+\draw[rulecol,line width=.4pt] (4.44,3.80)--(8.36,3.80);
+\node[hdr] at (6.40,4.01) {2. 有效质量符号与迁移率隙};
+
+\begin{scope}[shift={(5.30,2.62)}]
+  \draw[rulecol,densely dashed,line width=.45pt] (-0.64,0)--(0.64,0);
+  \draw[prbblue!65,line width=.9pt] (-0.50,0.54) .. controls (-0.15,0.30) and (0.15,0.30) .. (0.50,0.54);
+  \draw[prbrust!65,line width=.9pt] (-0.50,-0.54) .. controls (-0.15,-0.30) and (0.15,-0.30) .. (0.50,-0.54);
+  \draw[arr,prbslate,line width=.55pt] (0,0.09)--(0,0.30);
+  \draw[arr,prbslate,line width=.55pt] (0,-0.09)--(0,-0.30);
+  \node[micro,text=prbslate] at (0,0.76) {$\sigma_x,\sigma_y$};
+  \node[micro] at (0,-0.76) {$\bar m > 2$ 展宽};
+\end{scope}
+
+\draw[rulecol,densely dotted,line width=.5pt] (6.16,1.72)--(6.16,3.58);
+
+\begin{scope}[shift={(7.24,2.62)}]
+  \fill[prbslate!12] (-0.88,-0.22) rectangle (0.88,0.22);
+  \draw[rulecol,densely dashed,line width=.45pt] (-0.90,0)--(0.90,0);
+  \draw[prbblue,line width=.9pt] (-0.82,0.56) .. controls (-0.42,0.21) and (-0.22,0.18) .. (-0.10,0.27);
+  \draw[prbrust,line width=1.0pt] (-0.15,0.24) .. controls (-0.04,0.33) and (0.04,0.33) .. (0.15,0.24);
+  \draw[prbblue,line width=.9pt] (0.10,0.27) .. controls (0.22,0.18) and (0.42,0.21) .. (0.82,0.56);
+  \draw[prbrust,line width=.9pt] (-0.82,-0.56) .. controls (-0.42,-0.21) and (-0.22,-0.18) .. (-0.10,-0.27);
+  \draw[prbblue,line width=1.0pt] (-0.15,-0.24) .. controls (-0.04,-0.33) and (0.04,-0.33) .. (0.15,-0.24);
+  \draw[prbrust,line width=.9pt] (0.10,-0.27) .. controls (0.22,-0.18) and (0.42,-0.21) .. (0.82,-0.56);
+  \draw[prbrust,line width=1.05pt] (-0.44,-0.40)--(0.44,0.40);
+  \draw[prbrust,line width=1.05pt] (-0.44,0.40)--(0.44,-0.40);
+  \foreach \px/\py in {-0.66/0.09, 0.66/-0.09} {\fill[prbslate!70] (\px,\py) circle (0.034);}
+  \node[micro,text=ink] at (0,0.76) {$\sigma_0,\sigma_z$（同修正）};
+  \node[micro,text=prbrust] at (0,-0.76) {$\bar m < 2$ 反转 + 边态};
+\end{scope}
+
+\node[micro,align=center] at (6.40,1.16) {$D\sigma_zD=s_D\sigma_z$ 决定质量移动方向；\\平台内低能局域体态可与边态共存};
+
+% Card 3
+\draw[rulecol,fill=white,rounded corners=1.5pt,line width=.55pt] (8.54,0.74) rectangle (12.14,4.24);
+\fill[softbg] (8.56,3.80) rectangle (12.12,4.22);
+\draw[rulecol,line width=.4pt] (8.54,3.80)--(12.14,3.80);
+\node[hdr] at (10.34,4.01) {3. 传导路径与体拓扑检验};
+
+\begin{scope}[shift={(8.76,2.82)}]
+  \fill[softbg,draw=prbslate!75,line width=.5pt,rounded corners=1pt] (0,0) rectangle (1.96,0.74);
+  \draw[ink!70,fill=white,densely dashed,line width=.45pt] (0.52,0.18) rectangle (1.44,0.56);
+  \node[font=\fontsize{5.4}{6}\selectfont\bfseries,text=ink] at (0.98,0.37) {$\bar c\!\to\!-1$};
+  \foreach \px/\py in {0.26/0.40, 1.70/0.34} {
+    \fill[prbslate!18] (\px,\py) circle (0.078);
+    \fill[prbslate!70] (\px,\py) circle (0.028);
+  }
+  \draw[arr,prbrust,line width=1.0pt] (1.82,0.69)--(0.14,0.69);
+  \draw[arr,prbrust,line width=1.0pt] (0.14,0.05)--(1.82,0.05);
+  \node[micro,anchor=west,text=ink,font=\fontsize{6.1}{6.9}\selectfont\bfseries] at (2.06,0.48) {开边条带};
+  \node[micro,anchor=west,text=prbrust] at (2.06,0.22) {$g\approx e^2/h$};
+\end{scope}
+
+\draw[arr,prbslate,line width=.6pt] (9.74,2.76)--(9.74,2.46);
+\node[micro,anchor=west] at (9.86,2.61) {接合成圆柱};
+
+\begin{scope}[shift={(8.82,1.76)}]
+  \fill[softbg,draw=prbslate!75,line width=.5pt] (0.14,0)--(1.70,0) arc (-90:90:0.13 and 0.30)--(0.14,0.60) arc (90:270:0.13 and 0.30);
+  \draw[prbslate!75,fill=white,line width=.5pt] (0.14,0.30) ellipse (0.13 and 0.30);
+  \draw[prbslate,line width=.85pt] (0.28,0.30)--(0.68,0.30);
+  \node[text=prbrust,font=\scriptsize\bfseries] at (0.80,0.30) {$\times$};
+  \node[micro,anchor=west,text=prbslate,font=\fontsize{6.1}{6.9}\selectfont\bfseries] at (2.00,0.42) {周期圆柱};
+  \node[micro,anchor=west] at (2.00,0.16) {透射抑制};
+\end{scope}
+
+\node[micro,align=center] at (10.34,1.16) {手性键流 · 圆柱透射抑制\\中心陈标记 $\bar c$ · 反射绕数 $Q=-1$};
+
+% Card 4
+\draw[ink!75,fill=white,rounded corners=1.5pt,line width=.6pt] (12.32,0.74) rectangle (17.56,4.24);
+\fill[softbg] (12.34,3.80) rectangle (17.54,4.22);
+\draw[rulecol,line width=.4pt] (12.32,3.80)--(17.56,3.80);
+\node[hdr] at (14.94,4.01) {4. 强无序分叉：单样本对称性主导};
+
+\draw[prbblue!55,fill=prbbluebg!60,rounded corners=1.5pt,line width=.5pt] (12.44,1.56) rectangle (14.88,3.66);
+\node[font=\scriptsize\bfseries,text=prbblue] at (13.66,3.46) {$\sigma_0$（A 类）};
+\begin{scope}[shift={(12.74,2.56)}]
+  \draw[arr,prbslate,line width=.45pt] (0,-0.52)--(0,0.56);
+  \draw[rulecol,densely dashed,line width=.45pt] (-0.08,0)--(0.66,0);
+  \foreach \ey in {-0.38,-0.15,0.10,0.30,0.46} {\draw[prbblue,line width=1.0pt] (0.08,\ey)--(0.56,\ey);}
+\end{scope}
+\begin{scope}[shift={(13.62,2.28)}]
+  \fill[white,draw=prbblue!65,line width=.5pt] (0.10,0)--(0.96,0) arc (-90:90:0.09 and 0.27)--(0.10,0.54) arc (90:270:0.09 and 0.27);
+  \fill[prbblue!36] (0.10,0.03) rectangle (0.38,0.51);
+  \fill[prbblue!14] (0.38,0.03) rectangle (0.62,0.51);
+  \draw[prbblue!65,fill=white,line width=.5pt] (0.10,0.27) ellipse (0.09 and 0.27);
+  \draw[arr,prbblue,line width=.7pt] (0.20,0.27)--(0.64,0.27);
+\end{scope}
+\node[font=\fontsize{5.9}{6.7}\selectfont,text=prbblue] at (13.66,1.78) {不成对 $\to$ 体态局域};
+
+\draw[prbrust!55,fill=prbrustbg!60,rounded corners=1.5pt,line width=.5pt] (15.00,1.56) rectangle (17.44,3.66);
+\node[font=\scriptsize\bfseries,text=prbrust] at (16.22,3.46) {$\sigma_z$（D 类）};
+\begin{scope}[shift={(15.26,2.56)}]
+  \draw[arr,prbslate,line width=.45pt] (0,-0.52)--(0,0.56);
+  \draw[prbrust!55,densely dashed,line width=.45pt] (-0.08,0)--(0.64,0);
+  \foreach \ey in {0.10,0.28,0.44} {
+    \draw[prbrust,line width=1.0pt] (0.08,\ey)--(0.54,\ey);
+    \draw[prbrust,line width=1.0pt] (0.08,-\ey)--(0.54,-\ey);
+  }
+  \draw[<->,prbrust!80,line width=.42pt] (0.58,-0.28) .. controls (0.70,-0.10) and (0.70,0.10) .. (0.58,0.28);
+\end{scope}
+\begin{scope}[shift={(16.18,2.28)}]
+  \fill[white,draw=prbrust!65,line width=.5pt] (0.10,0)--(0.96,0) arc (-90:90:0.09 and 0.27)--(0.10,0.54) arc (90:270:0.09 and 0.27);
+  \fill[prbrust!14] (0.10,0.03) rectangle (0.96,0.51);
+  \draw[prbrust!65,fill=white,line width=.5pt] (0.10,0.27) ellipse (0.09 and 0.27);
+  \draw[arr,prbrust,line width=.75pt] (0.20,0.38) .. controls (0.46,0.44) and (0.72,0.32) .. (0.94,0.38);
+  \draw[arr,prbrust,line width=.75pt] (0.20,0.16) .. controls (0.46,0.10) and (0.72,0.22) .. (0.94,0.16);
+\end{scope}
+\node[font=\fontsize{5.9}{6.7}\selectfont,text=prbrust] at (16.22,1.78) {$\pm E$ 配对 $\to$ 零能体导};
+
+\node[micro,align=center] at (14.94,1.16) {所算尺寸内 $\sigma_z$ 体传输仍显著并伴随零能体谱峰；\\调离 $E_F\neq 0$ 或破坏 $\mathcal C$ 后体透射即显著下降};
+
+% ==================== BOTTOM EXPERIMENT BAR ====================
+\draw[rulecol,fill=softbg,rounded corners=1.5pt,line width=.5pt] (0.04,0.06) rectangle (17.56,0.58);
+\node[font=\scriptsize\bfseries,text=ink,anchor=west] at (0.22,0.32) {实验对应：};
+\node[sub,anchor=west] at (1.76,0.32) {螺旋光子波导阵列（定向边缘光强、单子晶格准能窗移动） \quad|\quad 双节点拓扑电路（端口透射与损耗 $Q_{\rm eff}$ 标度）};
+
+\end{tikzpicture}
+\endgroup
+\caption{从洁净平庸绝缘体（$m=2.2,\ E_F=0$）出发，矩阵无序对边缘电导平台与强无序零能体输运的定性影响。上半部分以无序强度 $W$ 为定性主轴（横坐标位置与曲线高度不代表精确相变点或具体数值），对比三种在位轨道矩阵 $D$ 在弱/中无序平台区与强无序体输运区的演化及本文考察的两个核心问题；下半部分四张卡片依次与上方区间对应：（1）固定随机势 $V_{\bm r}$ 分布与方差，仅切换两轨道同向（$\sigma_0$）、反向（$\sigma_z$）或轨道耦合（$\sigma_x,\sigma_y$）起伏；（2）$D\sigma_zD=s_D\sigma_z$ 决定平均质量修正方向，$\sigma_0,\sigma_z$ 在自洽玻恩近似下给出相同的能带反转，手性边缘态可与低能局域体态在迁移率隙中共存；（3）条带中的箭头标出两侧边缘允许的传播方向，斑点示意局域体态，开边键流、闭合为周期圆柱后的透射抑制、中心局域陈标记 $\bar c$ 与反射绕数 $Q=-1$ 共同证实边缘通道的形成；（4）平台消失后，单粒子平均场无法区分 $\sigma_0$ 与 $\sigma_z$，单个样品是否保持 $\pm E$ 粒子--空穴对称性主导零能体输运的分化（强无序下两支比较限于本文考察的尺寸与无序窗口）。末行列出螺旋光波导与双节点电路模拟对应的实验观测量。}
+\label{fig:physical_picture}
+\end{figure*}
