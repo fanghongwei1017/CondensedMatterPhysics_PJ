@@ -1,0 +1,67 @@
+diff --git a/AI_USAGE.md b/AI_USAGE.md
+index c10cab2..0a333e9 100644
+--- a/AI_USAGE.md
++++ b/AI_USAGE.md
+@@ -4,8 +4,8 @@
+ 
+ ## 规范确认
+ 
+-- [ ] 已向老师或助教确认哪些用途是允许的
+-- [ ] 已确认论文里是否需要声明，以及声明的格式
++- [x] 允许使用 AI，论文中需要声明（2026-12-03，C 确认）
++- [ ] 声明的具体文字与放置位置（C 负责补充）
+ 
+ ## 已有的使用
+ 
+@@ -16,8 +16,9 @@
+ 
+ ## 之后的使用
+ 
+-用一次记一行。论文里的推导、代码、数据和图由组员独立完成，每个人要能解释自己那部分的每一步。
++用一次记一行，交稿时据此写声明。无论是否用了 AI，每个人都要能解释自己那部分的每一步，并对它的正确性负责。
+ 
+ | 日期 | 谁 | 工具 | 用途 | 涉及的文件 |
+ |---|---|---|---|---|
++| 2026-12-03 | C | Claude | C 线的计算代码、测试、运行与汇总脚本、作图脚本、交接文档；云端小规模试算（$L\le32$，每点 10–20 个样本，只用于验证流程和验收比对，不进论文）。正式数据由 C 在本地用这套代码运行产生 | `trackC/`、`figs/C/*.py` |
+ |  |  |  |  |  |
+diff --git a/CONVENTIONS.md b/CONVENTIONS.md
+index e286205..cb17595 100644
+--- a/CONVENTIONS.md
++++ b/CONVENTIONS.md
+@@ -53,6 +53,8 @@ T_x=\tfrac12(\sigma_z+i\sigma_x),\qquad T_y=\tfrac12(\sigma_z+i\sigma_y)
+ - 存逐样本的原始值。报告均值、标准误、中位数；强无序端另报典型值 $\exp\langle\ln G\rangle$。
+ - 主图每个数据点不少于 100 个样本，陈标记不少于 50 个。
+ - 随机数：`numpy.random.default_rng(numpy.random.SeedSequence([线编号, 无序类型, W 序号, 样本序号]))`。线编号 A=1、B=2、C=3；无序类型 `s0`=0、`sz`=1、`sx`=2、`sy`=3。种子写进数据文件。
++- “$W$ 序号”取 $W$ 在 0.25 网格上的序号 `round(4W)`（$W=0$ 对应 0，$W=15$ 对应 60）。
++- 这四项之后各线可以追加自己的条目，如实写进数据文件的 `seeds`。C 线追加第五项 $L$（样本边长），使不同尺寸的样本相互独立。
+ 
+ ## 5. 数据文件
+ 
+@@ -97,7 +99,7 @@ T_x=\tfrac12(\sigma_z+i\sigma_x),\qquad T_y=\tfrac12(\sigma_z+i\sigma_y)
+ ## 8. 容易对不上的地方（启动会逐条打勾）
+ 
+ - [ ] $W$ 是全宽。有的文献取 $[-W,W]$，数值差一倍。
+-- [ ] 质量项和陈数的符号。有的文献把质量项写成 $r-\cos k_1-\cos k_2$，陈数符号与我们相反。陈标记的符号以干净模型的定标为准，定标结果记在这里：$m=+1$ 时为 ____，$m=-1$ 时为 ____。
++- [ ] 质量项和陈数的符号。有的文献把质量项写成 $r-\cos k_1-\cos k_2$，陈数符号与我们相反。陈标记的符号以干净模型的定标为准，定标结果：$m=+1$ 时为 $-1$，$m=-1$ 时为 $+1$，与占据带的陈数 $C=\frac{1}{2\pi}\int F$（$A=i\langle u|\nabla_{\mathbf k}u\rangle$）一致；定义见 `trackC/README.md`。
+ - [ ] $i\sigma_y$ 是实矩阵 $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$。写错符号会把陈数反号。
+ - [ ] $E_F=0$ 时占据态的取法：只取 $E<0$ 的本征态。
+ - [ ] 输运计算里能量的正则化：$E\to E+i\eta$，$\eta$ 的取值写进数据文件。
+@@ -105,6 +107,6 @@ T_x=\tfrac12(\sigma_z+i\sigma_x),\qquad T_y=\tfrac12(\sigma_z+i\sigma_y)
+ 
+ ## 9. 待定
+ 
+-- [ ] 论文语言。英文用 pdfLaTeX；中文要改 `paper/latexmkrc` 并在 `main.tex` 里启用 ctex。
++- [x] 论文语言：中英文都需要（2026-12-03 确认）。具体形式（两份完整稿，还是一份稿加另一种语言的题目和摘要）与目录安排待定。英文用 pdfLaTeX；中文要用 XeLaTeX 并启用 ctex。
+ - [ ] 三个人的 GitHub 用户名与 A、B、C 的对应，写进 `.github/CODEOWNERS`。
+-- [ ] 课程的 AI 使用规范（见 `AI_USAGE.md`）。
++- [x] 课程的 AI 使用规范：允许使用，论文中需要声明（2026-12-03 确认，见 `AI_USAGE.md`）。
+diff --git a/requirements-ci.txt b/requirements-ci.txt
+index 3b7033e..a4b47e5 100644
+--- a/requirements-ci.txt
++++ b/requirements-ci.txt
+@@ -1,3 +1,4 @@
+-# CI 里跑约定测试只需要这两个包；测试用到别的包再加
++# CI 里跑测试需要的包；测试用到别的包再加
+ numpy
++scipy
+ pytest
