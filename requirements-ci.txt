@@ -1,0 +1,4 @@
+# Dependencies for the Track C numerical tests.
+numpy
+scipy
+pytest
