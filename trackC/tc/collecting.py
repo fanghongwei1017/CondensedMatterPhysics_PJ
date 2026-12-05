@@ -15,14 +15,21 @@ from . import jobs
 SEED_RULE = "numpy.random.SeedSequence([3, kind_id, round(4 W), sample, L]); kind_id: s0=0 sz=1 sx=2 sy=3"
 
 
-def _load_family(fam_dir):
-    """Chunks of one family, grouped by W: {W: [dict of arrays, ...] sorted by first sample}."""
+def _load_family(fam_dir, first=0, stop=None):
+    """Chunks of one family, grouped by W: {W: [dict of arrays, ...] sorted by first sample}.
+
+    Only chunks whose first sample s0 obeys first <= s0 < stop are read. Chunks start at multiples
+    of the chunk size, so this picks exactly the chunks that the runner options
+    --from-sample first / --max-samples stop select."""
     by_w = {}
     for path in sorted(glob.glob(os.path.join(fam_dir, "W*_c*.npz"))):
         if ".tmp" in os.path.basename(path):
             continue
         with np.load(path) as z:
             d = {k: z[k] for k in z.files}
+        s0 = int(d["samples"][0])
+        if s0 < first or (stop is not None and s0 >= stop):
+            continue
         by_w.setdefault(float(d["W"]), []).append(d)
     for chunks in by_w.values():
         chunks.sort(key=lambda d: int(d["samples"][0]))
@@ -40,8 +47,9 @@ def _stack(by_w, key, ns_max, fill=np.nan, dtype=float):
     return out
 
 
-def collect_family(fam_dir, out_dir):
-    by_w = _load_family(fam_dir)
+def collect_family(fam_dir, out_dir, first=0, stop=None):
+    """Write the data file of one family; first/stop restrict it to a range of samples (see _load_family)."""
+    by_w = _load_family(fam_dir, first, stop)
     if not by_w:
         return None
     Ws = sorted(by_w)
@@ -54,6 +62,8 @@ def collect_family(fam_dir, out_dir):
     params = dict(track="C", quantity=quantity, m=m, E_F=EF, disorder=kind, L=L,
                   boundary="periodic" if pbc else "open", W=Ws, samples=nsamp.tolist(),
                   W_definition="full width: V uniform in [-W/2, W/2]", seed_rule=SEED_RULE)
+    if first or stop is not None:  # a share of the samples: to be combined with the rest by merge_rounds.py
+        params["sample_range"] = [int(first), None if stop is None else int(stop)]
     arrays = dict(W=np.array(Ws), nsamp=nsamp,
                   seeds=_stack(by_w, "seeds", ns_max, fill=-1, dtype=np.int64))
     if quantity == "marker":
@@ -73,6 +83,7 @@ def collect_family(fam_dir, out_dir):
                 maps[:got[0].shape[0]] = got[0]
             cmap_samples.append(maps)
         arrays["cmap_mean"] = np.array(cmap_mean, dtype=np.float32)
+        arrays["cmap_nsamp"] = nsamp.copy()  # samples in cmap_mean (fewer than nsamp only after some merges)
         arrays["cmap_samples"] = np.array(cmap_samples)
     else:
         k = int(meta["k"])

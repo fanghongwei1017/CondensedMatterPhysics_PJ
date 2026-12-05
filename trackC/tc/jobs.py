@@ -28,14 +28,22 @@ def chunk_path(root, quantity, preset, kind, m, EF, L, W, chunk, pbc):
     return os.path.join(run_dir(root, quantity, preset), fam, f"W{model.w_index(W):03d}_c{chunk:03d}.npz")
 
 
+DEFAULT_CHUNK = {"marker": 5, "spec": 10}  # disorder samples per chunk file
+
+
 def make_tasks(blocks, quantity, preset, root, chunk_size, EF=0.0, n_maps=2,
-               kinds=None, sizes=None, samples=None, max_samples=None, code_version="unknown"):
+               kinds=None, sizes=None, samples=None, max_samples=None, from_sample=None,
+               code_version="unknown"):
     """Expand preset blocks into a list of task dicts, ordered so that partial runs are useful:
     every parameter point gets its first chunk before any gets its second; small sizes first.
 
     samples replaces the preset's sample count; max_samples only caps it (used for a first,
-    low-statistics round: the chunk files are the same ones the full run would write)."""
+    low-statistics round: the chunk files are the same ones the full run would write).
+    from_sample keeps only the samples at or beyond it (the rest of a run whose first round is
+    done elsewhere). Both limits are rounded UP to whole chunks, so the selections
+    max_samples=n and from_sample=n never overlap and together give the full run."""
     pbc = quantity == "spec"
+    start = 0 if from_sample is None else -(-from_sample // chunk_size) * chunk_size
     tasks = []
     for block in blocks:
         ns = samples if samples is not None else block["samples"]
@@ -52,6 +60,8 @@ def make_tasks(blocks, quantity, preset, root, chunk_size, EF=0.0, n_maps=2,
                         continue
                     ns_w = 1 if W == 0 else ns  # the clean sample is unique
                     for chunk, s0 in enumerate(range(0, ns_w, chunk_size)):
+                        if s0 < start:
+                            continue
                         tasks.append(dict(
                             quantity=quantity, kind=kind, m=float(block["m"]), EF=float(EF), L=int(L),
                             W=float(W), s0=s0, s1=min(s0 + chunk_size, ns_w), chunk=chunk, pbc=pbc,

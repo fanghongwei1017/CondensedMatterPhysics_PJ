@@ -3,16 +3,14 @@
 Colours and markers follow CONVENTIONS.md section 6: they are bound to the disorder type.
 Sample sizes L are told apart by shade (light = small, full colour = largest).
 """
-import glob
 import os
-import re
 
 import matplotlib
 import matplotlib.colors as mcolors
 import matplotlib.pyplot as plt
 import numpy as np
 
-from . import collecting
+from . import analysis, collecting
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA_C = os.path.join(REPO, "data", "C")
@@ -36,7 +34,11 @@ FALLBACK_STYLE = {
 
 
 def use_style():
-    """Team style (common/paper.mplstyle) plus the few settings these figures rely on."""
+    """Team style (common/paper.mplstyle) plus the few settings these figures rely on.
+
+    Starts from matplotlib's built-in defaults, so that a figure does not depend on a personal matplotlibrc
+    or on settings left behind by other code in the same session."""
+    plt.rcdefaults()
     style = os.path.join(REPO, "common", "paper.mplstyle")
     if os.path.exists(style):
         plt.style.use(style)
@@ -70,14 +72,7 @@ def size_shades(kind, sizes, lightest=0.55):
 
 def find(data_dir, quantity, kind, m, EF=0.0, pbc=False):
     """Collected files of one family for all sizes: {L: (params, arrays)}."""
-    suffix = "pbc" if pbc else ""
-    pattern = os.path.join(data_dir, f"C_{quantity}_{kind}_m{m:g}_E{EF:g}_L*{suffix}.npz")
-    out = {}
-    for path in glob.glob(pattern):
-        mt = re.search(r"_L(\d+)(pbc)?\.npz$", os.path.basename(path))
-        if mt and bool(mt.group(2)) == pbc:
-            out[int(mt.group(1))] = collecting.load(path)
-    return dict(sorted(out.items()))
+    return analysis.find(data_dir, quantity, kind, m, EF=EF, pbc=pbc)
 
 
 def samples_note(families):
@@ -99,6 +94,17 @@ def errorbar(ax, x, y, yerr, kind, color=None, label=None, **kw):
                  markerfacecolor="white" if kind in HOLLOW else color, label=label)
     style.update(kw)
     return ax.errorbar(x, y, yerr=yerr, **style)
+
+
+def value_err(value, err):
+    """'-0.998(2)': the value with one significant digit of its error in parentheses."""
+    if not np.isfinite(err) or err <= 0:
+        return f"{value:.3f}"
+    digits = max(0, int(np.ceil(-np.log10(err))))
+    e = int(round(err * 10 ** digits))
+    if e == 10:  # 0.096 would print as (10): keep one digit
+        digits, e = max(digits - 1, 0), 1
+    return f"{value:.{digits}f}({e})"
 
 
 def panel_label(ax, text, loc="upper left"):

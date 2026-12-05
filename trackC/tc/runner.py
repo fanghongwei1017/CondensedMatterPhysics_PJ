@@ -7,6 +7,7 @@ BEFORE numpy is imported; the parallelism comes from the worker processes.
 import argparse
 import glob
 import os
+import signal
 import subprocess
 import sys
 import time
@@ -22,14 +23,46 @@ DEFAULT_ROOT = os.path.join(HERE, "runs")
 
 
 def code_version():
+    """'trackC-<version>+<commit>' inside a git repository ('-dirty' appended when trackC/ differs from
+    that commit, so a recorded hash never stands for code it does not contain), else '...+nogit'."""
     try:
         out = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=HERE, capture_output=True,
                              text=True, timeout=10)
         if out.returncode == 0 and out.stdout.strip():
-            return f"trackC-{__version__}+{out.stdout.strip()}"
+            changed = subprocess.run(["git", "status", "--porcelain", "--", "."], cwd=HERE, capture_output=True,
+                                     text=True, timeout=10)
+            dirty = "-dirty" if changed.returncode == 0 and changed.stdout.strip() else ""
+            return f"trackC-{__version__}+{out.stdout.strip()}{dirty}"
     except Exception:
         pass
     return f"trackC-{__version__}+nogit"
+
+
+def _worker_init():
+    """Worker processes leave Ctrl-C to the main process, which ends them (see stop_workers)."""
+    signal.signal(signal.SIGINT, signal.SIG_IGN)
+    signal.signal(signal.SIGTERM, signal.SIG_DFL)
+
+
+def _as_interrupt(signum, frame):
+    raise KeyboardInterrupt
+
+
+def stop_workers(pool):
+    """End the worker processes at once. Without this an interrupted run goes on with the chunks already
+    handed out, and workers whose main process is gone wait for ever in the background."""
+    procs = list((getattr(pool, "_processes", None) or {}).values())
+    pool.shutdown(wait=False, cancel_futures=True)
+    for p in procs:
+        try:
+            p.terminate()
+        except Exception:
+            pass
+    for p in procs:
+        try:
+            p.join(timeout=10)
+        except Exception:
+            pass
 
 
 def hms(seconds):
@@ -108,12 +141,14 @@ def main(quantity):
     ap.add_argument("--preset", choices=sorted(presets), help="which parameter set to run")
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) // 2),
                     help="worker processes (default: half of the logical cores)")
-    ap.add_argument("--chunk", type=int, default=5 if quantity == "marker" else 10,
+    ap.add_argument("--chunk", type=int, default=jobs.DEFAULT_CHUNK[quantity],
                     help="disorder samples per chunk file")
     ap.add_argument("--kinds", help="restrict to these disorder types, e.g. s0,sz")
     ap.add_argument("--sizes", help="restrict to these sizes, e.g. 24,32")
     ap.add_argument("--samples", type=int, help="override the number of samples per point")
     ap.add_argument("--max-samples", type=int, help="cap the number of samples per point (first round of a run)")
+    ap.add_argument("--from-sample", type=int,
+                    help="only the samples at or beyond this index (the later round, when the first one runs elsewhere)")
     ap.add_argument("--root", default=DEFAULT_ROOT, help="where chunk files go (default: trackC/runs)")
     ap.add_argument("--status", action="store_true", help="show progress of this preset and exit")
     ap.add_argument("--bench", action="store_true", help="time one sample per size, estimate the total, exit")
@@ -135,8 +170,11 @@ def main(quantity):
     blocks = presets[args.preset]
     tasks = jobs.make_tasks(blocks, quantity, args.preset, args.root, args.chunk, kinds=kinds,
                             sizes=sizes, samples=args.samples, max_samples=args.max_samples,
-                            code_version=code_version())
+                            from_sample=args.from_sample, code_version=code_version())
     if not tasks:
+        if args.from_sample is not None:
+            print(f"preset '{args.preset}' ({quantity}): no samples at or beyond {args.from_sample}, nothing to do")
+            return 0
         print("nothing selected")
         return 1
     groups = describe(tasks, quantity)
@@ -171,7 +209,8 @@ def main(quantity):
     total_w = sum(jobs.task_weight(t) for t in todo)
     done_w, n_done, failed = 0.0, 0, []
     t_start = t_print = time.time()
-    pool = ProcessPoolExecutor(max_workers=args.workers)
+    pool = ProcessPoolExecutor(max_workers=args.workers, initializer=_worker_init)
+    signal.signal(signal.SIGTERM, _as_interrupt)  # `kill` stops the run as cleanly as Ctrl-C
     try:
         futures = {pool.submit(jobs.run_task, t): t for t in todo}
         for fut in as_completed(futures):
@@ -193,8 +232,10 @@ def main(quantity):
                       f"| remaining ~{hms(eta) if eta == eta else '?'} | last: {label}", flush=True)
                 t_print = now
     except KeyboardInterrupt:
+        signal.signal(signal.SIGINT, signal.SIG_IGN)  # a second Ctrl-C must not cut the clean-up short
+        signal.signal(signal.SIGTERM, signal.SIG_IGN)
         print("\ninterrupted - finished chunks are kept; run the same command again to resume", flush=True)
-        pool.shutdown(wait=False, cancel_futures=True)
+        stop_workers(pool)
         return 130
     pool.shutdown()
     if failed:
