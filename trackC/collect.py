@@ -31,6 +31,9 @@ def main():
     ap.add_argument("--out", help="output directory (default: data/C; for quick/pilot: inside the run directory)")
     ap.add_argument("--zip", action="store_true", help="pack the collected files into trackC/export/")
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--allow-empty", action="store_true", help="exit quietly when the run has no chunk files")
+    ap.add_argument("--from-sample", type=int, default=0, help="only chunks that start at or beyond this sample")
+    ap.add_argument("--max-samples", type=int, help="only chunks that start below this sample")
     args = ap.parse_args()
 
     run = jobs.run_dir(args.root, args.quantity, args.preset)
@@ -39,10 +42,10 @@ def main():
     fam_dirs = sorted(d for d in glob.glob(os.path.join(run, "C_*")) if os.path.isdir(d))
     if not fam_dirs:
         print(f"no chunk files under {run}")
-        return 1
+        return 0 if args.allow_empty else 1
     written = []
     for fam in fam_dirs:
-        res = collecting.collect_family(fam, out_dir)
+        res = collecting.collect_family(fam, out_dir, first=args.from_sample, stop=args.max_samples)
         if res is None:
             continue
         path, params, arr = res
@@ -64,6 +67,9 @@ def main():
         else:
             print("   W: " + " ".join(f"{w:6g}" for w in arr["W"]))
             print("   <IPR>: " + " ".join(f"{v:6.4f}" for v in np.nanmean(arr["ipr"], axis=(1, 2))))
+    if not written:
+        print(f"no chunk files in the selected range of samples under {run}")
+        return 0 if args.allow_empty else 1
     if args.zip and written:
         os.makedirs(os.path.join(HERE, "export"), exist_ok=True)
         zpath = os.path.join(HERE, "export", f"trackC_{args.quantity}_{args.preset}_{time.strftime('%m%d-%H%M')}.zip")

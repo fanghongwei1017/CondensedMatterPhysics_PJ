@@ -4,4 +4,4 @@ Everything here follows CONVENTIONS.md (model, disorder, seeds, file names).
 The package is self-contained on purpose: it only needs numpy and scipy.
 """
 
-__version__ = "0.2.0"
+__version__ = "0.4.0"
