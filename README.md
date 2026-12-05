@@ -1,6 +1,6 @@
 # 矩阵无序对拓扑安德森绝缘体边缘与体输运的影响
 
-**当前论文**　[20 页修订稿 PDF](paper/T04_PRB_矩阵无序_修订稿.pdf) · [LaTeX 源稿](paper/prb_submission/main_prb.tex) · [收尾交付与审校说明](docs/HANDOFF_收尾交付与审校说明.md) · [22 幅图的索引](figs/README.md)
+**当前论文**　[21 页修订稿 PDF](paper/T04_PRB_矩阵无序_修订稿.pdf) · [LaTeX 源稿](paper/prb_submission/main_prb.tex) · [收尾交付与审校说明](docs/HANDOFF_收尾交付与审校说明.md) · [22 幅图的索引](figs/README.md)
 
 本项目在二维两轨道 Qi–Wu–Zhang（QWZ）模型中固定无序分布，比较同一晶胞内两轨道能量的同向偏移、反向偏移和轨道杂化。主要问题是，为什么标量无序与随机质量在弱无序下能产生相同的有效质量修正，在强无序下却有不同的零能输运？
 
@@ -23,7 +23,7 @@
 
 ### 稿件与课题资料
 
-- 阅读当前论文，打开 [20 页修订稿](paper/T04_PRB_矩阵无序_修订稿.pdf)。编辑论文，从 [main_prb.tex](paper/prb_submission/main_prb.tex) 进入；各节与参考文献都在同一目录。
+- 阅读当前论文，打开 [21 页修订稿](paper/T04_PRB_矩阵无序_修订稿.pdf)。编辑论文，从 [main_prb.tex](paper/prb_submission/main_prb.tex) 进入；各节与参考文献都在同一目录。
 - 收尾审校与跨线检查入口见 [收尾交付与审校说明](docs/HANDOFF_收尾交付与审校说明.md)。[课题分工与文献](docs/README.md) 和 [七阶段教学算例](examples/README.md) 分别供查阅研究约定和学习数值方法。早期 [20 页框架](paper/archive/T04_PRB_合稿主框架.pdf) 与 12/4 过渡快照 `paper/T04_PRB_合稿源稿与计算.zip` 仅作历史归档。
 
 ## 从数据生成论文

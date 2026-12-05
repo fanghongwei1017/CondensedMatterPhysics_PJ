@@ -34,7 +34,7 @@
 \fill[softbg!75] (11.15,5.02) rectangle (17.18,7.66);
 
 % Balanced top header strip above the 3 regimes
-\node[font=\scriptsize\bfseries,text=prbslate] at (2.90,8.08) {洁净起点（$m=2.2,\ E_F=0$）};
+\node[font=\scriptsize\bfseries,text=prbslate] at (2.62,8.08) {洁净起点（$m=2.2,\ E_F=0$）};
 
 \node[qtag,anchor=west] at (4.68,8.08) {问题 1};
 \node[font=\scriptsize\bfseries,text=ink,anchor=west] at (5.72,8.08) {为何仅 $\sigma_0,\sigma_z$ 诱导平台？如何证实边缘导电？};
@@ -89,7 +89,7 @@
 
 % Cylinder suppression inside plateau
 \draw[ink!60,densely dotted,line width=.9pt] (5.55,5.18)--(9.85,5.18);
-\node[micro,text=subink] at (7.82,5.38) {闭合为周期圆柱：体透射骤降（确认边缘主导）};
+\node[micro,text=subink] at (7.82,5.38) {闭合为周期圆柱：体透射骤降（支持边缘主导）};
 
 % Labels directly on curves
 \node[font=\scriptsize\bfseries,text=ink,fill=white,fill opacity=.88,text opacity=1,rounded corners=1pt,inner sep=1.8pt]
@@ -221,7 +221,7 @@
 \draw[ink!75,fill=white,rounded corners=1.5pt,line width=.6pt] (12.32,0.74) rectangle (17.56,4.24);
 \fill[softbg] (12.34,3.80) rectangle (17.54,4.22);
 \draw[rulecol,line width=.4pt] (12.32,3.80)--(17.56,3.80);
-\node[hdr] at (14.94,4.01) {4. 强无序分叉：单样本对称性主导};
+\node[hdr] at (14.94,4.01) {4. 强无序分叉：单样本对称性起作用};
 
 \draw[prbblue!55,fill=prbbluebg!60,rounded corners=1.5pt,line width=.5pt] (12.44,1.56) rectangle (14.88,3.66);
 \node[font=\scriptsize\bfseries,text=prbblue] at (13.66,3.46) {$\sigma_0$（A 类）};
@@ -259,7 +259,7 @@
 \end{scope}
 \node[font=\fontsize{5.9}{6.7}\selectfont,text=prbrust] at (16.22,1.78) {$\pm E$ 配对 $\to$ 零能体导};
 
-\node[micro,align=center] at (14.94,1.16) {所算尺寸内 $\sigma_z$ 体传输仍显著并伴随零能体谱峰；\\调离 $E_F\neq 0$ 或破坏 $\mathcal C$ 后体透射即显著下降};
+\node[micro,align=center] at (14.94,1.16) {所算尺寸内 $\sigma_z$ 体传输仍显著并伴随零能态密度上升；\\调离 $E_F\neq 0$ 或破坏 $\mathcal C$ 后体透射即显著下降};
 
 % ==================== BOTTOM EXPERIMENT BAR ====================
 \draw[rulecol,fill=softbg,rounded corners=1.5pt,line width=.5pt] (0.04,0.06) rectangle (17.56,0.58);
@@ -268,6 +268,6 @@
 
 \end{tikzpicture}
 \endgroup
-\caption{从洁净平庸绝缘体（$m=2.2,\ E_F=0$）出发，矩阵无序对边缘电导平台与强无序零能体输运的定性影响。上半部分以无序强度 $W$ 为定性主轴（横坐标位置与曲线高度不代表精确相变点或具体数值），对比三种在位轨道矩阵 $D$ 在弱/中无序平台区与强无序体输运区的演化及本文考察的两个核心问题；下半部分四张卡片依次与上方区间对应：（1）固定随机势 $V_{\bm r}$ 分布与方差，仅切换两轨道同向（$\sigma_0$）、反向（$\sigma_z$）或轨道耦合（$\sigma_x,\sigma_y$）起伏；（2）$D\sigma_zD=s_D\sigma_z$ 决定平均质量修正方向，$\sigma_0,\sigma_z$ 在自洽玻恩近似下给出相同的能带反转，手性边缘态可与低能局域体态在迁移率隙中共存；（3）条带中的箭头标出两侧边缘允许的传播方向，斑点示意局域体态，开边键流、闭合为周期圆柱后的透射抑制、中心局域陈标记 $\bar c$ 与反射绕数 $Q=-1$ 共同证实边缘通道的形成；（4）平台消失后，单粒子平均场无法区分 $\sigma_0$ 与 $\sigma_z$，单个样品是否保持 $\pm E$ 粒子--空穴对称性主导零能体输运的分化（强无序下两支比较限于本文考察的尺寸与无序窗口）。末行列出螺旋光波导与双节点电路模拟对应的实验观测量。}
+\caption{从洁净平庸绝缘体（$m=2.2,\ E_F=0$）出发，矩阵无序对边缘电导平台与强无序零能体输运的定性影响。上半部分以无序强度 $W$ 为定性主轴（横坐标位置与曲线高度不代表精确相变点或具体数值），对比三种在位轨道矩阵 $D$ 在弱/中无序平台区与强无序体输运区的演化及本文考察的两个核心问题；下半部分四张卡片依次与上方区间对应：（1）固定随机势 $V_{\bm r}$ 分布与方差，仅切换两轨道同向（$\sigma_0$）、反向（$\sigma_z$）或轨道耦合（$\sigma_x,\sigma_y$）起伏；（2）$D\sigma_zD=s_D\sigma_z$ 决定平均质量修正方向，$\sigma_0,\sigma_z$ 在自洽玻恩近似下给出相同的能带反转，手性边缘态可与低能局域体态在迁移率隙中共存；（3）条带中的箭头标出两侧边缘允许的传播方向，斑点示意局域体态，开边键流、闭合为周期圆柱后的透射抑制、中心局域陈标记 $\bar c$ 与反射绕数 $Q=-1$ 共同支持边缘通道的形成；（4）平台消失后，单粒子平均场无法区分 $\sigma_0$ 与 $\sigma_z$，单个样品是否保持 $\pm E$ 粒子--空穴对称性影响零能体输运的分化（强无序下两支比较限于本文考察的尺寸与无序窗口）。末行列出螺旋光波导与双节点电路模拟对应的实验观测量。}
 \label{fig:physical_picture}
 \end{figure*}
